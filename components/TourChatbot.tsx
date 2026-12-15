@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 
 type Lang = "en" | "ar";
 type Message = { role: "agent" | "user"; text: string };
@@ -39,6 +39,36 @@ const findTour = (q: string) => tours.findIndex(t => t[4].some(k => clean(q).inc
 function getReply(q0: string, lang: Lang) {
   const q = clean(q0);
   const ar = lang === "ar";
+
+  useEffect(() => {
+    if (!open) return;
+    const body = document.body;
+    const html = document.documentElement;
+    const scrollY = window.scrollY;
+    const previous = {
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+      htmlOverflow: html.style.overflow,
+    };
+
+    // Freeze the page behind the chat (including iOS Safari), while the chat itself remains scrollable.
+    html.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    return () => {
+      body.style.position = previous.bodyPosition;
+      body.style.top = previous.bodyTop;
+      body.style.width = previous.bodyWidth;
+      body.style.overflow = previous.bodyOverflow;
+      html.style.overflow = previous.htmlOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
   if (/\b(hello|hi|hey|salam|aoa)\b|مرحبا|السلام/.test(q)) return ar
     ? "أهلاً بك! أنا مساعد سمارت بوينت للسياحة. أخبرني ما نوع الرحلة التي تبحث عنها، وسأساعدك خطوة بخطوة."
     : "Hi! Welcome to Smart Point Tourism. Tell me what kind of experience you're looking for, and I'll help you plan it.";
