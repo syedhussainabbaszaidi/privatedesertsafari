@@ -1,5 +1,7 @@
 name: Build and deploy Smart Point Tourism
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,35 @@ jobs:
         run: npm install
       - name: Build Next.js static site
         run: npm run build
+      - name: QA exported routes and SEO metadata
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const routes = [
+            '', 'about', 'abu-dhabi-city-tour', 'blog', 'book-now', 'buggy-ride',
+            'christmas-offers', 'contact', 'deira-cruise-dinner', 'dubai-city-tour',
+            'evening-desert-safari', 'hatta-dam-tour', 'hummer-desert-safari',
+            'marina-cruise-dinner', 'morning-desert-safari', 'oman-musandam-tour',
+            'overnight-desert-safari', 'quad-bike-ride', 'tickets'
+          ];
+          for (const route of routes) {
+            const file = route ? `out/${route}/index.html` : 'out/index.html';
+            if (!fs.existsSync(file)) throw new Error(`Missing exported route: ${file}`);
+            const html = fs.readFileSync(file, 'utf8');
+            const h1Count = (html.match(/<h1\b/gi) || []).length;
+            if (h1Count !== 1) throw new Error(`${route || 'home'} has ${h1Count} H1 tags; expected exactly one`);
+            if (!/<title>[^<]+<\/title>/i.test(html)) throw new Error(`Missing title: ${route || 'home'}`);
+            if (!/<meta[^>]+name=["']description["']/i.test(html)) throw new Error(`Missing meta description: ${route || 'home'}`);
+            if (!/<link[^>]+rel=["']canonical["']/i.test(html)) throw new Error(`Missing canonical URL: ${route || 'home'}`);
+          }
+          for (const file of ['out/robots.txt', 'out/sitemap.xml']) {
+            if (!fs.existsSync(file)) throw new Error(`Missing SEO file: ${file}`);
+          }
+          const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8');
+          const urlCount = (sitemap.match(/<url>/g) || []).length;
+          if (urlCount !== routes.length) throw new Error(`Sitemap contains ${urlCount} URLs; expected ${routes.length}`);
+          console.log(`SEO export QA passed for ${routes.length} routes.`);
+          NODE
       - name: Add Pages marker
         run: touch out/.nojekyll
       - name: Upload Pages artifact
