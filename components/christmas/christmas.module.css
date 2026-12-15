@@ -94,7 +94,7 @@
 .preloader strong { font-family: var(--font-christmas-display), Georgia, serif; font-size: 22px; letter-spacing: .4px; }
 .loaderLine { display: block; width: 150px; height: 3px; overflow: hidden; border-radius: 99px; background: rgba(245,227,161,.18); }
 .loaderLine i { display: block; width: 45%; height: 100%; background: var(--gold); animation: loaderSweep 1s ease-in-out infinite; }
-.santa { position: absolute; z-index: 3; top: 155px; right: max(2vw, calc((100vw - 1220px)/2)); width: min(34vw, 390px); pointer-events: none; filter: drop-shadow(0 24px 45px rgba(0,0,0,.35)); }
+.santa { position: absolute; z-index: 3; top: 220px; right: max(2vw, calc((100vw - 1220px)/2)); width: min(34vw, 390px); pointer-events: none; filter: drop-shadow(0 24px 45px rgba(0,0,0,.35)); }
 .santaArt { display: block; width: 100%; height: auto; overflow: visible; }
 .content { position: relative; z-index: 1; }
 .backToTop {
