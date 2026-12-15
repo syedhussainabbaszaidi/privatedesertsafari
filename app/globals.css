@@ -325,3 +325,15 @@ body { margin: 0; }
 .sp-chat-composer{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eee5d8;background:#fffdfa}.sp-chat-composer input{min-width:0;flex:1;border:1px solid #e3dacb;border-radius:12px;padding:12px;font:inherit;font-size:13px;outline:none;color:#282219}.sp-chat-composer input:focus{border-color:#b88a45;box-shadow:0 0 0 3px #b88a451c}.sp-chat-composer button{width:43px;flex:0 0 43px;border:0;border-radius:12px;background:linear-gradient(145deg,#dfbd7c,#b88b45);color:#21180e;font-size:19px;cursor:pointer}.sp-chat-composer button:disabled{opacity:.45;cursor:not-allowed}
 .sp-chat-booking-form{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #e8ddcb;border-radius:14px;background:#fbf7ef}.sp-chat-booking-form strong{font-size:13px;color:#332719}
 @media(max-width:575px){.sp-chat-window{right:12px;bottom:88px;width:calc(100vw - 24px);max-height:calc(100dvh - 108px)}.sp-chat-launcher{right:16px;bottom:16px}}
+
+
+/* Conversational booking journey: remove catalogue-like tour chips */
+.sp-chat-quick-tours { display:none !important; }
+.sp-chat-booking-hint { color:#786c5c; font-size:11px; line-height:1.5; }
+.sp-chat-booking-progress { display:flex; gap:5px; margin:3px 0 5px; }
+.sp-chat-booking-progress span { height:4px; flex:1; border-radius:8px; background:#e7dfd2; }
+.sp-chat-booking-progress span.is-done { background:#b88a45; }
+.sp-chat-booking-summary { display:grid; gap:8px; padding:11px; border:1px solid #e8ddcb; border-radius:11px; background:#fffdfa; }
+.sp-chat-booking-summary span { display:flex; justify-content:space-between; gap:12px; color:#4f4434; font-size:11px; text-align:end; }
+.sp-chat-booking-summary b { color:#927447; font-weight:700; text-align:start; }
+.sp-chat-booking-form .sp-chat-whatsapp { margin-top:3px; }
