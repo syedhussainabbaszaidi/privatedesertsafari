@@ -1220,3 +1220,84 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
 @media (prefers-reduced-motion:reduce) {
   .hero-cine .hc-filter { animation:none !important; }
 }
+
+
+/* MOBILE HERO — restore comfortable type scale and make the tour filters useful */
+@media (max-width: 767.98px) {
+  .hero-cine {
+    padding-bottom:30px !important;
+    min-height:calc(100svh - 58px) !important;
+  }
+  .hero-cine .hc-kicker-text {
+    font-size:10px !important;
+    line-height:1.35 !important;
+    letter-spacing:.06em !important;
+  }
+  .hero-cine .hc-kicker-num {
+    width:30px !important;
+    height:30px !important;
+    flex-basis:30px !important;
+    font-size:12px !important;
+  }
+  .hero-cine .hc-title {
+    font-size:clamp(39px,10vw,47px) !important;
+    line-height:1.02 !important;
+    margin-bottom:13px !important;
+  }
+  .hero-cine .hc-lead {
+    font-size:14px !important;
+    line-height:1.55 !important;
+    max-width:40ch !important;
+    margin-bottom:18px !important;
+  }
+  .hero-cine .hc-stage .btn-gold,
+  .hero-cine .hc-stage .btn-outline-light-lux {
+    min-height:48px !important;
+    padding:12px 15px !important;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    border-radius:11px !important;
+    letter-spacing:.02em !important;
+  }
+  .hero-cine .hc-filter-wrap {
+    margin-top:24px !important;
+    padding:13px 13px 11px !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    border-radius:15px !important;
+    background:rgba(22,15,9,.34) !important;
+    backdrop-filter:blur(10px) !important;
+  }
+  .hero-cine .hc-filter-label {
+    display:block !important;
+    margin:0 0 10px 2px !important;
+    color:#ffe4bc !important;
+    font-size:10px !important;
+    line-height:1.2 !important;
+    font-weight:850 !important;
+    letter-spacing:.14em !important;
+  }
+  .hero-cine .hc-filters {
+    gap:9px !important;
+    padding:1px 1px 4px !important;
+  }
+  .hero-cine .hc-filter {
+    min-height:41px !important;
+    padding:10px 15px !important;
+    font-size:11px !important;
+    line-height:1.15 !important;
+    font-weight:800 !important;
+    border-radius:999px !important;
+  }
+}
+@media (max-width:390px) {
+  .hero-cine { padding-top:96px !important; padding-bottom:25px !important; }
+  .hero-cine .hc-title { font-size:38px !important; }
+  .hero-cine .hc-lead { font-size:13px !important; line-height:1.5 !important; }
+  .hero-cine .hc-stage .btn-gold,
+  .hero-cine .hc-stage .btn-outline-light-lux {
+    min-height:46px !important;
+    font-size:10px !important;
+    padding:11px 12px !important;
+  }
+  .hero-cine .hc-filter { min-height:39px !important; font-size:10px !important; padding:9px 13px !important; }
+}
