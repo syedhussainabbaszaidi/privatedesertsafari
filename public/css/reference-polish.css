@@ -1,0 +1,110 @@
+/* Smart Point Tourism — warm, bright TourInUAE-inspired visual refinement */
+:root {
+  --ink:#1d1a16 !important;
+  --ink-deep:#12100d !important;
+  --brown-brand:#c47a20 !important;
+  --brown:#6b4a2f !important;
+  --gold:#c47a20 !important;
+  --gold-bright:#dfa34f !important;
+  --gold-d:#a8650f !important;
+  --sand:#ead9bb !important;
+  --paper:#faf6ee !important;
+  --paper-alt:#f2e8d4 !important;
+  --line:#e4d6bd !important;
+}
+
+/* A calmer, reference-style header: espresso rather than black glass */
+.topbar {
+  display:block !important;
+  background:#12100d !important;
+  color:#ead9bb !important;
+  padding:7px 0 !important;
+  font-size:12px !important;
+}
+.topbar a { color:#ead9bb !important; }
+.site-h { padding-top:7px !important; }
+.navrow {
+  background:rgba(29,26,22,.94) !important;
+  background-image:none !important;
+  border:1px solid rgba(196,122,32,.32) !important;
+  border-radius:14px !important;
+  box-shadow:0 10px 30px rgba(40,28,12,.12) !important;
+  backdrop-filter:blur(14px);
+}
+.site-h.scrolled .navrow {
+  background:rgba(29,26,22,.98) !important;
+  background-image:none !important;
+}
+.site-h .brand img { filter:none !important; }
+
+/* Main content should feel airy and warm, not like a dark gaming theme */
+body { background:#faf6ee !important; color:#1d1a16 !important; }
+.sec:not(.dark) { background:#faf6ee; }
+.sec.alt, .trust { background:#f2e8d4 !important; }
+.sec.dark {
+  background:#f2e8d4 !important;
+  color:#1d1a16 !important;
+  border-top:1px solid #e4d6bd;
+  border-bottom:1px solid #e4d6bd;
+}
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,
+.sec.dark h5,.sec.dark h6 { color:#1d1a16 !important; }
+.sec.dark p,.sec.dark li,.sec.dark span { color:#5f4b37; }
+.sec.dark .shead p { color:#6b4a2f !important; }
+.sec.dark .why,.sec.dark .ds-step,.sec.dark .rvc,
+.sec.dark .step,.sec.dark .seo-guide {
+  background:#fffdf8 !important;
+  color:#1d1a16 !important;
+  border:1px solid #e4d6bd !important;
+  box-shadow:0 8px 24px rgba(70,48,18,.06);
+}
+.sec.dark .why h3,.sec.dark .ds-step h3,
+.sec.dark .rvc h3 { color:#1d1a16 !important; }
+.sec.dark .why p,.sec.dark .ds-step p { color:#6b5a48 !important; }
+
+/* Prominent adventure band converted to light sand + clean white cards */
+.qb-band {
+  background:linear-gradient(180deg,#f5ecde 0%,#ead9bb 100%) !important;
+  border-bottom:1px solid #e4d6bd !important;
+}
+.qb-band h2,.qb-band h3,.qb-band h4 { color:#1d1a16 !important; }
+.qb-row,.qb-gal-sub {
+  background:#fffdf8 !important;
+  border:1px solid #e4d6bd !important;
+  box-shadow:0 8px 24px rgba(70,48,18,.06);
+}
+.qb-row h3 { color:#1d1a16 !important; }
+.qb-row p,.qb-meta,.qb-price small,.qb-gal-cta span { color:#6b5a48 !important; }
+.qb-eyebrow,.qb-price strong,.qb-meta i { color:#a8650f !important; }
+.qb-badge { background:#f7ead5 !important; border-color:#e4c99e !important; color:#8b5a1d !important; }
+.qb-gal-main { border-color:#e4d6bd !important; }
+.qb-gal-tag { background:#c47a20 !important; }
+
+/* Lighten journey, ticker and trust surfaces */
+.mq-band { background:#ead9bb !important; color:#4d3925 !important; }
+.mq-band span { color:#4d3925 !important; }
+.ds-journey { background:#f2e8d4 !important; color:#1d1a16 !important; }
+.ds-journey .ds-step { background:#fffdf8 !important; border-color:#e4d6bd !important; color:#1d1a16 !important; }
+.ds-journey .ds-step h3 { color:#1d1a16 !important; }
+.ds-journey .ds-step p { color:#6b5a48 !important; }
+.trust .tbar { background:#fffdf8 !important; border-color:#e4d6bd !important; }
+.trust .ti > i { background:#ead9bb !important; color:#a8650f !important; }
+
+/* Warm CTA instead of another heavy black panel */
+.cta-band {
+  background:linear-gradient(120deg,#ead9bb,#f8efe0) !important;
+  color:#1d1a16 !important;
+}
+.cta-band h2,.cta-band h3,.cta-band p { color:#1d1a16 !important; }
+.cta-band .container { border-color:#e4d6bd !important; }
+.btn-gold,.tc-price,.qb-gal-tag { background-color:#c47a20 !important; border-color:#c47a20 !important; }
+.btn-gold:hover { background-color:#a8650f !important; }
+
+/* Preserve the photographic hero, navigation and footer for visual contrast */
+.hero-cine,.phero,.site-f { color:inherit; }
+.site-f { background:linear-gradient(180deg,#29231c,#1d1a16) !important; }
+@media(max-width:767.98px) {
+  .topbar { display:none !important; }
+  .navrow { border-radius:13px !important; padding-inline:14px !important; }
+  .sec.dark { padding-block:2.5rem; }
+}
