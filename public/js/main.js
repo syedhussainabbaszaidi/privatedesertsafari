@@ -37,11 +37,23 @@ document.addEventListener('DOMContentLoaded', function () {
     scrim.classList.toggle('on', open);
     if (!open) drawer.classList.remove('sub-open');
     document.body.style.overflow = open ? 'hidden' : '';
+    if (hasGSAP && !prefersReduced && open) {
+      const panel = drawer.querySelector('.dpanel-main');
+      const links = drawer.querySelectorAll('.dpanel-main .mlink, .dpanel-main .mlink-btn');
+      gsap.killTweensOf([panel, links]);
+      gsap.fromTo(panel,{x:30,opacity:.75},{x:0,opacity:1,duration:.46,ease:'power3.out'});
+      gsap.fromTo(links,{y:15,opacity:0},{y:0,opacity:1,duration:.36,stagger:.045,delay:.08,ease:'power3.out',clearProps:'transform'});
+    }
   }
   if (burger) burger.addEventListener('click', () => setDrawer(true));
   if (scrim) scrim.addEventListener('click', () => setDrawer(false));
   document.querySelectorAll('.dclose').forEach((btn) => btn.addEventListener('click', () => setDrawer(false)));
-  if (openToursBtn && drawer) openToursBtn.addEventListener('click', () => drawer.classList.add('sub-open'));
+  if (openToursBtn && drawer) openToursBtn.addEventListener('click', () => {
+    drawer.classList.add('sub-open');
+    if (hasGSAP && !prefersReduced) {
+      gsap.fromTo(drawer.querySelectorAll('.dpanel-sub .dtour-card'),{x:20,opacity:0},{x:0,opacity:1,duration:.32,stagger:.035,ease:'power3.out',clearProps:'transform'});
+    }
+  });
   if (backMainBtn && drawer) backMainBtn.addEventListener('click', () => drawer.classList.remove('sub-open'));
 
   // 3. Full-GSAP Cinematic Hero Slider + Ken Burns + Masked Line Reveal + Autoplay Dock
@@ -541,3 +553,5 @@ function setupMobileFooterAccordions() {
   });
 }
 document.addEventListener('DOMContentLoaded', setupMobileFooterAccordions);
+
+document.addEventListener('keydown',function(event){const d=document.getElementById('mobileDrawer');if(event.key==='Escape'&&d&&d.classList.contains('on')){const c=d.querySelector('.dclose');if(c)c.click();}});
