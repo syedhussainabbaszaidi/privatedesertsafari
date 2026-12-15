@@ -95,19 +95,19 @@ export function getPage(slug: string): PageData | null {
   // Prioritise the first meaningful content image and defer the rest of the page imagery.
   // Existing alt text is preserved; the current page set has been audited for missing alt attributes.
   let firstContentImage = true;
-  html = html.replace(/<img\\b([^>]*)>/gi, (_tag, rawAttrs: string) => {
+  html = html.replace(/<img\b([^>]*)>/gi, (_tag, rawAttrs: string) => {
     let attrs = rawAttrs;
-    const src = (attrs.match(/\\bsrc=["']([^"']+)["']/i) || [])[1] || "";
+    const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
 
-    if (!/\\bdecoding\\s*=/.test(attrs)) attrs += ' decoding="async"';
+    if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
 
     if (!isBrandAsset && firstContentImage) {
       firstContentImage = false;
-      attrs = attrs.replace(/\\sloading=["']lazy["']/i, '');
-      if (!/\\bloading\\s*=/.test(attrs)) attrs += ' loading="eager"';
-      if (!/\\bfetchpriority\\s*=/.test(attrs)) attrs += ' fetchpriority="high"';
-    } else if (!isBrandAsset && !/\\bloading\\s*=/.test(attrs)) {
+      attrs = attrs.replace(/\sloading=["']lazy["']/i, '');
+      if (!/\bloading\s*=/.test(attrs)) attrs += ' loading="eager"';
+      if (!/\bfetchpriority\s*=/.test(attrs)) attrs += ' fetchpriority="high"';
+    } else if (!isBrandAsset && !/\bloading\s*=/.test(attrs)) {
       attrs += ' loading="lazy"';
     }
 
