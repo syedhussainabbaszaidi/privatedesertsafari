@@ -20,8 +20,14 @@ export function getPage(slug: string): PageData | null {
   const source = fs.readFileSync(file, "utf8");
   const title = decode((source.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,"Smart Point Tourism Dubai"])[1].trim());
   const description = decode((source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1]);
+  const headMatch = source.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
   const bodyMatch = source.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  let html = bodyMatch ? bodyMatch[1] : source;
+  // Legacy pages keep page-specific responsive CSS in <head>. Preserve those
+  // styles when moving the body markup into the Next.js page container.
+  const headStyles = headMatch
+    ? Array.from(headMatch[1].matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi), match => match[0]).join("\n")
+    : "";
+  let html = (headStyles ? headStyles + "\n" : "") + (bodyMatch ? bodyMatch[1] : source);
   const scripts: { src?: string; code?: string }[] = [];
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_all, attrs, code) => {
     const src = (attrs.match(/src=["']([^"']+)["']/i) || [])[1];
