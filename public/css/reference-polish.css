@@ -1911,3 +1911,144 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
 @media (prefers-reduced-motion: reduce) {
   .hero-cine .hc-slide img, .tc-img img, .dest-card img { transition:none !important; }
 }
+
+
+/* ==========================================================================
+   SITE-WIDE TEXT CONTRAST + MOBILE DRAWER NAVIGATION FINAL QA
+   ========================================================================== */
+
+/* Level-two drawer header: consistent dark header, readable title and controls. */
+@media (max-width: 991.98px) {
+  .dpanel-sub .dhead {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+    min-height:76px !important;
+    padding:13px 15px !important;
+    background:linear-gradient(135deg,#292118 0%,#493522 100%) !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(255,255,255,.16) !important;
+    box-shadow:0 8px 24px rgba(30,20,10,.14) !important;
+  }
+  .dpanel-sub .dback {
+    flex:0 0 auto !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:7px !important;
+    color:#ffd18e !important;
+    font-size:11px !important;
+    font-weight:850 !important;
+    letter-spacing:.045em !important;
+    white-space:nowrap !important;
+  }
+  .dpanel-sub .dsub-title {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    display:block !important;
+    color:#fffaf1 !important;
+    font-size:clamp(12px,3.5vw,14px) !important;
+    font-weight:850 !important;
+    line-height:1.25 !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  .dpanel-sub .dclose {
+    flex:0 0 38px !important;
+    width:38px !important;
+    height:38px !important;
+    display:grid !important;
+    place-items:center !important;
+    background:rgba(255,255,255,.12) !important;
+    border:1px solid rgba(255,255,255,.34) !important;
+    color:#fffaf1 !important;
+  }
+  .dpanel-sub .dbody {
+    background:linear-gradient(180deg,#fbf7ef 0%,#f4eadb 100%) !important;
+    color:#30251a !important;
+  }
+  .dpanel-sub .dcat-label {
+    color:#80501d !important;
+    border-bottom-color:#e3cfb2 !important;
+  }
+  .dpanel-sub .dtour-card {
+    background:#fffdf8 !important;
+    border-color:#e5d7c2 !important;
+  }
+  .dpanel-sub .dtour-info b { color:#30251a !important; }
+  .dpanel-sub .dtour-info span { color:#875117 !important; }
+  .dpanel-sub .dtour-card > i { color:#98601f !important; }
+
+  /* Only expandable menu rows get a chevron; ordinary links stay clean. */
+  .dpanel-main .mlink > i { display:none !important; }
+  .dpanel-main .mlink-btn > i {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    color:#98601f !important;
+  }
+}
+
+/* Improve muted copy and small accent labels on pale surfaces without
+   changing text intended to sit over dark photographic backgrounds. */
+.sec:not(.dark) .shead p,
+.sec.alt:not(.dark) .shead p {
+  color:#594632 !important;
+}
+.sec:not(.dark) .text-muted,
+.sec.alt:not(.dark) .text-muted,
+.sec:not(.dark) small.text-muted,
+.sec.alt:not(.dark) small.text-muted {
+  color:#65513c !important;
+}
+.sec:not(.dark) a:not(.btn-gold):not(.btn-outline-light-lux),
+.sec.alt:not(.dark) a:not(.btn-gold):not(.btn-outline-light-lux) {
+  text-decoration-color:rgba(112,71,25,.45);
+}
+.sec:not(.dark) .eyebrow,
+.sec:not(.dark) .kicker,
+.sec:not(.dark) .section-kicker,
+.sec.alt:not(.dark) .eyebrow,
+.sec.alt:not(.dark) .kicker,
+.sec.alt:not(.dark) .section-kicker {
+  color:#80501d !important;
+}
+.sec.dark,
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,
+.sec.dark h5,.sec.dark h6 {
+  color:#30251a !important;
+}
+.sec.dark p,.sec.dark li,.sec.dark span {
+  color:#594632;
+}
+.sec.dark a:not(.btn-gold):not(.btn-outline-light-lux) {
+  color:#80501d;
+}
+.sec.dark .text-muted,
+.sec.dark small.text-muted {
+  color:#65513c !important;
+}
+
+/* Keep card metadata and prices legible on the ivory card backgrounds. */
+.tc-b,.tc-b h3,.tc-b h3 a { color:#30251a !important; }
+.tc-b p,.tc-meta,.tc-meta span { color:#594632 !important; }
+.tc-price,.tc-price strong,.tc-price small { color:#fff !important; }
+.tc-more,.tc-more:visited { color:#704719 !important; }
+.qb-row,.qb-row h3,.qb-row h4 { color:#30251a !important; }
+.qb-row p,.qb-meta,.qb-price small { color:#594632 !important; }
+.qb-price strong { color:#30251a !important; }
+.rvc,.rvc blockquote,.rvc figcaption { color:#30251a !important; }
+.rvc .text-muted,.rvc small { color:#65513c !important; }
+.faq-btn { color:#30251a !important; }
+.faq-item p,.faq-item .faq-answer { color:#594632 !important; }
+
+/* Preserve light text on intentionally dark visual bands and footer. */
+.hero-cine .hc-kicker-text,
+.hero-cine .hc-lead,
+.hero-cine .hc-filter-label,
+.hero-cine .hc-filter { color:#fffaf1 !important; }
+.site-f,.site-f h2,.site-f h3,.site-f h4,
+.site-f p,.site-f li,.site-f a { color:#ead9bb; }
+.site-f a:hover { color:#ffd18e !important; }
