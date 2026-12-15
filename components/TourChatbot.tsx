@@ -75,7 +75,7 @@ export default function TourChatbot() {
     window.open("https://wa.me/971504647655?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   }
   return <>
-    <button className="sp-chat-launcher" type="button" aria-label={t.launcher} onClick={() => setOpen(v => !v)}>{open ? "×" : "☏"}</button>
+    <button className="sp-chat-launcher" type="button" aria-label={t.launcher} onClick={() => setOpen(v => !v)}>{open ? "×" : "💬"}</button>
     {open && <section className="sp-chat-window" dir={rtl ? "rtl" : "ltr"} aria-label={t.title}>
       <header className="sp-chat-head">
         <div><strong>{t.title}</strong><small>{t.status}</small></div>
