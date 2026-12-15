@@ -2194,3 +2194,18 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
     text-align: center !important;
   }
 }
+
+
+/* MOBILE HERO CLEANUP: remove Explore filters and pricing panel on phones only. */
+@media (max-width: 767.98px) {
+  .hero-cine .hc-filter-wrap,
+  .hero-cine .hc-spotlight {
+    display: none !important;
+  }
+  .hero-cine .hc-stage > .row {
+    align-items: flex-start !important;
+  }
+  .hero-cine .hc-stage > .row > .col-lg-7 {
+    width: 100% !important;
+  }
+}
