@@ -6,8 +6,7 @@ export default function SitePreloader() {
   const [state, setState] = useState<"show" | "hide" | "gone">("show");
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setState("gone");
       return;
     }
@@ -18,13 +17,13 @@ export default function SitePreloader() {
       if (finishTimer) return;
       finishTimer = setTimeout(() => {
         setState("hide");
-        removeTimer = setTimeout(() => setState("gone"), 700);
-      }, 250);
+        removeTimer = setTimeout(() => setState("gone"), 550);
+      }, 550);
     };
 
     if (document.readyState === "complete") finish();
     else window.addEventListener("load", finish, { once: true });
-    const safetyTimer = setTimeout(finish, 4500);
+    const safetyTimer = setTimeout(finish, 3500);
 
     return () => {
       window.removeEventListener("load", finish);
@@ -38,9 +37,9 @@ export default function SitePreloader() {
 
   return (
     <div className={`site-preloader-ui ${state === "hide" ? "is-hidden" : ""}`} role="status" aria-label="Loading Smart Point Tourism" aria-live="polite">
-      <div className="site-preloader-mark" aria-hidden="true"><span /></div>
-      <div className="site-preloader-name">SMART POINT <b>TOURISM</b></div>
-      <div className="site-preloader-caption">DISCOVER THE UAE</div>
+      <div className="sp-loader-sun" aria-hidden="true"><span /></div>
+      <img className="site-preloader-logo" src="/smartpointtourism/assets/images/logo/Untitled_design-removebg-preview.png" alt="Smart Point Tourism" />
+      <div className="site-preloader-caption">YOUR UAE JOURNEY STARTS HERE</div>
       <div className="site-preloader-track" aria-hidden="true"><span /></div>
     </div>
   );
