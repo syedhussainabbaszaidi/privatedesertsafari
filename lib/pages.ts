@@ -27,7 +27,7 @@ export function getPage(slug: string): PageData | null {
   const headStyles = slug === "christmas-offers"
     ? ""
     : headMatch
-      ? Array.from(headMatch[1].matchAll(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi), match => match[0]).join("\\n")
+      ? Array.from(headMatch[1].matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi), match => match[0]).join("\n")
       : "";
   let html = (headStyles ? headStyles + "\n" : "") + (bodyMatch ? bodyMatch[1] : source);
   const scripts: { src?: string; code?: string }[] = [];
@@ -60,7 +60,7 @@ export function getPage(slug: string): PageData | null {
       <p class="countdown-hurry">Hurry! Limited Seats Available</p>
     </section>`;
     html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
-    html = html.replace('</div></main>\\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\\n<section class="section" style="padding-top:0">');
+    html = html.replace('</div></main>\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\\n<section class="section" style="padding-top:0">');
   }
   return { slug, title, description, html, scripts };
 }
