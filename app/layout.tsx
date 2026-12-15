@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="/smartpointtourism/assets/css/swiper-bundle.min.css" />
         <link rel="stylesheet" href="/smartpointtourism/css/style.css" />
         <link rel="stylesheet" href="/smartpointtourism/css/animations.css" />
-        <link rel="stylesheet" href="/smartpointtourism/css/reference-polish.css?v=20261216-drawerfix1" />
+        <link rel="stylesheet" href="/smartpointtourism/css/reference-polish.css?v=20261216-homeqa1" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "TravelAgency",
