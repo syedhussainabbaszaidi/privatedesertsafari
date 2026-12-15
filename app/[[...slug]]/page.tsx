@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import LegacyPage from "@/components/LegacyPage";
+import LegacyPage from "@/components/LegacyPage";\nimport ChristmasRoute from "@/components/christmas/ChristmasRoute";
 import { getAllSlugs, getPage } from "@/lib/pages";
 
 export const dynamicParams = false;
@@ -70,7 +70,7 @@ export default async function Page({ params }: Props) {
     <>
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
       {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }} />}
-      <LegacyPage html={page.html} scripts={page.scripts} />
+      {slug.length === 1 && slug[0] === "christmas-offers" ? (\n        <ChristmasRoute html={page.html} scripts={page.scripts} />\n      ) : (\n        <LegacyPage html={page.html} scripts={page.scripts} />\n      )}
     </>
   );
 }
