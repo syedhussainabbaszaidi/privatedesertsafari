@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import LegacyPage from "@/components/LegacyPage";
+import ChristmasLegacyPage from "@/components/christmas/ChristmasLegacyPage";
 import styles from "./christmas.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -255,7 +255,7 @@ export default function ChristmasPage({ html, scripts }: { html: string; scripts
       </div>
       <div className={styles.santa} data-santa-art aria-hidden="true"><SantaIllustration /></div>
       <div className={styles.content}>
-        <LegacyPage html={html} scripts={scripts} />
+        <ChristmasLegacyPage html={html} scripts={scripts} />
       </div>
       <button className={styles.backToTop} type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑</button>
     </div>
