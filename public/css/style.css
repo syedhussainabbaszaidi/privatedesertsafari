@@ -3541,3 +3541,17 @@ a.btn,
     font-size: 0.68rem;
   }
 }
+
+
+/* Mobile swipe sliders: homepage trust highlights and desert journey steps */
+@media (max-width: 767.98px) {
+  .trust-slider-home .tbar { display:flex !important; gap:.75rem; overflow-x:auto; overflow-y:hidden; padding:.9rem 0 1.1rem; scroll-snap-type:x mandatory; scroll-padding-inline:1rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .trust-slider-home .tbar::-webkit-scrollbar, .ds-journey .ds-steps::-webkit-scrollbar { display:none; }
+  .trust-slider-home .ti { flex:0 0 min(82%,320px); min-width:0; min-height:88px; padding:1rem !important; border:1px solid rgba(237,103,6,.24) !important; background:rgba(255,255,255,.035); scroll-snap-align:start; scroll-snap-stop:always; }
+  .trust-slider-home .ti:first-child { padding-left:1rem !important; }
+  .ds-journey .ds-steps { display:flex !important; gap:.85rem; overflow-x:auto; overflow-y:hidden; padding:.85rem; margin-inline:-.25rem; scroll-snap-type:x mandatory; scroll-padding-inline:.85rem; -webkit-overflow-scrolling:touch; scrollbar-width:none; border:1px solid rgba(255,255,255,.12); border-top:3px solid var(--gold); }
+  .ds-journey .ds-step { flex:0 0 min(86%,340px); min-width:0; min-height:230px; padding:1.35rem; border:1px solid rgba(255,255,255,.1) !important; background:rgba(255,255,255,.025); scroll-snap-align:start; scroll-snap-stop:always; }
+  .ds-journey .ds-step:first-child { border-top:1px solid rgba(255,255,255,.1) !important; }
+  .sp-chat-intro { padding-bottom:.65rem; }
+  .sp-chat-intro-langs { margin:.5rem 0 1rem; }
+}
