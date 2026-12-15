@@ -104,27 +104,50 @@ body { margin: 0; }
 }
 
 
-/* Branded Smart Point Tourism preloader */
+/* Warm, minimal Smart Point Tourism preloader */
 .site-preloader-ui {
   position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:13px; overflow:hidden;
-  background:radial-gradient(ellipse at 50% 42%, #123d46 0%, #082b34 48%, #041d25 100%);
-  color:#fff; opacity:1; visibility:visible;
-  transition:opacity .65s ease, visibility .65s ease;
+  align-items:center; justify-content:center; gap:14px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#faf6ee 58%,#f0e4cf 100%);
+  color:#1d1a16; opacity:1; visibility:visible;
+  transition:opacity .55s ease,visibility .55s ease;
 }
+.site-preloader-ui:before,.site-preloader-ui:after {
+  content:""; position:absolute; width:360px; height:360px; border:1px solid #c47a2020;
+  border-radius:50%; pointer-events:none;
+}
+.site-preloader-ui:before { transform:scale(1.25); }
+.site-preloader-ui:after { transform:scale(1.55); }
 .site-preloader-ui.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
-.site-preloader-mark {
-  width:58px; height:58px; border:2px solid rgba(231,174,91,.22);
-  border-top-color:#e8ae5b; border-right-color:#e8ae5b; border-radius:50%;
-  display:grid; place-items:center; animation:sp-preloader-spin 1.1s linear infinite;
-  box-shadow:0 0 34px rgba(232,174,91,.12);
+.site-preloader-logo {
+  position:relative; z-index:1; display:block; width:min(250px,62vw); height:88px;
+  object-fit:contain; object-position:center; filter:drop-shadow(0 8px 14px #6b4a2f12);
 }
-.site-preloader-mark span { width:11px; height:11px; border-radius:50%; background:#e8ae5b; box-shadow:0 0 18px #e8ae5b; }
-.site-preloader-name { font-size:17px; font-weight:500; letter-spacing:3px; line-height:1.2; }
-.site-preloader-name b { color:#e8ae5b; font-weight:800; }
-.site-preloader-caption { color:#b9c8c8; font-size:9px; letter-spacing:4px; font-weight:700; }
-.site-preloader-track { width:154px; height:2px; margin-top:13px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.16); }
-.site-preloader-track span { display:block; width:42%; height:100%; border-radius:4px; background:linear-gradient(90deg,#b97737,#f1c47d); animation:sp-preloader-progress 1.25s ease-in-out infinite; }
-@keyframes sp-preloader-spin { to { transform:rotate(360deg); } }
-@keyframes sp-preloader-progress { 0% { transform:translateX(-120%); } 100% { transform:translateX(360%); } }
-@media (prefers-reduced-motion:reduce) { .site-preloader-ui { display:none !important; } .site-preloader-mark,.site-preloader-track span { animation:none !important; } }
+.sp-loader-sun {
+  position:relative; z-index:1; width:38px; height:38px; display:grid; place-items:center;
+  border:1px solid #c47a2066; border-radius:50%; margin-bottom:2px;
+  animation:sp-loader-breathe 1.8s ease-in-out infinite;
+}
+.sp-loader-sun:before {
+  content:""; width:16px; height:16px; border-radius:50%; background:#c47a20;
+  box-shadow:0 0 0 6px #c47a2018,0 0 22px #c47a2033;
+}
+.site-preloader-caption {
+  position:relative; z-index:1; color:#8b6a43; font-size:9px;
+  letter-spacing:3px; font-weight:700; text-align:center;
+}
+.site-preloader-track {
+  position:relative; z-index:1; width:148px; height:3px; margin-top:10px;
+  border-radius:10px; overflow:hidden; background:#e4d6bd;
+}
+.site-preloader-track span {
+  display:block; width:38%; height:100%; border-radius:10px;
+  background:linear-gradient(90deg,#a8650f,#dfa34f);
+  animation:sp-loader-progress 1.25s ease-in-out infinite;
+}
+@keyframes sp-loader-progress { 0%{transform:translateX(-120%)} 100%{transform:translateX(390%)} }
+@keyframes sp-loader-breathe { 0%,100%{transform:scale(.94);opacity:.78} 50%{transform:scale(1.06);opacity:1} }
+@media(prefers-reduced-motion:reduce) {
+  .site-preloader-ui { display:none !important; }
+  .sp-loader-sun,.site-preloader-track span { animation:none !important; }
+}
