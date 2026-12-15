@@ -23,6 +23,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 1B. Homepage trust highlights carousel (compact 1.5 cards on mobile)
+  const trustEl = document.querySelector('.trust-swiper');
+  if (trustEl && typeof Swiper !== 'undefined') {
+    new Swiper(trustEl, {
+      slidesPerView: 1.5,
+      spaceBetween: 10,
+      speed: 550,
+      loop: true,
+      watchOverflow: true,
+      autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
+      navigation: {
+        nextEl: '.trust-next',
+        prevEl: '.trust-prev'
+      },
+      pagination: {
+        el: '.trust-pagination',
+        clickable: true
+      },
+      breakpoints: {
+        576: { slidesPerView: 2.5, spaceBetween: 12 },
+        992: { slidesPerView: 4, spaceBetween: 14 }
+      }
+    });
+  }
+
   // 2. Full GSAP Kinetic Hero Banner (Word Mask Reveal + Curtain Wipe + Mouse Parallax + Progress)
   const heroEl = document.querySelector('.sp-hero-swiper');
   const heroFrame = document.querySelector('.tr-hero-frame');
