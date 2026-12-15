@@ -17,12 +17,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getPage(slug.join("/"));
   if (!page) return {};
   const canonicalPath = slug.length ? "/" + slug.join("/") + "/" : "/";
+  const socialImage = (page.html.match(/<img\b[^>]*>/gi) || [])
+    .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
+    .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
+  const image = socialImage ? [{ url: socialImage, alt: page.title }] : undefined;
   return {
     title: page.title,
     description: page.description,
     alternates: { canonical: canonicalPath },
-    openGraph: { title: page.title, description: page.description, url: canonicalPath, type: "website" },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description }
+    openGraph: {
+      title: page.title,
+      description: page.description,
+      url: canonicalPath,
+      type: "website",
+      images: image
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+      images: socialImage ? [socialImage] : undefined
+    }
   };
 }
 
@@ -39,6 +54,24 @@ export default async function Page({ params }: Props) {
   ]);
   const isTourPage = slug.length === 1 && tourSlugs.has(slug[0]);
   const pageUrl = "https://smartpointtourism.com" + (slug.length ? "/" + slug.join("/") + "/" : "/");
+  const webPageData = {
+    "@context": "https://schema.org",
+    "@type": slug.length === 1 && slug[0] === "blog" ? "CollectionPage" : "WebPage",
+    "name": page.title,
+    "description": page.description,
+    "url": pageUrl,
+    "inLanguage": "en-AE",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Smart Point Tourism",
+      "url": "https://smartpointtourism.com/"
+    },
+    "publisher": {
+      "@type": "TravelAgency",
+      "name": "Smart Point Tourism LLC",
+      "url": "https://smartpointtourism.com/"
+    }
+  };
   const structuredData = isTourPage ? {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -69,6 +102,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageData).replace(/</g, "\\u003c") }} />
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
       {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }} />}
       {slug.length === 1 && slug[0] === "christmas-offers" ? (
