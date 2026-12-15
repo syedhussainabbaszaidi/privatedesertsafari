@@ -262,3 +262,56 @@ body { margin: 0; }
   .trust-slider-home .ti span { font-size: 9px; }
   .trust-slider-home .trust-controls { margin-top: 5px; }
 }
+
+
+/* Homepage trust strip: match the dedicated tour-page card layout */
+.trust-slider-home {
+  display:block;width:100%;max-width:none;overflow:hidden;
+  padding:clamp(18px,3vw,30px) 0;background:#f2e8d4 !important;
+  border-top:3px solid #c47a20;border-bottom:1px solid #e4d6bd;
+}
+.trust-slider-home .trust-slider-wrap {
+  width:100%;max-width:none;margin:0;padding:0 clamp(14px,3.5vw,34px);
+  box-sizing:border-box;border-left:1px solid #e4d6bd;border-right:1px solid #e4d6bd;
+}
+.trust-slider-home .tbar {
+  display:flex !important;flex-wrap:nowrap !important;align-items:stretch;gap:14px;
+  width:100%;padding:4px 0 8px;margin:0;overflow-x:auto;overflow-y:hidden;
+  background:transparent !important;border:0 !important;border-radius:0;
+  scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.trust-slider-home .tbar::-webkit-scrollbar {display:none}
+.trust-slider-home .ti {
+  display:flex !important;flex:0 0 min(82%,320px);min-width:0;min-height:112px;
+  box-sizing:border-box;align-items:center;gap:14px;padding:16px !important;
+  border:2px solid #f2cba9 !important;border-radius:22px !important;
+  background:#fffaf1 !important;box-shadow:none !important;
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+.trust-slider-home .ti:first-child {padding-left:16px !important;border-left:2px solid #f2cba9 !important}
+.trust-slider-home .ti > i {
+  display:grid;flex:0 0 52px;width:52px;height:52px;place-items:center;
+  border:1px solid #e2c9a4 !important;border-radius:0 !important;
+  background:#f1dfc3 !important;color:#a56519 !important;font-size:21px;
+}
+.trust-slider-home .ti > div {min-width:0}
+.trust-slider-home .ti b {
+  display:block;margin:0;color:#30251a !important;
+  font-size:clamp(14px,2vw,18px);line-height:1.3;font-weight:750;
+}
+.trust-slider-home .ti span {
+  display:block;margin-top:5px;color:#70583d !important;
+  font-size:clamp(12px,1.6vw,15px);line-height:1.4;
+}
+@media (min-width:768px) {
+  .trust-slider-home .tbar {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible}
+  .trust-slider-home .ti {min-height:100px}
+}
+@media (max-width:767.98px) {
+  .trust-slider-home {padding:18px 0 16px}
+  .trust-slider-home .trust-slider-wrap {padding-inline:14px}
+  .trust-slider-home .tbar {gap:12px}
+  .trust-slider-home .ti {flex-basis:min(82%,320px);min-height:112px;padding:16px !important;gap:13px}
+  .trust-slider-home .ti:first-child {padding-left:16px !important}
+}
