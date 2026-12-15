@@ -16,6 +16,15 @@
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
+
+<style>
+.nav-offer-link{color:#f0c77f!important;font-weight:800!important;position:relative}.nav-offer-link:before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:#e7bd75}
+.mlink-offer{background:linear-gradient(100deg,#4b3218,#2a2118)!important;border:1px solid #d9ae67!important;border-radius:10px!important;color:#ffe2ad!important;margin:10px 0!important}
+.home-offer-ribbon{position:relative;z-index:8;display:flex;align-items:center;justify-content:center;gap:28px;padding:14px 52px 14px 20px;background:linear-gradient(100deg,#24190f,#56391d 55%,#25180f);border-top:1px solid #d7ad6c;border-bottom:1px solid #d7ad6c;color:#fff4df}
+.home-offer-ribbon>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.home-offer-ribbon strong{font-size:17px}.home-offer-ribbon small{color:#e3cda9}.offer-kicker{font-size:10px;letter-spacing:1.5px;color:#f1c779;font-weight:800}.home-offer-ribbon>a,.offer-modal-cta{background:#e7bd75;color:#24190f!important;padding:11px 17px;border-radius:5px;text-decoration:none;font-weight:800;white-space:nowrap}.offer-ribbon-close{position:absolute;right:15px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f5dfbd;font-size:24px;cursor:pointer}
+.offer-modal{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px}.offer-modal.is-open{display:flex}.offer-modal-backdrop{position:absolute;inset:0;background:#090705d9;backdrop-filter:blur(6px)}.offer-modal-card{position:relative;z-index:1;width:min(490px,100%);padding:42px 32px 34px;text-align:center;border:1px solid #d9ae67;border-radius:18px;background:radial-gradient(circle at top right,#67431f,#201810 60%);box-shadow:0 24px 90px #0009;color:#fff5e4}.offer-modal-card>span{color:#edc47d;font-size:11px;font-weight:800;letter-spacing:2px}.offer-modal-card h2{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:16px 0;color:#fff}.offer-modal-card p{color:#e0ceb3;line-height:1.65}.offer-modal-cta{display:inline-block;margin:12px 0 15px}.offer-modal-card small{display:block;color:#cdbb9e}.offer-modal-close{position:absolute;right:15px;top:10px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
+@media(max-width:767px){.home-offer-ribbon{justify-content:space-between;gap:12px;padding:13px 38px 13px 14px}.home-offer-ribbon>div{display:grid;gap:3px}.home-offer-ribbon strong{font-size:14px}.home-offer-ribbon small{font-size:11px}.home-offer-ribbon>a{font-size:11px;padding:10px 11px}.offer-kicker{font-size:9px}}
+</style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -93,6 +102,7 @@
             </div>
           </div>
           <a href="quad-bike-ride.html" class="">Quad Bike</a>
+          <a href="christmas-offers.html" class="nav-offer-link">✦ Special Offers</a>
           <a href="tickets.html" class="">Tickets</a>
           <a href="about.html" class="">About Us</a>
           <a href="blog.html" class="">Blog</a>
@@ -103,6 +113,8 @@
       </div>
     </div>
   </header>
+<section class="home-offer-ribbon" aria-label="Seasonal special offers"><div><span class="offer-kicker">LIMITED SEASON OFFERS</span><strong>Dubai adventures. Special prices.</strong><small>Desert Safari · VIP · Quad Bike · Dune Buggy</small></div><a href="christmas-offers.html">Explore Offers <i class="fas fa-arrow-right"></i></a><button type="button" class="offer-ribbon-close" aria-label="Dismiss offer">×</button></section>
+<div class="offer-modal" id="seasonOfferModal" aria-hidden="true"><div class="offer-modal-backdrop" data-offer-close></div><div class="offer-modal-card" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle"><button class="offer-modal-close" type="button" data-offer-close aria-label="Close">×</button><span>✦ SEASONAL SPECIAL</span><h2 id="offerModalTitle">Your Dubai adventure deserves a special offer.</h2><p>Explore limited-season rates on evening safari, VIP experiences, quad bikes and dune buggies.</p><a class="offer-modal-cta" href="christmas-offers.html">Explore All Offers <i class="fas fa-arrow-right"></i></a><small>Tap to view tours & enquire on WhatsApp.</small></div></div>
 
   <!-- Mobile Slide Drawer -->
   <div id="drawerScrim" class="scrim"></div>
@@ -124,6 +136,7 @@
             <span class="mlink-tag">Quad Bike <span class="mlink-pill">Top Pick</span></span>
             <i class="fa-solid fa-arrow-right-long"></i>
           </a>
+          <a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">✦ Christmas Special Offers <span class="mlink-pill">SAVE</span></span><i class="fa-solid fa-arrow-right-long"></i></a>
           <a class="mlink" href="tickets.html">Tickets &amp; Parks <i class="fa-solid fa-arrow-right-long"></i></a>
           <a class="mlink" href="about.html">About Us <i class="fa-solid fa-arrow-right-long"></i></a>
           <a class="mlink" href="blog.html">Blog <i class="fa-solid fa-arrow-right-long"></i></a>
@@ -1492,5 +1505,16 @@
   <script src="assets/js/gsap.min.js"></script>
   <script src="assets/js/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>
+<script>
+(function(){
+ const modal=document.getElementById('seasonOfferModal'); if(!modal)return;
+ const close=()=>{modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true')};
+ const open=()=>{modal.classList.add('is-open');modal.setAttribute('aria-hidden','false')};
+ modal.querySelectorAll('[data-offer-close]').forEach(el=>el.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ const dismiss=document.querySelector('.offer-ribbon-close');if(dismiss)dismiss.addEventListener('click',()=>{const bar=document.querySelector('.home-offer-ribbon');if(bar)bar.remove()});
+ if(!sessionStorage.getItem('seasonOfferSeen')){setTimeout(()=>{open();sessionStorage.setItem('seasonOfferSeen','1')},1800)}
+})();
+</script>
 </body>
 </html>
