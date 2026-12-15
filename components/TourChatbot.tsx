@@ -3,7 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 
 type Lang = "en" | "ar";
-type Stage = "lead" | "category" | "tour" | "interest" | "booking";
+type Stage = "intro" | "lead" | "category" | "tour" | "interest" | "booking";
 type Tour = { id: string; category: string; name: string; price: number; arCategory: string; arName: string; note: string; arNote: string };
 const tours: Tour[] = [
   { id:"evening", category:"Desert Safari", name:"Evening Desert Safari", price:99, arCategory:"رحلات السفاري الصحراوية", arName:"رحلة سفاري مسائية في الصحراء", note:"Lahbab red dunes, dune bashing, camel ride, BBQ dinner and live entertainment.", arNote:"كثبان لهباب الحمراء، قيادة على الكثبان، ركوب الجمال، عشاء شواء وعروض ترفيهية." },
@@ -49,7 +49,7 @@ const categories = ["Desert Safari", "Adventure Rides", "City Tours", "Cruise & 
 export default function TourChatbot() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
-  const [stage, setStage] = useState<Stage>("lead");
+  const [stage, setStage] = useState<Stage>("intro");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string|null>(null);
@@ -58,7 +58,7 @@ export default function TourChatbot() {
   const t = words[lang];
   const rtl = lang === "ar";
   const filtered = useMemo(() => selectedCategory ? tours.filter(x => x.category === selectedCategory) : tours, [selectedCategory]);
-  const progress = stage === "lead" ? 1 : stage === "category" ? 2 : stage === "tour" ? 3 : 4;
+  const progress = stage === "intro" ? 0 : stage === "lead" ? 1 : stage === "category" ? 2 : stage === "tour" ? 3 : 4;
 
   function start(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -95,6 +95,19 @@ export default function TourChatbot() {
         {[1,2,3,4].map(n=><span key={n} className={n <= progress ? "is-active" : ""} />)}
       </div>
       <div className="sp-chat-body">
+        {stage === "intro" && <>
+          <div className="sp-chat-welcome sp-chat-intro">
+            <span className="sp-chat-eyebrow">SMART POINT TOURISM</span>
+            <h3>{t.welcome}</h3>
+            <p>{rtl ? "اكتشف أفضل التجارب والجولات في الإمارات. اختر لغتك وسنساعدك في العثور على الرحلة المناسبة." : "Discover memorable UAE experiences. Choose your language and let us help you find the right tour."}</p>
+          </div>
+          <div className="sp-chat-langs sp-chat-intro-langs">
+            <button type="button" className={`sp-chat-lang ${lang==="en"?"is-selected":""}`} aria-pressed={lang==="en"} onClick={()=>setLang("en")}>English</button>
+            <button type="button" className={`sp-chat-lang ${lang==="ar"?"is-selected":""}`} aria-pressed={lang==="ar"} onClick={()=>setLang("ar")}>العربية</button>
+          </div>
+          <button className="sp-chat-primary" type="button" onClick={()=>setStage("lead")}>{rtl ? "ابدأ التخطيط" : "Start planning"}<span aria-hidden="true">→</span></button>
+          <p className="sp-chat-privacy">✦ {rtl ? "مساعدك السياحي في دبي والإمارات" : "Your friendly UAE tour planning assistant"}</p>
+        </>}
         {stage === "lead" && <>
           <div className="sp-chat-welcome"><span className="sp-chat-eyebrow">SMART POINT TOURISM</span><h3>{t.welcome}</h3><p>{t.hello}</p></div>
           <form onSubmit={start} className="sp-chat-form">
