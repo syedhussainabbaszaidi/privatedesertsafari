@@ -28,6 +28,12 @@ export default function LegacyPage({ html, scripts }: { html: string; scripts: S
         }
         injected.push(script);
       }
+      // Next.js mounts this legacy HTML after the browser's real DOMContentLoaded
+      // event. Replay it once after every legacy dependency has loaded so the
+      // original theme initializers (mobile drawer, sliders, filters, etc.) run.
+      if (!cancelled) {
+        document.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
+      }
     }
     void run();
     return () => {
