@@ -884,3 +884,20 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
   .ds-mitem { padding:15px !important; }
   .ds-vis-cap strong { font-size:1.35rem !important; }
 }
+
+
+/* Full-width trust ribbon: remove the contrasting sand gutters at both edges
+   so the background remains one continuous ivory tone on every route. */
+.trust {
+  background:#fffaf1 !important;
+  border-top:3px solid #c47a20 !important;
+  border-bottom:1px solid #e4d6bd !important;
+}
+.trust > .container,
+.trust .container {
+  background:transparent !important;
+}
+.trust .tbar {
+  background:#fffaf1 !important;
+  border-color:#e4d6bd !important;
+}
