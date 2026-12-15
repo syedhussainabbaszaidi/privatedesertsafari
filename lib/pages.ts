@@ -24,9 +24,11 @@ export function getPage(slug: string): PageData | null {
   const bodyMatch = source.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   // Legacy pages keep page-specific responsive CSS in <head>. Preserve those
   // styles when moving the body markup into the Next.js page container.
-  const headStyles = headMatch
-    ? Array.from(headMatch[1].matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi), match => match[0]).join("\n")
-    : "";
+  const headStyles = slug === "christmas-offers"
+    ? ""
+    : headMatch
+      ? Array.from(headMatch[1].matchAll(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi), match => match[0]).join("\\n")
+      : "";
   let html = (headStyles ? headStyles + "\n" : "") + (bodyMatch ? bodyMatch[1] : source);
   const scripts: { src?: string; code?: string }[] = [];
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_all, attrs, code) => {
@@ -45,5 +47,20 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/((?:src|href)=["'])css\//gi, "$1/smartpointtourism/css/");
   html = html.replace(/((?:src|href)=["'])js\//gi, "$1/smartpointtourism/js/");
   html = html.replace(/url\((["']?)assets\//gi, "url($1/smartpointtourism/assets/");
+  // Christmas-only presentation additions; all original booking content and URLs stay intact.
+  if (slug === "christmas-offers") {
+    const countdown = `<section class="christmas-countdown" aria-label="Christmas offer countdown">
+      <h2>Offer Ends In</h2>
+      <div class="countdown-grid">
+        <div class="countdown-unit"><strong data-countdown-days>00</strong><span>Days</span></div>
+        <div class="countdown-unit"><strong data-countdown-hours>00</strong><span>Hours</span></div>
+        <div class="countdown-unit"><strong data-countdown-minutes>00</strong><span>Minutes</span></div>
+        <div class="countdown-unit"><strong data-countdown-seconds>00</strong><span>Seconds</span></div>
+      </div>
+      <p class="countdown-hurry">Hurry! Limited Seats Available</p>
+    </section>`;
+    html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
+    html = html.replace('</div></main>\\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\\n<section class="section" style="padding-top:0">');
+  }
   return { slug, title, description, html, scripts };
 }
