@@ -422,3 +422,182 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
   background:#f1dfc3 !important;
   color:#30251a !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   Desktop mega menu: light premium palette with an image-led feature panel
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .site-h .dnav .mega { padding-top:14px !important; }
+  .site-h .dnav .mega .mpanel {
+    display:grid !important;
+    grid-template-columns:minmax(245px,290px) minmax(0,1fr) !important;
+    background:#fffaf1 !important;
+    color:#30251a !important;
+    border:1px solid #e4d2b5 !important;
+    border-top:3px solid #c47a20 !important;
+    border-radius:16px !important;
+    overflow:hidden !important;
+    box-shadow:0 22px 55px rgba(48,33,16,.18) !important;
+  }
+  .site-h .dnav .mega .mfeat {
+    min-height:340px !important;
+    border-right:1px solid #e5d4b9 !important;
+    background-size:cover !important;
+    background-position:center !important;
+    color:#fff !important;
+  }
+  .site-h .dnav .mega .mcols {
+    background:#fffaf1 !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    min-width:0 !important;
+  }
+  .site-h .dnav .mega .mg {
+    min-width:0 !important;
+    padding:1.45rem 1.15rem !important;
+    background:#fffaf1 !important;
+  }
+  .site-h .dnav .mega .mg + .mg {
+    border-left:1px solid #eee1ce !important;
+  }
+  .site-h .dnav .mega .mg h4,
+  .site-h .dnav .mega .mg h4 a {
+    color:#80501d !important;
+    font-size:.76rem !important;
+    letter-spacing:.055em !important;
+    border-color:#ead9bf !important;
+  }
+  .site-h .dnav .mega .mg h4 i {
+    width:29px !important;
+    height:29px !important;
+    background:#f1dfc3 !important;
+    color:#a56519 !important;
+    border:1px solid #e3cba8 !important;
+    border-radius:9px !important;
+  }
+  .site-h .dnav .mega .mg li a,
+  .site-h .dnav .mega .mg li a:visited {
+    color:#59452f !important;
+    border-left:2px solid transparent !important;
+    border-radius:7px !important;
+    font-size:.84rem !important;
+    line-height:1.35 !important;
+    padding:.52rem .55rem !important;
+    margin:0 !important;
+  }
+  .site-h .dnav .mega .mg li a::before {
+    background:#c47a20 !important;
+    flex-basis:5px !important;
+  }
+  .site-h .dnav .mega .mg li a:hover,
+  .site-h .dnav .mega .mg li a:focus-visible {
+    color:#754613 !important;
+    background:#f6ead8 !important;
+    border-left-color:#c47a20 !important;
+    padding-left:.7rem !important;
+  }
+  .site-h .dnav .mega .mg li a:hover::before { background:#a8650f !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Inner-page FAQ repair: consistent two-column desktop cards and mobile stack
+   -------------------------------------------------------------------------- */
+.faq-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:16px !important;
+  width:100% !important;
+  max-width:100% !important;
+  flex:0 0 100% !important;
+  counter-reset:faq-num !important;
+  padding:0 !important;
+}
+.faq-grid .faq-item {
+  min-width:0 !important;
+  width:100% !important;
+  margin:0 !important;
+  background:#fffdf8 !important;
+  border:1px solid #e4d6bd !important;
+  border-top:3px solid #c47a20 !important;
+  border-radius:15px !important;
+  overflow:hidden !important;
+  box-shadow:0 8px 22px rgba(70,48,18,.055) !important;
+  transform:none !important;
+}
+.faq-grid .faq-item:hover,
+.faq-grid .faq-item.open {
+  border-color:#d5b17d !important;
+  border-top:3px solid #a8650f !important;
+  box-shadow:0 12px 28px rgba(70,48,18,.09) !important;
+}
+.faq-grid .faq-btn {
+  min-height:112px !important;
+  padding:19px 20px !important;
+  gap:14px !important;
+  align-items:center !important;
+  background:#fffdf8 !important;
+  color:#30251a !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+  line-height:1.5 !important;
+  text-align:left !important;
+}
+.faq-grid .faq-item.open .faq-btn { background:#f6ead8 !important; color:#30251a !important; }
+.faq-grid .faq-btn span {
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  gap:9px !important;
+  color:#30251a !important;
+}
+.faq-grid .faq-btn span::before {
+  content:"QUESTION " counter(faq-num) !important;
+  display:inline-flex !important;
+  padding:4px 8px !important;
+  border-radius:5px !important;
+  background:#f1dfc3 !important;
+  color:#8b581d !important;
+  font-size:9px !important;
+  letter-spacing:.09em !important;
+}
+.faq-grid .faq-item.open .faq-btn span::before {
+  background:#c47a20 !important;
+  color:#fff !important;
+}
+.faq-grid .faq-btn i {
+  flex:0 0 32px !important;
+  width:32px !important;
+  height:32px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:9px !important;
+  background:#f4e7d3 !important;
+  border:1px solid #e5d1b0 !important;
+  color:#80501d !important;
+}
+.faq-grid .faq-item.open .faq-btn i {
+  background:#c47a20 !important;
+  border-color:#c47a20 !important;
+  color:#fff !important;
+}
+.faq-grid .faq-body { height:0; overflow:hidden; }
+.faq-grid .faq-inner {
+  padding:16px 20px 20px !important;
+  background:#fffdf8 !important;
+  border-top:1px solid #eadcc6 !important;
+  color:#65513c !important;
+  font-size:14px !important;
+  line-height:1.75 !important;
+}
+@media(max-width:991.98px) {
+  .faq-grid { grid-template-columns:1fr !important; gap:12px !important; }
+  .faq-grid .faq-btn { min-height:0 !important; padding:16px !important; }
+  .faq-grid .faq-inner { padding:14px 16px 17px !important; }
+}
+@media(max-width:575.98px) {
+  .faq-grid { gap:10px !important; }
+  .faq-grid .faq-item { border-radius:12px !important; }
+  .faq-grid .faq-btn { font-size:14px !important; }
+}
