@@ -21,9 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
     .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
   const image = socialImage ? [{ url: socialImage, alt: page.title }] : undefined;
-  const heroBackground = (page.html.match(/<section\b[^>]*class=["'][^"']*\bphero\b[^"']*["'][^>]*style=["'][^"']*background-image:\s*url\(([^)]+)\)/i) || [])[1];
-  const heroSlide = (page.html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1];
-  const heroImage = (heroBackground || heroSlide || "").replace(/^["']|["']$/g, "");
 
   return {
     title: page.title,
