@@ -3466,3 +3466,78 @@ a.btn,
     font-size: 1.15rem;
   }
 }
+
+
+/* Next.js legacy-page compatibility: mobile navigation + card price badges */
+@media (max-width: 767.98px) {
+  #burgerBtn {
+    position: relative;
+    z-index: 1045;
+    flex: 0 0 40px;
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  #drawerScrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1048;
+    pointer-events: none;
+  }
+
+  #drawerScrim.on {
+    pointer-events: auto;
+  }
+
+  #mobileDrawer {
+    position: fixed;
+    z-index: 1049;
+    max-width: min(88vw, 390px);
+    height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #mobileDrawer .dbody {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tc-img {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  .tc-img .tc-price {
+    right: 0;
+    left: auto;
+    bottom: 0;
+    z-index: 3;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    width: max-content;
+    max-width: calc(100% - 12px);
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: visible;
+    padding: 0.42rem 0.68rem;
+    font-size: clamp(0.78rem, 3.2vw, 0.94rem);
+    line-height: 1.25;
+  }
+
+  .tc-img .tc-price small {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.68rem;
+  }
+}
