@@ -12,12 +12,19 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
+function getHeroImage(html: string) {
+  const heroBackground = (html.match(/<section\b[^>]*class=["'][^"']*\bphero\b[^"']*["'][^>]*style=["'][^"']*background-image:\s*url\(([^)]+)\)/i) || [])[1];
+  const heroSlide = (html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1];
+  return (heroBackground || heroSlide || "").replace(/^["']|["']$/g, "");
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug = [] } = await params;
   const page = getPage(slug.join("/"));
   if (!page) return {};
   const canonicalPath = slug.length ? "/" + slug.join("/") + "/" : "/";
-  const socialImage = (page.html.match(/<img\b[^>]*>/gi) || [])
+  const heroImage = getHeroImage(page.html);
+  const socialImage = heroImage || (page.html.match(/<img\b[^>]*>/gi) || [])
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
     .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
   const image = socialImage ? [{ url: socialImage, alt: page.title }] : undefined;
@@ -46,9 +53,7 @@ export default async function Page({ params }: Props) {
   const { slug = [] } = await params;
   const page = getPage(slug.join("/"));
   if (!page) notFound();
-  const heroBackground = (page.html.match(/<section\b[^>]*class=["'][^"']*\bphero\b[^"']*["'][^>]*style=["'][^"']*background-image:\s*url\(([^)]+)\)/i) || [])[1];
-  const heroSlide = (page.html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1];
-  const heroImage = (heroBackground || heroSlide || "").replace(/^["']|["']$/g, "");
+  const heroImage = getHeroImage(page.html);
 
   const tourSlugs = new Set([
     "abu-dhabi-city-tour", "buggy-ride", "deira-cruise-dinner", "dubai-city-tour",
