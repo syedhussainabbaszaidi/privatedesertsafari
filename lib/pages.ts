@@ -41,10 +41,16 @@ export function getPage(slug: string): PageData | null {
     return "";
   });
   html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bwafab-pill\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
-  // Add one reliable Christmas Offer link to every mobile drawer.
-  // Remove any older offer variants first, then insert into the main drawer before Tickets.
-  html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
+  // Use the homepage navigation as the single source of truth on every route.
+  const homeSource = fs.readFileSync(path.join(contentDir, "index.html"), "utf8");
+  const homeBody = (homeSource.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [,""])[1];
+  const homeHeader = (homeBody.match(/<header\b[\s\S]*?<\/header>/i) || [])[0];
+  const homeDrawer = (homeBody.match(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i) || [])[0];
+  if (homeHeader) html = html.replace(/<header\b[\s\S]*?<\/header>/i, homeHeader);
+  if (homeDrawer) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
+  // Keep exactly one prominent Christmas Offer entry in the shared mobile drawer.
   const christmasDrawerLink = '<a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Christmas Offer <span class="mlink-pill">CHRISTMAS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
+  html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
   const drawerStart = html.search(/<aside\b[^>]*id=["']mobileDrawer["']/i);
   if (drawerStart >= 0) {
     const ticketsIndex = html.slice(drawerStart).search(/<a\b(?=[^>]*href=["']tickets\.html(?:[?#][^"']*)?["'])[^>]*>/i);
@@ -53,13 +59,8 @@ export function getPage(slug: string): PageData | null {
       html = html.slice(0, insertAt) + christmasDrawerLink + "\n          " + html.slice(insertAt);
     }
   }
-  // The offer styling used to exist only in the homepage's embedded stylesheet.
-  // Inject it globally so the link is visible and tappable on every route.
-  const christmasDrawerStyles = `<style id="christmas-drawer-global">
-    .drawer .dbody a.mlink.mlink-offer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:linear-gradient(105deg,#493018,#261c14)!important;border:1px solid #d9ae67!important;border-radius:10px!important;color:#fff0d2!important;margin:10px 0!important;padding:1rem!important;min-height:54px!important;position:relative!important;z-index:2!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 3px 0 #e9c887,0 5px 16px #0003!important}
-    .drawer .dbody a.mlink.mlink-offer .mlink-tag{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#fff0d2!important}
-    .drawer .dbody a.mlink.mlink-offer .mlink-pill{display:inline-flex!important;align-items:center!important;background:#e9c887!important;color:#241a0e!important;border-radius:4px!important;padding:4px 7px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.5px!important}
-  </style>`;
+  // Global styling ensures the shared offer item remains visible and tappable on every page.
+  const christmasDrawerStyles = '<style id="christmas-drawer-global">.drawer .dbody a.mlink.mlink-offer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:linear-gradient(105deg,#493018,#261c14)!important;border:1px solid #d9ae67!important;border-radius:10px!important;color:#fff0d2!important;margin:10px 0!important;padding:1rem!important;min-height:54px!important;position:relative!important;z-index:2!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 3px 0 #e9c887,0 5px 16px #0003!important}.drawer .dbody a.mlink.mlink-offer .mlink-tag{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#fff0d2!important}.drawer .dbody a.mlink.mlink-offer .mlink-pill{display:inline-flex!important;align-items:center!important;background:#e9c887!important;color:#241a0e!important;border-radius:4px!important;padding:4px 7px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.5px!important}</style>';
   html = html.replace(/<style id="christmas-drawer-global">[\s\S]*?<\/style>/i, "");
   html = christmasDrawerStyles + "\n" + html;
 
