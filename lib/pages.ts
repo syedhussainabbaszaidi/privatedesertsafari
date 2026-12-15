@@ -43,14 +43,14 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bwafab-pill\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
   // Add one reliable Christmas Offer link to every mobile drawer.
   // Remove any older offer variants first, then insert into the main drawer before Tickets.
-  html = html.replace(/<a\\b(?=[^>]*class=["'][^"']*\\bmlink-offer\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/a>/gi, "");
+  html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
   const christmasDrawerLink = '<a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Christmas Offer <span class="mlink-pill">CHRISTMAS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
-  const drawerStart = html.search(/<aside\\b[^>]*id=["']mobileDrawer["']/i);
+  const drawerStart = html.search(/<aside\b[^>]*id=["']mobileDrawer["']/i);
   if (drawerStart >= 0) {
-    const ticketsIndex = html.slice(drawerStart).search(/<a\\b(?=[^>]*href=["']tickets\\.html(?:[?#][^"']*)?["'])[^>]*>/i);
+    const ticketsIndex = html.slice(drawerStart).search(/<a\b(?=[^>]*href=["']tickets\.html(?:[?#][^"']*)?["'])[^>]*>/i);
     if (ticketsIndex >= 0) {
       const insertAt = drawerStart + ticketsIndex;
-      html = html.slice(0, insertAt) + christmasDrawerLink + "\\n          " + html.slice(insertAt);
+      html = html.slice(0, insertAt) + christmasDrawerLink + "\n          " + html.slice(insertAt);
     }
   }
   // The offer styling used to exist only in the homepage's embedded stylesheet.
@@ -60,8 +60,8 @@ export function getPage(slug: string): PageData | null {
     .drawer .dbody a.mlink.mlink-offer .mlink-tag{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#fff0d2!important}
     .drawer .dbody a.mlink.mlink-offer .mlink-pill{display:inline-flex!important;align-items:center!important;background:#e9c887!important;color:#241a0e!important;border-radius:4px!important;padding:4px 7px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.5px!important}
   </style>`;
-  html = html.replace(/<style id="christmas-drawer-global">[\\s\\S]*?<\\/style>/i, "");
-  html = christmasDrawerStyles + "\\n" + html;
+  html = html.replace(/<style id="christmas-drawer-global">[\s\S]*?<\/style>/i, "");
+  html = christmasDrawerStyles + "\n" + html;
 
   html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/smartpointtourism/$2"');
   html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/smartpointtourism/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
