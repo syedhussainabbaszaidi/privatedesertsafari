@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 4. GSAP 3 + ScrollTrigger Animations Across Every Section
-  if (!prefersReduced && hasGSAP && typeof ScrollTrigger !== 'undefined') {
+  if (!prefersReduced && hasGSAP && typeof ScrollTrigger !== 'undefined' && window.matchMedia('(min-width: 768px)').matches) {
     gsap.registerPlugin(ScrollTrigger);
 
     // Floating Trust Bar Pop-In
