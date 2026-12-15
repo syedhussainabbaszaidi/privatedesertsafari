@@ -310,3 +310,115 @@ body, main { color:#292117 !important; }
   .faq-btn i { color:#a66a25 !important; }
   .cta-band { background-position:center !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   Site-wide final contrast QA: light surfaces must never inherit white labels
+   -------------------------------------------------------------------------- */
+
+/* Trust ribbon sits directly under the hero; it is intentionally light now. */
+.trust {
+  background:#f2e8d4 !important;
+  border-top:3px solid #c47a20 !important;
+  border-bottom:1px solid #e4d6bd !important;
+}
+.trust .tbar { background:#fffaf1 !important; border:1px solid #e4d6bd !important; }
+.trust .ti {
+  background:transparent !important;
+  border-left-color:#e4d6bd !important;
+}
+.trust .ti b { color:#30251a !important; }
+.trust .ti span { color:#70583d !important; }
+.trust .ti > i {
+  background:#f1dfc3 !important;
+  border:1px solid #e2c9a4 !important;
+  color:#a56519 !important;
+}
+.trust .ti:hover > i {
+  background:#c47a20 !important;
+  border-color:#c47a20 !important;
+  color:#fff !important;
+}
+
+/* Outline buttons were designed for photo/dark areas. Give them a real
+   background + dark label whenever they appear on a light content surface. */
+.sec:not(.hero-cine) .btn-outline-light-lux,
+.trust .btn-outline-light-lux,
+.qb-band .btn-outline-light-lux,
+.qb-row .btn-outline-light-lux,
+.tc .btn-outline-light-lux,
+.cta-band .btn-outline-light-lux {
+  background:#fff7e9 !important;
+  color:#704719 !important;
+  border:1.5px solid #d8bd95 !important;
+  border-left:4px solid #c47a20 !important;
+}
+.sec:not(.hero-cine) .btn-outline-light-lux::before,
+.trust .btn-outline-light-lux::before,
+.qb-band .btn-outline-light-lux::before,
+.qb-row .btn-outline-light-lux::before,
+.tc .btn-outline-light-lux::before,
+.cta-band .btn-outline-light-lux::before {
+  background:#c47a20 !important;
+}
+.sec:not(.hero-cine) .btn-outline-light-lux:hover,
+.sec:not(.hero-cine) .btn-outline-light-lux:focus-visible,
+.trust .btn-outline-light-lux:hover,
+.qb-band .btn-outline-light-lux:hover,
+.qb-row .btn-outline-light-lux:hover,
+.tc .btn-outline-light-lux:hover,
+.cta-band .btn-outline-light-lux:hover {
+  color:#fff !important;
+  border-color:#a8650f !important;
+}
+.sec:not(.hero-cine) .btn-outline-light-lux i,
+.trust .btn-outline-light-lux i,
+.qb-band .btn-outline-light-lux i,
+.qb-row .btn-outline-light-lux i,
+.tc .btn-outline-light-lux i,
+.cta-band .btn-outline-light-lux i { color:inherit !important; }
+
+/* Bootstrap light buttons on the espresso footer keep dark readable lettering. */
+.site-f .btn-light,
+.site-f a.btn-light,
+.site-f button.btn-light {
+  background:#fffaf1 !important;
+  color:#30251a !important;
+  border:1px solid #e5d4b9 !important;
+}
+.site-f .btn-light:hover {
+  background:#f1dfc3 !important;
+  color:#30251a !important;
+}
+
+/* Card action bars and small action links need their own explicit contrast. */
+.tc-act { background:#f2e8d4 !important; }
+.tc-more, .tc-more:visited { color:#704719 !important; }
+.tc-more:hover { color:#a56519 !important; }
+.qb-row-cta .btn-gold,
+.tc-act .btn-gold { color:#fff !important; }
+.qb-row-cta .btn-outline-light-lux { min-width:88px; }
+
+/* Consistent keyboard focus and disabled states for every interactive control. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline:3px solid #c47a20 !important;
+  outline-offset:3px !important;
+}
+button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
+  opacity:.58;
+  cursor:not-allowed;
+}
+
+/* Avoid accidental white-on-white labels on Bootstrap and legacy buttons. */
+.sec:not(.hero-cine) .btn-light,
+.sec:not(.hero-cine) a.btn-light,
+.sec:not(.hero-cine) button.btn-light {
+  background:#fffaf1 !important;
+  color:#30251a !important;
+  border:1px solid #e5d4b9 !important;
+}
+.sec:not(.hero-cine) .btn-light:hover {
+  background:#f1dfc3 !important;
+  color:#30251a !important;
+}
