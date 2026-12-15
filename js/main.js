@@ -18,25 +18,39 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
 
 
-  // Homepage trust highlights slider — independent from the hero carousel.
-  const trustSliderEl = document.querySelector('.trust-swiper');
-  if (trustSliderEl && typeof Swiper !== 'undefined' && !trustSliderEl.swiper) {
+  // Responsive trust highlights slider — controls are scoped to this slider only.
+  document.querySelectorAll('.trust-slider-home .trust-swiper').forEach(function (trustSliderEl) {
+    if (typeof Swiper === 'undefined' || trustSliderEl.swiper) return;
+    const trustRoot = trustSliderEl.closest('.trust-slider-home');
+    if (!trustRoot) return;
+    const prev = trustRoot.querySelector('.trust-prev');
+    const next = trustRoot.querySelector('.trust-next');
+    const pagination = trustRoot.querySelector('.trust-pagination');
+
     new Swiper(trustSliderEl, {
       loop: true,
-      speed: 650,
-      slidesPerView: 3,
+      loopAdditionalSlides: 2,
+      speed: 550,
+      slidesPerView: 1,
+      slidesPerGroup: 1,
       spaceBetween: 0,
+      centeredSlides: false,
       watchOverflow: true,
-      autoplay: prefersReduced ? false : { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
-      pagination: { el: '.trust-pagination', clickable: true },
-      navigation: { nextEl: '.trust-next', prevEl: '.trust-prev' },
+      observer: true,
+      observeParents: true,
+      autoplay: prefersReduced ? false : {
+        delay: 3000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: pagination ? { el: pagination, clickable: true } : undefined,
+      navigation: prev && next ? { prevEl: prev, nextEl: next } : undefined,
       breakpoints: {
-        0: { slidesPerView: 1.12, spaceBetween: 0 },
-        576: { slidesPerView: 2, spaceBetween: 0 },
-        992: { slidesPerView: 3, spaceBetween: 0 }
+        576: { slidesPerView: 2 },
+        992: { slidesPerView: 4 }
       }
     });
-  }
+  });
 
   // Back to Top
   document.querySelectorAll('.totop').forEach(function (btn) {
