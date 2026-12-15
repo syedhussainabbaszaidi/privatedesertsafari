@@ -522,3 +522,14 @@ document.addEventListener('keydown', function (event) {
     heading.click();
   }
 });
+
+
+// Prepare accessible footer accordion controls after legacy HTML is injected.
+function setupMobileFooterAccordions() {
+  document.querySelectorAll('.site-f .fmain > div:nth-child(2) h5, .site-f .fmain > div:nth-child(3) h5').forEach(function (heading) {
+    heading.setAttribute('role', 'button');
+    heading.setAttribute('tabindex', '0');
+    heading.setAttribute('aria-expanded', heading.parentElement.classList.contains('footer-menu-open') ? 'true' : 'false');
+  });
+}
+document.addEventListener('DOMContentLoaded', setupMobileFooterAccordions);
