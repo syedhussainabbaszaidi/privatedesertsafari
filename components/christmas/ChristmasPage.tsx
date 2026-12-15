@@ -132,7 +132,7 @@ export default function ChristmasPage({ html, scripts }: { html: string; scripts
 
     const hero = page.querySelector<HTMLElement>(".hero");
     const heroTitle = hero?.querySelector("h1");
-    if (heroTitle && !reducedMotion) {
+    if (hero && heroTitle && !reducedMotion) {
       gsap.fromTo(heroTitle, { y: 58, opacity: 0, rotateX: -12, transformPerspective: 700 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, ease: "power3.out", delay: .18 });
       gsap.fromTo(hero.querySelectorAll("p, .eyebrow, .actions, .proof"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .75, stagger: .12, delay: .42, ease: "power2.out" });
     }
