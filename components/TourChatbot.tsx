@@ -24,7 +24,7 @@ const tours = [
   ["Can-Am Maverick X3 Dune Buggy",750,"Drive a Can-Am Maverick X3 over the dunes. Ask about 2- and 4-seater options.","buggy-ride.html",["buggy","can-am","maverick"]],
   ["Dubai City Tour",119,"Discover Dubai landmarks and city highlights.","dubai-city-tour.html",["dubai city tour"]],
   ["Abu Dhabi City Tour",119,"Explore Abu Dhabi highlights and cultural attractions.","abu-dhabi-city-tour.html",["abu dhabi","abudhabi"]],
-  ["Hatta Mountain & Dam Tour",180,"Enjoy mountain scenery and Hatta Dam.","hatta","hatta-dam-tour.html",["hatta","dam tour"]],
+  ["Hatta Mountain & Dam Tour",180,"Enjoy mountain scenery and Hatta Dam.","hatta-dam-tour.html",["hatta","dam tour"]],
   ["Oman Musandam Tour",180,"Ask our team about itinerary, transport and availability.","oman-musandam-tour.html",["musandam","oman"]],
   ["Dubai Marina Dhow Cruise Dinner",119,"Dhow cruise dinner along Dubai Marina with buffet and entertainment.","marina-cruise-dinner.html",["marina cruise","marina dhow"]],
   ["Deira Creek Dhow Cruise Dinner",69,"Traditional dhow cruise at Deira Creek with buffet dining.","deira-cruise-dinner.html",["deira cruise","creek cruise"]],
