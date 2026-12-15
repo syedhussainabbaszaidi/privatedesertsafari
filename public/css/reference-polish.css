@@ -2052,3 +2052,28 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
 .site-f,.site-f h2,.site-f h3,.site-f h4,
 .site-f p,.site-f li,.site-f a { color:#ead9bb; }
 .site-f a:hover { color:#ffd18e !important; }
+
+
+/* FINAL MOBILE VISIBILITY SAFETY: GSAP/ScrollTrigger must never hide content on phones. */
+@media (max-width: 767.98px) {
+  .gs-hc-in,.gs-hc-card,.shead,.gs-reveal,.tc,.tl li,.why,.flow li,.rvc,.tbar .ti,
+  .hero-cine .hc-stage,.hero-cine .hc-spotlight,.hero-cine .hc-filter-wrap {
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    filter:none !important;
+  }
+  .hero-cine .hc-bg-wrap,
+  .hero-cine .hc-slide,
+  .hero-cine .hc-slide.active,
+  .hero-cine .hc-slide img {
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  .hero-cine .hc-slide:not(.active) { opacity:0 !important; }
+  .hero-cine .hc-slide.active img {
+    object-fit:cover !important;
+    object-position:center 48% !important;
+  }
+  .hero-cine .hc-spotlight .hc-sp-label { display:none !important; }
+}
