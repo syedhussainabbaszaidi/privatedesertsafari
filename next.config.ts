@@ -5,7 +5,19 @@ const nextConfig: NextConfig = {
   basePath: "/smartpointtourism",
   assetPrefix: "/smartpointtourism",
   trailingSlash: true,
-  images: { unoptimized: true }
+  images: { unoptimized: true },
+
+  // Production hardening: do not publish browser source maps or framework headers.
+  productionBrowserSourceMaps: false,
+  poweredByHeader: false,
+  compress: true,
+
+  // Keep production browser bundles clean of development logging.
+  compiler: {
+    removeConsole: {
+      exclude: ["error"]
+    }
+  }
 };
 
 export default nextConfig;
