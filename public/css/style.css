@@ -3555,3 +3555,44 @@ a.btn,
   .sp-chat-intro { padding-bottom:.65rem; }
   .sp-chat-intro-langs { margin:.5rem 0 1rem; }
 }
+
+
+/* Mobile footer accordions + guest review swipe carousel */
+@media (max-width: 767.98px) {
+  .site-f .fmain > div:nth-child(2) h5,
+  .site-f .fmain > div:nth-child(3) h5 {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    cursor:pointer; user-select:none; padding:.85rem 0; margin:0;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .site-f .fmain > div:nth-child(2) h5::after,
+  .site-f .fmain > div:nth-child(3) h5::after {
+    content:"+"; color:var(--gold-bright); font-size:1.35rem; font-weight:400;
+    transition:transform .25s ease;
+  }
+  .site-f .fmain > div.footer-menu-open h5::after { content:"−"; }
+  .site-f .fmain > div:nth-child(2) ul,
+  .site-f .fmain > div:nth-child(3) ul {
+    max-height:0; overflow:hidden; margin:0; padding:0;
+    transition:max-height .3s ease, padding .3s ease;
+  }
+  .site-f .fmain > div.footer-menu-open ul {
+    max-height:520px; padding:.65rem 0 .25rem;
+  }
+  .guest-reviews .reviews-slider-track {
+    display:flex !important; flex-wrap:nowrap !important; gap:.85rem;
+    overflow-x:auto; overflow-y:hidden; margin:0 -.75rem; padding:.35rem .75rem 1rem;
+    scroll-snap-type:x mandatory; scroll-padding-inline:.75rem;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .guest-reviews .reviews-slider-track::-webkit-scrollbar { display:none; }
+  .guest-reviews .reviews-slider-track > [class*="col-"] {
+    flex:0 0 min(88%,360px); width:min(88%,360px); max-width:min(88%,360px);
+    padding:0; scroll-snap-align:start; scroll-snap-stop:always;
+  }
+  .guest-reviews .rvc { height:100%; min-height:260px; }
+}
+@media (min-width: 768px) {
+  .site-f .fmain > div:nth-child(2) ul,
+  .site-f .fmain > div:nth-child(3) ul { max-height:none !important; }
+}
