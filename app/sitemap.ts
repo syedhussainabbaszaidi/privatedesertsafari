@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+export const dynamic = "force-static";
 import { getAllSlugs } from "@/lib/pages";
 export default function sitemap(): MetadataRoute.Sitemap {
   return getAllSlugs().map(slug => ({
