@@ -21,6 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
     .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
   const image = socialImage ? [{ url: socialImage, alt: page.title }] : undefined;
+  const heroBackground = (page.html.match(/<section\b[^>]*class=["'][^"']*\bphero\b[^"']*["'][^>]*style=["'][^"']*background-image:\s*url\(([^)]+)\)/i) || [])[1];
+  const heroSlide = (page.html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1];
+  const heroImage = (heroBackground || heroSlide || "").replace(/^["']|["']$/g, "");
+
   return {
     title: page.title,
     description: page.description,
@@ -102,6 +106,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
+      {heroImage && <link rel="preload" as="image" href={heroImage} fetchPriority="high" />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageData).replace(/</g, "\\u003c") }} />
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
       {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }} />}
