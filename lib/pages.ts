@@ -94,13 +94,21 @@ export function getPage(slug: string): PageData | null {
   }
   // Defer below-the-fold content imagery while keeping brand marks eager.
   // The hero visual is handled separately with a page-specific preload in the route.
+  let firstHomeHeroImage = true;
   html = html.replace(/<img\b([^>]*)>/gi, (_tag, rawAttrs: string) => {
     let attrs = rawAttrs;
     const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
 
     if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
-    if (!isBrandAsset && !/\bloading\s*=/.test(attrs)) attrs += ' loading="lazy"';
+    if (!isBrandAsset && slug === "" && firstHomeHeroImage) {
+      firstHomeHeroImage = false;
+      attrs = attrs.replace(/\sloading=["']lazy["']/i, '');
+      if (!/\bloading\s*=/.test(attrs)) attrs += ' loading="eager"';
+      if (!/\bfetchpriority\s*=/.test(attrs)) attrs += ' fetchpriority="high"';
+    } else if (!isBrandAsset && !/\bloading\s*=/.test(attrs)) {
+      attrs += ' loading="lazy"';
+    }
 
     return '<img' + attrs + '>';
   });
