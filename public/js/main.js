@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', function () {
         .from('.gs-hc-card', { x: 36, opacity: 0, duration: 0.8, clearProps: 'transform' }, '-=0.65');
 
       // Subtle ScrollTrigger Parallax on Hero Backdrop
-      if (typeof ScrollTrigger !== 'undefined') {
+      // Keep the background fixed on phones so the hero image never drifts out of frame.
+      if (typeof ScrollTrigger !== 'undefined' && window.matchMedia('(min-width: 768px)').matches) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.to('.hc-bg-wrap', {
           yPercent: 14,
