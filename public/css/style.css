@@ -3596,3 +3596,76 @@ a.btn,
   .site-f .fmain > div:nth-child(2) ul,
   .site-f .fmain > div:nth-child(3) ul { max-height:none !important; }
 }
+
+
+/* Footer accordion visual reset: override the footer heading's old underline pseudo-element */
+@media (max-width: 767.98px) {
+  .site-f .fmain > div:nth-child(2) h5,
+  .site-f .fmain > div:nth-child(3) h5 {
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-height:54px;
+    margin:0 !important;
+    padding:14px 2px !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(255,255,255,.16) !important;
+    color:var(--gold-bright);
+    cursor:pointer;
+    letter-spacing:.08em;
+    line-height:1.35;
+  }
+  .site-f .fmain > div:nth-child(2) h5::after,
+  .site-f .fmain > div:nth-child(3) h5::after {
+    content:"+";
+    position:static !important;
+    display:inline-flex;
+    flex:0 0 28px;
+    align-items:center;
+    justify-content:center;
+    width:28px !important;
+    height:28px !important;
+    margin-left:12px;
+    bottom:auto !important;
+    left:auto !important;
+    background:rgba(237,103,6,.12) !important;
+    border:1px solid rgba(237,103,6,.35);
+    color:var(--gold-bright);
+    font-size:19px;
+    font-weight:400;
+    line-height:1;
+    transform:none;
+  }
+  .site-f .fmain > div.footer-menu-open h5::after { content:"−"; }
+  .site-f .fmain > div:nth-child(2) ul,
+  .site-f .fmain > div:nth-child(3) ul {
+    display:block !important;
+    max-height:0 !important;
+    overflow:hidden !important;
+    margin:0 !important;
+    padding:0 !important;
+    opacity:0;
+    visibility:hidden;
+    transition:max-height .28s ease, opacity .2s ease, padding .28s ease, visibility .28s;
+  }
+  .site-f .fmain > div.footer-menu-open ul {
+    max-height:560px !important;
+    padding:10px 2px 12px !important;
+    opacity:1;
+    visibility:visible;
+  }
+  .site-f .fmain > div:nth-child(2),
+  .site-f .fmain > div:nth-child(3) { min-width:0; }
+}
+@media (min-width: 768px) {
+  .site-f .fmain > div:nth-child(2) h5,
+  .site-f .fmain > div:nth-child(3) h5 { cursor:default; }
+  .site-f .fmain > div:nth-child(2) ul,
+  .site-f .fmain > div:nth-child(3) ul {
+    display:block !important;
+    max-height:none !important;
+    opacity:1 !important;
+    visibility:visible !important;
+  }
+}
