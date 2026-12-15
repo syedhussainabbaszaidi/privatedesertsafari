@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (heroCine) {
     const slides = Array.from(heroCine.querySelectorAll('.hc-slide'));
     const tabs = Array.from(heroCine.querySelectorAll('.hc-tab'));
+    const filters = Array.from(heroCine.querySelectorAll('.hc-filter'));
     const numEl = document.getElementById('hcNum');
     const tagEl = document.getElementById('hcTag');
     const line1El = document.getElementById('hcLine1');
@@ -95,6 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const tab = tabs[nextIdx];
 
       tabs.forEach((t, i) => t.classList.toggle('active', i === nextIdx));
+      filters.forEach((filter, i) => filter.classList.toggle('active', i === nextIdx));
 
       // Crossfade & Ken Burns background image
       const prevSlide = slides[prevIdx];
@@ -180,6 +182,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { goToSlide(idx); });
+    });
+    filters.forEach(function (filter) {
+      filter.addEventListener('click', function () {
+        const targetIndex = Number(filter.dataset.filterIndex);
+        if (Number.isInteger(targetIndex)) goToSlide(targetIndex);
+      });
     });
     if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide((current - 1 + slides.length) % slides.length); });
     if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide((current + 1) % slides.length); });
