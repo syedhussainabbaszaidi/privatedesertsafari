@@ -41,6 +41,13 @@ export function getPage(slug: string): PageData | null {
     return "";
   });
   html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bwafab-pill\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
+  // Keep one consistent Christmas Offer entry in every page's mobile drawer.
+  const christmasDrawerLink = '<a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Christmas Offer <span class="mlink-pill">CHRISTMAS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
+  html = html.replace(/<a\\b(?=[^>]*class=["'][^"']*\\bmlink-offer\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/a>/gi, christmasDrawerLink);
+  if (html.includes('id="mobileDrawer"') && !html.includes('class="mlink mlink-offer"')) {
+    html = html.replace(/(<button[^>]*id="drawerOpenTours"[^>]*>[\\s\\S]*?<\\/button>)/i, "$1\\n          " + christmasDrawerLink);
+  }
+
   html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/smartpointtourism/$2"');
   html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/smartpointtourism/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
   html = html.replace(/((?:src|href)=["'])assets\//gi, "$1/smartpointtourism/assets/");
