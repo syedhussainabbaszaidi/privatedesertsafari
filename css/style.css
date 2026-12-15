@@ -3544,3 +3544,23 @@ a.btn,
   .hero-cine .hc-stage .btn-gold,
   .hero-cine .hc-stage .btn-outline-light-lux { font-size: .72rem !important; padding-inline: .7rem !important; }
 }
+
+
+/* Homepage trust highlights: stable-position responsive Swiper */
+.trust-slider-home{overflow:hidden;isolation:isolate}
+.trust-slider-home .trust-slider-wrap{position:relative;min-width:0}
+.trust-slider-home .trust-swiper{width:100%;overflow:hidden}
+.trust-slider-home .swiper-wrapper{align-items:stretch}
+.trust-slider-home .swiper-slide{height:auto;min-width:0}
+.trust-slider-home .ti{height:100%;min-height:104px;box-sizing:border-box;padding:1.35rem 1.1rem;border-left:0;border-right:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:1rem}
+.trust-slider-home .ti:first-child{padding-left:1.1rem}
+.trust-slider-home .ti b{white-space:normal}
+.trust-slider-home .trust-controls{display:flex;align-items:center;justify-content:center;gap:13px;padding:0 0 13px}
+.trust-slider-home .trust-controls button{width:30px;height:30px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;color:#f1c27c;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.trust-slider-home .trust-controls button:hover{background:var(--gold);color:#211a14}
+.trust-slider-home .trust-pagination{display:flex;align-items:center;justify-content:center;gap:7px;width:auto!important}
+.trust-slider-home .swiper-pagination-bullet{width:6px;height:6px;margin:0!important;background:#cdbda9;opacity:.5}
+.trust-slider-home .swiper-pagination-bullet-active{width:19px;border-radius:8px;background:var(--gold-bright);opacity:1}
+.trust-slider-home .swiper-button-disabled{opacity:.35;cursor:default}
+@media(max-width:991.98px){.trust-slider-home .ti{padding:1.2rem .9rem}.trust-slider-home .ti:first-child{padding-left:.9rem}}
+@media(max-width:575.98px){.trust-slider-home .ti{min-height:92px;padding:1rem 1.2rem;border-right:0;justify-content:center}.trust-slider-home .ti:first-child{padding-left:1.2rem}.trust-slider-home .ti>i{width:42px;height:42px}.trust-slider-home .trust-controls{padding-bottom:12px}}
