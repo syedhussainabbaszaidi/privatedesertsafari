@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Smart Point Tourism — Dedicated Animations Stylesheet (/css/animations.css)
+   Preloader, Scroll Progress, Custom Cursor, Word Masks, Reduced Motion
+   ========================================================================== */
+
+/* 1. Preloader Curtain */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #06242E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #ffffff;
+  pointer-events: all;
+}
+
+.preloader-logo {
+  height: 58px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.preloader-percent {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: 1px;
+}
+
+.preloader-bar-wrap {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.preloader-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+}
+
+/* 2. Top Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+  z-index: 2100;
+  pointer-events: none;
+}
+
+/* 3. Custom Cursor (Desktop Fine Pointers Only) */
+.cursor-dot,
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-secondary);
+}
+
+.cursor-follower {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(232, 106, 51, 0.55);
+  background: rgba(232, 106, 51, 0.06);
+}
+
+.cursor-follower.is-hovering {
+  border-color: var(--color-primary);
+  background: rgba(11, 59, 73, 0.12);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-follower {
+    display: none !important;
+  }
+}
+
+/* 4. Split-Text Word Mask */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 3px;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* 5. Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .site-preloader,
+  .cursor-dot,
+  .cursor-follower {
+    display: none !important;
+  }
+}
