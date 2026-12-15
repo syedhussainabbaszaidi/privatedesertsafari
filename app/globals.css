@@ -337,3 +337,12 @@ body { margin: 0; }
 .sp-chat-booking-summary span { display:flex; justify-content:space-between; gap:12px; color:#4f4434; font-size:11px; text-align:end; }
 .sp-chat-booking-summary b { color:#927447; font-weight:700; text-align:start; }
 .sp-chat-booking-form .sp-chat-whatsapp { margin-top:3px; }
+
+
+/* Keep scroll gestures inside the assistant; never chain them to the page behind it. */
+.sp-chat-window { overscroll-behavior: contain; }
+.sp-chat-body {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
