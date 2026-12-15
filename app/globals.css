@@ -317,3 +317,11 @@ body { margin: 0; }
   .trust-slider-home .ti {flex-basis:min(82%,320px);min-height:112px;padding:16px !important;gap:13px}
   .trust-slider-home .ti:first-child {padding-left:16px !important}
 }
+
+/* Conversational website assistant */
+.sp-chat-language-select{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:8px;padding:7px 5px;font:inherit;font-size:11px;max-width:66px}.sp-chat-language-select option{color:#211a12}
+.sp-chat-conversation{flex:1;min-height:0}.sp-chat-user-row{display:flex;justify-content:flex-end}.sp-chat-user-bubble{max-width:86%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#292117;color:#fff;font-size:12px;line-height:1.6;white-space:pre-wrap}.sp-chat-bubble{white-space:pre-wrap}
+.sp-chat-suggestions,.sp-chat-quick-tours{display:flex;flex-wrap:wrap;gap:7px}.sp-chat-suggestions button,.sp-chat-quick-tours button{border:1px solid #e3dacb;background:#fff;color:#5b4931;border-radius:20px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer;text-align:left}.sp-chat-suggestions button:hover,.sp-chat-quick-tours button:hover{border-color:#b88a45;background:#fbf6ec}.sp-chat-quick-tours{padding-top:5px}.sp-chat-quick-tours .sp-chat-section-label{width:100%}
+.sp-chat-composer{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eee5d8;background:#fffdfa}.sp-chat-composer input{min-width:0;flex:1;border:1px solid #e3dacb;border-radius:12px;padding:12px;font:inherit;font-size:13px;outline:none;color:#282219}.sp-chat-composer input:focus{border-color:#b88a45;box-shadow:0 0 0 3px #b88a451c}.sp-chat-composer button{width:43px;flex:0 0 43px;border:0;border-radius:12px;background:linear-gradient(145deg,#dfbd7c,#b88b45);color:#21180e;font-size:19px;cursor:pointer}.sp-chat-composer button:disabled{opacity:.45;cursor:not-allowed}
+.sp-chat-booking-form{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #e8ddcb;border-radius:14px;background:#fbf7ef}.sp-chat-booking-form strong{font-size:13px;color:#332719}
+@media(max-width:575px){.sp-chat-window{right:12px;bottom:88px;width:calc(100vw - 24px);max-height:calc(100dvh - 108px)}.sp-chat-launcher{right:16px;bottom:16px}}
