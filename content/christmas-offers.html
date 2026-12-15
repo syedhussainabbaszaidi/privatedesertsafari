@@ -9,18 +9,239 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#081510;--panel:#10271e;--panel2:#153529;--gold:#e9c887;--cream:#fff9ee;--muted:#b9c8be;--line:#e9c88735;--red:#a8323e}
+:root{--bg:#081510;--panel:#10271e;--panel2:#153529;--gold:#e9c887;--cream:#fff9ee;--muted:#c9d4cc;--line:#e9c88745;--red:#a8323e;--christmas-red:#a8323e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Outfit,Arial,sans-serif}a{color:inherit;text-decoration:none}.shell{width:min(1180px,calc(100% - 40px));margin:auto}
-.top{min-height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;color:var(--muted);font-size:13px;background:#091811}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1.1px;color:var(--gold);font-size:12px;white-space:nowrap}.brand span{color:#c4d0c7}.topnav{display:flex;align-items:center;gap:28px}.topnav a,.back-home{color:#dce5dd;font-weight:600}.topnav a:hover,.topnav a.active,.back-home:hover{color:var(--gold)}.topnav a.active{position:relative}.topnav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-25px;height:2px;background:var(--gold)}.back-home{display:none}
-.hero{position:relative;isolation:isolate;min-height:570px;display:flex;align-items:center;overflow:hidden;background:#10281e}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,17,12,.94),rgba(5,20,14,.72) 54%,rgba(5,20,14,.15)),url('/smartpointtourism/assets/images/tours/evening-desert-safari.webp') center 48%/cover}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 20%,#e9c88722,transparent 32%)}.hero-inner{padding:82px 0 76px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #e9c88775;border-radius:30px;padding:9px 14px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}h1{font-size:clamp(48px,7.4vw,88px);line-height:.98;letter-spacing:-2.5px;margin:24px 0 18px;font-weight:900}h1 em{font-style:normal;color:var(--gold)}.hero p{font-size:18px;line-height:1.7;color:#d3ddd5;max-width:620px;margin:0}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:6px;font-weight:800;font-size:14px;transition:.2s}.btn-gold{background:var(--gold);color:#15251c}.btn-ghost{border:1px solid #fff8ed88;color:#fff8ed}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:35px;color:#e3e9e3;font-size:13px}.proof span:before{content:"✓";color:var(--gold);font-weight:900;margin-right:8px}
-.strip{background:#10281e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.strip .shell{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.proofbox{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line)}.proofbox:last-child{border:0}.proofbox b{display:block;color:var(--cream);font-size:14px}.proofbox small{color:var(--muted);font-size:11px}.prooficon{color:var(--gold);font-size:22px}
-.section{padding:82px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 36px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font-size:clamp(32px,4.5vw,48px);margin:8px 0 10px;letter-spacing:-1px}.section-head p{color:var(--muted);line-height:1.7;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:linear-gradient(145deg,#17382b,#0e241b);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-6px);border-color:#e9c887a8;box-shadow:0 18px 42px #0005}.photo{height:220px;position:relative;overflow:hidden;background:#1a3025}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:hover .photo img{transform:scale(1.05)}.tag{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;padding:7px 11px;border-radius:3px;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:800}.cardbody{padding:22px;display:flex;flex-direction:column;flex:1}.cardbody h3{font-size:21px;margin:0 0 9px}.cardbody p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px}.meta{color:var(--gold);font-size:12px;margin:0 0 18px}.cardbody .btn{width:100%;margin-top:auto;min-height:46px}.callout{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:32px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#17382b,#0d2119)}.callout h2{margin:0 0 8px;font-size:28px}.callout p{margin:0;color:var(--muted);line-height:1.6}.faq{max-width:850px;margin:auto}.faq h2{text-align:center;font-size:36px;margin:0 0 22px}.faq details{border-bottom:1px solid var(--line);padding:18px 4px}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);line-height:1.7;margin-bottom:0}.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot .shell{display:flex;align-items:center;justify-content:space-between;gap:15px}.foot strong{color:var(--gold)}.foot a:hover{color:var(--gold)}
+
+.hero{position:relative;isolation:isolate;min-height:570px;padding-top:112px;box-sizing:border-box;display:flex;align-items:center;overflow:hidden;background:#10281e}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,17,12,.94),rgba(5,20,14,.72) 54%,rgba(5,20,14,.15)),url('/smartpointtourism/assets/images/tours/evening-desert-safari.webp') center 48%/cover}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 20%,#e9c8872b,transparent 32%),radial-gradient(circle at 8% 88%,#a8323e22,transparent 28%)}.hero-inner{padding:82px 0 76px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #e9c88775;border-radius:30px;padding:9px 14px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}h1{font-size:clamp(48px,7.4vw,88px);line-height:.98;letter-spacing:-2.5px;margin:24px 0 18px;font-weight:900}h1 em{font-style:normal;color:var(--gold)}.hero p{font-size:18px;line-height:1.7;color:#d3ddd5;max-width:620px;margin:0}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:6px;font-weight:800;font-size:14px;transition:.2s}.btn-gold{background:var(--gold);color:#15251c}.btn-ghost{border:1px solid #fff8ed88;color:#fff8ed}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:35px;color:#e3e9e3;font-size:13px}.proof span:before{content:"✓";color:var(--gold);font-weight:900;margin-right:8px}
+.strip{background:linear-gradient(100deg,#10281e,#18382a,#10281e);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.strip .shell{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.proofbox{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid var(--line)}.proofbox:last-child{border:0}.proofbox b{display:block;color:var(--cream);font-size:14px}.proofbox small{color:var(--muted);font-size:11px}.prooficon{color:var(--gold);font-size:22px}
+.section{padding:82px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 36px}.section-head .eyebrow{margin-bottom:12px}.section-head h2{font-size:clamp(32px,4.5vw,48px);margin:8px 0 10px;letter-spacing:-1px}.section-head p{color:var(--muted);line-height:1.7;margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:linear-gradient(145deg,#17382b,#0e241b);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-6px);border-color:#e9c887a8;box-shadow:0 18px 42px #0005}.photo{height:220px;position:relative;overflow:hidden;background:#1a3025}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:hover .photo img{transform:scale(1.05)}.tag{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;padding:7px 11px;border-radius:3px;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:800}.cardbody{padding:22px;display:flex;flex-direction:column;flex:1}.cardbody h3{font-size:21px;margin:0 0 9px}.cardbody p{color:#d2ddd5;font-size:14px;line-height:1.65;margin:0 0 16px}.meta{color:var(--gold);font-size:12px;margin:0 0 18px}.cardbody .btn{width:100%;margin-top:auto;min-height:46px}.callout{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:32px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#17382b,#0d2119)}.callout h2{margin:0 0 8px;font-size:28px}.callout p{margin:0;color:#d2ddd5;line-height:1.6}.faq{max-width:850px;margin:auto}.faq h2{text-align:center;font-size:36px;margin:0 0 22px}.faq details{border-bottom:1px solid var(--line);padding:18px 4px}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:#d2ddd5;line-height:1.7;margin-bottom:0}.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot .shell{display:flex;align-items:center;justify-content:space-between;gap:15px}.foot strong{color:var(--gold)}.foot a:hover{color:var(--gold)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:530px}.proofbox{padding:0 10px}}
-@media(max-width:620px){.shell{width:calc(100% - 30px)}.top{min-height:56px;font-size:11px}.top-inner{gap:8px}.brand{font-size:9px;letter-spacing:.4px}.topnav{gap:12px}.topnav a{font-size:10px}.topnav a.active:after{bottom:-20px}.back-home{display:none}.hero{min-height:570px}.hero:before{background:linear-gradient(90deg,rgba(5,17,12,.9),rgba(5,20,14,.64)),url('/smartpointtourism/assets/images/tours/evening-desert-safari.webp') 60% center/cover}.hero-inner{padding:70px 0 58px}h1{font-size:51px;letter-spacing:-1.7px}.hero p{font-size:15px}.proof{display:grid;gap:10px}.strip .shell{grid-template-columns:1fr;gap:15px;padding:19px 0}.proofbox{justify-content:flex-start;border-right:0;padding:0}.section{padding:58px 0}.grid{grid-template-columns:1fr;gap:16px}.photo{height:220px}.section-head{text-align:left;margin-bottom:26px}.callout{align-items:flex-start;flex-direction:column;padding:23px}.callout h2{font-size:24px}.faq h2{text-align:left;font-size:30px}.foot .shell{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.shell{width:calc(100% - 30px)}.hero{min-height:590px;padding-top:104px}.hero:before{background:linear-gradient(90deg,rgba(5,17,12,.9),rgba(5,20,14,.64)),url('/smartpointtourism/assets/images/tours/evening-desert-safari.webp') 60% center/cover}.hero-inner{padding:70px 0 58px}h1{font-size:51px;letter-spacing:-1.7px}.hero p{font-size:15px}.proof{display:grid;gap:10px}.strip .shell{grid-template-columns:1fr;gap:15px;padding:19px 0}.proofbox{justify-content:flex-start;border-right:0;padding:0}.section{padding:58px 0}.grid{grid-template-columns:1fr;gap:16px}.photo{height:220px}.section-head{text-align:left;margin-bottom:26px}.callout{align-items:flex-start;flex-direction:column;padding:23px}.callout h2{font-size:24px}.faq h2{text-align:left;font-size:30px}.foot .shell{align-items:flex-start;flex-direction:column}}
+
+/* Shared Smart Point Tourism site chrome + accessible Christmas campaign content */
+.site-h .brand img{max-width:220px}
+.hero .hero-inner{position:relative;z-index:1}
+.hero .eyebrow{background:#10271ed9}
+.section-head h2,.faq h2{color:var(--cream)}
+.cardbody h3{color:#fff9ee}
+.cardbody .meta{color:#f0d69f}
+.btn-gold{background:linear-gradient(110deg,#f0d49b,#d7ad64);color:#17251d!important}
+.btn-ghost{color:#fff9ee!important}
+.foot a{color:#e6d3ac}
+.foot a:hover{color:#fff}
+@media(max-width:620px){.hero-inner{padding-top:46px}.hero h1{font-size:clamp(43px,13vw,56px)}}
 </style>
 </head>
 <body>
-<div class="top"><div class="shell top-inner"><a class="brand" href="/smartpointtourism/">SMART POINT TOURISM <span>· DUBAI</span></a><nav class="topnav" aria-label="Offers page navigation"><a href="/smartpointtourism/">Home</a><a href="#offers">Tours</a><a class="active" href="/smartpointtourism/christmas-offers/">Offers</a><a href="/smartpointtourism/contact/">Contact</a></nav><a class="back-home" href="/smartpointtourism/">← Home</a></div></div>
+  <!-- Dark Espresso Topbar -->
+  <div class="topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex flex-wrap gap-3">
+        <a href="tel:+971504647655"><i class="fas fa-phone-alt"></i> +971 50 464 7655</a>
+        <a href="mailto:info@smartpointtourism.com"><i class="fas fa-envelope"></i> info@smartpointtourism.com</a>
+      </div>
+      <div class="d-none d-md-flex gap-3">
+        <span><i class="fas fa-car-side"></i> Free 4x4 Hotel Pickup in Dubai</span>
+        <a href="https://wa.link/8fte4f" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> 24/7 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Dark Espresso Header + Mega Menu (TourInUAE Style) -->
+  <header class="site-h">
+    <div class="container">
+      <div class="navrow">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo/Untitled_design-removebg-preview.png" alt="Smart Point Tourism">
+        </a>
+
+        <nav class="dnav d-none d-lg-flex" aria-label="Main Navigation">
+          <a href="index.html" class="">Home</a>
+          <div class="hasmega">
+            <button type="button" class="mbtn">Tours &amp; Safaris <i class="fas fa-chevron-down small"></i></button>
+            <div class="mega">
+              <div class="container">
+                <div class="mpanel">
+                  <a href="evening-desert-safari.html" class="mfeat" style="background-image:url('assets/images/tours/evening-desert-safari-800.webp')">
+                    <span>Most Popular</span>
+                    <b>Evening Desert Safari</b>
+                    <small>From AED 99 per person</small>
+                    <em class="small text-warning mt-2">View Safari &rarr;</em>
+                  </a>
+                  <div class="mcols">
+                    <div class="mg">
+                      <h4><i class="fas fa-sun"></i> <a href="evening-desert-safari.html">Desert Safari</a></h4>
+                      <ul>
+                        <li><a href="evening-desert-safari.html">Evening &amp; VIP Safari</a></li>
+                        <li><a href="morning-desert-safari.html">Morning &amp; Sunrise Safari</a></li>
+                        <li><a href="overnight-desert-safari.html">Overnight Desert Safari</a></li>
+                        <li><a href="hummer-desert-safari.html">Hummer H2 Safari</a></li>
+                      </ul>
+                    </div>
+                    <div class="mg">
+                      <h4><i class="fas fa-bolt"></i> <a href="buggy-ride.html">Quad &amp; Buggy</a></h4>
+                      <ul>
+                        <li><a href="buggy-ride.html">Can-Am Maverick X3</a></li>
+                        <li><a href="buggy-ride.html">Dune Buggy Dubai</a></li>
+                        <li><a href="quad-bike-ride.html">Quad Bike &amp; Raptor 700CC</a></li>
+                      </ul>
+                      <h4 class="mt-3"><i class="fas fa-ship"></i> <a href="marina-cruise-dinner.html">Cruise Dinner</a></h4>
+                      <ul>
+                        <li><a href="marina-cruise-dinner.html">Dubai Marina Cruise</a></li>
+                        <li><a href="deira-cruise-dinner.html">Deira Creek Cruise</a></li>
+                      </ul>
+                    </div>
+                    <div class="mg">
+                      <h4><i class="fas fa-city"></i> <a href="dubai-city-tour.html">City &amp; Tickets</a></h4>
+                      <ul>
+                        <li><a href="dubai-city-tour.html">Dubai City Tour</a></li>
+                        <li><a href="abu-dhabi-city-tour.html">Abu Dhabi &amp; Fossil Dunes</a></li>
+                        <li><a href="hatta-dam-tour.html">Hatta Mountain &amp; Dam</a></li>
+                        <li><a href="oman-musandam-tour.html">Fujairah East Coast</a></li>
+                        <li><a href="tickets.html">Theme Parks &amp; Air Tours</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="quad-bike-ride.html" class="">Quad Bike</a>
+          <a href="christmas-offers.html" class="nav-offer-link active"><i class="fas fa-tags"></i> Offers</a>
+          <a href="tickets.html" class="">Tickets</a>
+          <a href="about.html" class="">About Us</a>
+          <a href="blog.html" class="">Blog</a>
+          <a href="contact.html" class="">Contact</a>
+        </nav>
+
+        <button id="burgerBtn" class="burger d-lg-none" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+<!-- Mobile Slide Drawer -->
+  <div id="drawerScrim" class="scrim"></div>
+  <aside id="mobileDrawer" class="drawer" aria-label="Mobile Navigation">
+    <div class="dstage">
+      <!-- Level 1: Main Navigation Panel -->
+      <div class="dpanel dpanel-main">
+        <div class="dhead">
+          <img src="assets/images/logo/Untitled_design-removebg-preview.png" alt="Smart Point Tourism">
+          <button type="button" class="dclose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="dbody">
+          <a class="mlink" href="index.html">Home <i class="fa-solid fa-arrow-right-long"></i></a>
+          <button type="button" id="drawerOpenTours" class="mlink-btn">
+            <span class="mlink-tag">Tours &amp; Safaris <span class="mlink-pill">13 Tours</span></span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <a class="mlink" href="quad-bike-ride.html">
+            <span class="mlink-tag">Quad Bike <span class="mlink-pill">Top Pick</span></span>
+            <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+          <a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Special Offers <span class="mlink-pill">SALE</span></span><i class="fa-solid fa-arrow-right-long"></i></a>
+          <a class="mlink" href="tickets.html">Tickets &amp; Parks <i class="fa-solid fa-arrow-right-long"></i></a>
+          <a class="mlink" href="about.html">About Us <i class="fa-solid fa-arrow-right-long"></i></a>
+          <a class="mlink" href="blog.html">Blog <i class="fa-solid fa-arrow-right-long"></i></a>
+          <a class="mlink" href="contact.html">Contact Us <i class="fa-solid fa-arrow-right-long"></i></a>
+        </div>
+        <div class="dfoot">
+          <a href="book-now.html" class="btn-gold"><i class="fa-regular fa-calendar-check"></i> Book Now</a>
+          <a href="https://wa.link/8fte4f" target="_blank" rel="noopener" class="btn-outline-light-lux"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Level 2: Visual Tours & Safaris Sub-Drawer (Names + Images + Prices) -->
+      <div class="dpanel dpanel-sub">
+        <div class="dhead">
+          <button type="button" id="drawerBackMain" class="dback"><i class="fa-solid fa-arrow-left-long"></i> Back</button>
+          <span class="dsub-title">All Tours &amp; Safaris</span>
+          <button type="button" class="dclose" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="dbody">
+          <div class="dcat-label">Quad Bike &amp; Dune Buggy</div>
+          <div class="dtour-list">
+            <a class="dtour-card" href="quad-bike-ride.html">
+              <img src="assets/images/tours/quad-bike-tour-800.webp" alt="Quad Bike &amp; Raptor 700CC" loading="lazy">
+              <div class="dtour-info"><b>Quad Bike &amp; Raptor 700CC</b><span>From AED 140</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="buggy-ride.html">
+              <img src="assets/images/tours/can-am-maverick-x3-800.webp" alt="Can-Am Maverick X3 Buggy" loading="lazy">
+              <div class="dtour-info"><b>Can-Am Maverick X3 &amp; Buggy</b><span>From AED 750</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+          <div class="dcat-label">Desert Safari Dubai</div>
+          <div class="dtour-list">
+            <a class="dtour-card" href="evening-desert-safari.html">
+              <img src="assets/images/tours/evening-desert-safari-800.webp" alt="Evening &amp; VIP Safari" loading="lazy">
+              <div class="dtour-info"><b>Evening &amp; VIP Desert Safari</b><span>From AED 99</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="morning-desert-safari.html">
+              <img src="assets/images/tours/morning-desert-safari-800.webp" alt="Morning &amp; Sunrise Safari" loading="lazy">
+              <div class="dtour-info"><b>Morning &amp; Sunrise Safari</b><span>From AED 139</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="overnight-desert-safari.html">
+              <img src="assets/images/tours/overnight-desert-safari-800.webp" alt="Overnight Desert Safari" loading="lazy">
+              <div class="dtour-info"><b>Overnight Desert Safari</b><span>From AED 299</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="hummer-desert-safari.html">
+              <img src="assets/images/tours/hummer-desert-safari-800.webp" alt="Hummer H2 Desert Safari" loading="lazy">
+              <div class="dtour-info"><b>Hummer H2 Desert Safari</b><span>From AED 250</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+          <div class="dcat-label">City Tours &amp; Mountains</div>
+          <div class="dtour-list">
+            <a class="dtour-card" href="dubai-city-tour.html">
+              <img src="assets/images/tours/dubai-city-tour-800.webp" alt="Dubai City Tour" loading="lazy">
+              <div class="dtour-info"><b>Dubai City Tour</b><span>From AED 119</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="abu-dhabi-city-tour.html">
+              <img src="assets/images/tours/abu-dhabi-city-tour-800.webp" alt="Abu Dhabi &amp; Fossil Dunes" loading="lazy">
+              <div class="dtour-info"><b>Abu Dhabi &amp; Fossil Dunes</b><span>From AED 119</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="hatta-dam-tour.html">
+              <img src="assets/images/tours/hatta-tour-800.webp" alt="Hatta Mountain &amp; Dam" loading="lazy">
+              <div class="dtour-info"><b>Hatta Mountain &amp; Dam</b><span>From AED 180</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="oman-musandam-tour.html">
+              <img src="assets/images/tours/fujairah-city-tour-800.webp" alt="Fujairah East Coast" loading="lazy">
+              <div class="dtour-info"><b>Fujairah East Coast Tour</b><span>From AED 180</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+
+          <div class="dcat-label">Dhow Cruises &amp; Tickets</div>
+          <div class="dtour-list">
+            <a class="dtour-card" href="marina-cruise-dinner.html">
+              <img src="assets/images/tours/dhow-cruise-marina-800.webp" alt="Dubai Marina Dhow Cruise" loading="lazy">
+              <div class="dtour-info"><b>Dubai Marina Dhow Cruise</b><span>From AED 119</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="deira-cruise-dinner.html">
+              <img src="assets/images/tours/deira-cr.png" alt="Deira Creek Dhow Cruise" loading="lazy">
+              <div class="dtour-info"><b>Deira Creek Dhow Cruise</b><span>From AED 69</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a class="dtour-card" href="tickets.html">
+              <img src="assets/images/tours/ferrari-world-800.webp" alt="Theme Parks &amp; Tickets" loading="lazy">
+              <div class="dtour-info"><b>Theme Parks &amp; Air Tickets</b><span>From AED 65</span></div>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
 <header class="hero"><div class="shell"><div class="hero-inner"><span class="eyebrow"><i></i> Exclusive Dubai tour offers</span><h1>Big adventures.<br><em>Better deals.</em></h1><p>Make more of your Dubai trip with handpicked desert safaris, premium experiences and adrenaline rides. Choose your tour and message our team for the latest offer.</p><div class="actions"><a class="btn btn-gold" href="#offers">Explore Tour Offers&nbsp; ↓</a><a class="btn btn-ghost" href="https://wa.me/971504647655?text=Hi%20Smart%20Point%20Tourism%2C%20please%20share%20your%20latest%20Dubai%20tour%20offers." target="_blank" rel="noopener">Ask for Today's Deal ↗</a></div><div class="proof"><span>Direct local assistance</span><span>Family & group options</span><span>Quick WhatsApp enquiries</span></div></div></div></header>
 <div class="strip"><div class="shell"><div class="proofbox"><span class="prooficon">✦</span><div><b>Curated experiences</b><small>Popular Dubai adventures</small></div></div><div class="proofbox"><span class="prooficon">◈</span><div><b>Clear package details</b><small>Confirm inclusions before booking</small></div></div><div class="proofbox"><span class="prooficon">◉</span><div><b>Easy WhatsApp support</b><small>Speak with our local team</small></div></div></div></div>
 <main class="section" id="offers"><div class="shell"><div class="section-head"><span class="eyebrow">Find your experience</span><h2>Explore our featured offers</h2><p>Select an experience to request current pricing, available timings and package inclusions. Final rates are confirmed by our team before booking.</p></div>
@@ -35,5 +256,70 @@
 <div class="callout" style="margin-top:34px"><div><h2>Not sure which tour to choose?</h2><p>Tell us your travel date, group size and preferred experience. We'll help you compare suitable options.</p></div><a class="btn btn-gold" href="https://wa.me/971504647655?text=Hi%2C%20help%20me%20choose%20a%20Dubai%20tour%20offer.%20My%20travel%20date%20and%20group%20size%20are%3A" target="_blank" rel="noopener">Chat with our team ↗</a></div>
 </div></main>
 <section class="section" style="padding-top:0"><div class="shell faq"><h2>Offer information</h2><details><summary>How do I get the latest offer?</summary><p>Choose a tour and message us on WhatsApp with your preferred date and group size. Our team will confirm the current rate, inclusions and availability.</p></details><details><summary>Can families and groups enquire?</summary><p>Yes. Many tours have family and group options. Age, safety and participation requirements vary by activity, so please confirm the details before booking.</p></details><details><summary>Are discounts and prices guaranteed?</summary><p>Rates and availability can vary by date and package. We confirm the final price and inclusions directly before you book.</p></details></div></section>
-<footer class="foot"><div class="shell"><strong>SMART POINT TOURISM LLC</strong><span>Dubai, UAE · <a href="tel:+971504647655">+971 50 464 7655</a> · <a href="/smartpointtourism/">Back to Home</a></span></div></footer>
+  <footer class="site-f">
+    <div class="container">
+      <div class="fcta gs-reveal">
+        <div>
+          <h2>Ready to plan your Dubai trip?</h2>
+          <p>Message our 24/7 Dubai tour specialists on WhatsApp for instant confirmation &amp; family discounts.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="https://wa.link/8fte4f" target="_blank" rel="noopener" class="btn-ink"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          <a href="book-now.html" class="btn btn-light fw-semibold">Book Online <i class="fa-solid fa-arrow-right-long"></i></a>
+        </div>
+      </div>
+
+      <div class="row g-4 fmain">
+        <div class="col-lg-3 col-md-6">
+          <img src="assets/images/logo/Untitled_design-removebg-preview.png" alt="Smart Point Tourism" style="height:54px; filter:brightness(0) invert(1); margin-bottom:14px;">
+          <p class="small">Smart Point Tourism LLC — licensed Dubai desert safari, dune buggy, city tour, and Marina dhow cruise operator.</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Desert &amp; Adventure</h5>
+          <ul>
+            <li><a href="evening-desert-safari.html">Evening &amp; VIP Desert Safari</a></li>
+            <li><a href="morning-desert-safari.html">Morning &amp; Sunrise Safari</a></li>
+            <li><a href="overnight-desert-safari.html">Overnight Desert Safari</a></li>
+            <li><a href="hummer-desert-safari.html">Hummer H2 Desert Safari</a></li>
+            <li><a href="buggy-ride.html">Can-Am Maverick X3 &amp; Buggy</a></li>
+            <li><a href="quad-bike-ride.html">Quad Bike &amp; Raptor 700CC</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>City, Cruise &amp; Parks</h5>
+          <ul>
+            <li><a href="dubai-city-tour.html">Dubai City Tour</a></li>
+            <li><a href="abu-dhabi-city-tour.html">Abu Dhabi &amp; Fossil Dunes</a></li>
+            <li><a href="hatta-dam-tour.html">Hatta Mountain &amp; Dam</a></li>
+            <li><a href="oman-musandam-tour.html">Fujairah East Coast</a></li>
+            <li><a href="marina-cruise-dinner.html">Dubai Marina Dhow Cruise</a></li>
+            <li><a href="deira-cruise-dinner.html">Deira Creek Dhow Cruise</a></li>
+            <li><a href="tickets.html">Abu Dhabi Theme Park Tickets</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Dubai Office</h5>
+          <ul class="fcon">
+            <li><i class="fas fa-map-marker-alt"></i><span>Al Zarooni Building, Office #02, 34A St, Hor Al Anz, Dubai, UAE</span></li>
+            <li><i class="fas fa-phone-alt"></i><a href="tel:+971504647655">+971 50 464 7655</a></li>
+            <li><i class="fas fa-phone-alt"></i><a href="tel:+971504647655">+971 50 464 7655</a></li>
+            <li><i class="fas fa-envelope"></i><a href="mailto:info@smartpointtourism.com">info@smartpointtourism.com</a></li>
+            <li><i class="fas fa-clock"></i><span>Open 24/7 (Call &amp; WhatsApp)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fbot">
+        <span>&copy; 2025 Smart Point Tourism LLC. All rights reserved.</span>
+        <div class="d-flex align-items-center gap-3">
+          <a href="about.html">About</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <button type="button" class="totop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
 </body></html>
