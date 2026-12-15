@@ -1513,7 +1513,7 @@
  modal.querySelectorAll('[data-offer-close]').forEach(el=>el.addEventListener('click',close));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  const dismiss=document.querySelector('.offer-ribbon-close');if(dismiss)dismiss.addEventListener('click',()=>{const bar=document.querySelector('.home-offer-ribbon');if(bar)bar.remove()});
- if(!sessionStorage.getItem('seasonOfferSeen')){setTimeout(()=>{open();sessionStorage.setItem('seasonOfferSeen','1')},1800)}
+ let seen=false;try{seen=sessionStorage.getItem('seasonOfferSeen')==='1'}catch(e){} if(!seen){window.setTimeout(()=>{open();try{sessionStorage.setItem('seasonOfferSeen','1')}catch(e){}},1800)}
 })();
 </script>
 </body>
