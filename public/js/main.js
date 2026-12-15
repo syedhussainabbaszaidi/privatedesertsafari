@@ -496,3 +496,29 @@ document.addEventListener('DOMContentLoaded', function () {
     updateSlider(false);
   });
 });
+
+
+// Mobile footer navigation accordions (delegated for injected legacy pages)
+document.addEventListener('click', function (event) {
+  const heading = event.target.closest('.site-f .fmain > div:nth-child(2) h5, .site-f .fmain > div:nth-child(3) h5');
+  if (!heading || window.innerWidth > 767) return;
+  const column = heading.parentElement;
+  const willOpen = !column.classList.contains('footer-menu-open');
+  document.querySelectorAll('.site-f .fmain > div.footer-menu-open').forEach(function (openColumn) {
+    openColumn.classList.remove('footer-menu-open');
+    const openHeading = openColumn.querySelector('h5');
+    if (openHeading) openHeading.setAttribute('aria-expanded', 'false');
+  });
+  if (willOpen) column.classList.add('footer-menu-open');
+  heading.setAttribute('role', 'button');
+  heading.setAttribute('tabindex', '0');
+  heading.setAttribute('aria-expanded', String(willOpen));
+});
+
+document.addEventListener('keydown', function (event) {
+  const heading = event.target.closest('.site-f .fmain > div:nth-child(2) h5, .site-f .fmain > div:nth-child(3) h5');
+  if (heading && window.innerWidth <= 767 && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    heading.click();
+  }
+});
