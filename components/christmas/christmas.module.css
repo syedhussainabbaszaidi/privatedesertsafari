@@ -207,7 +207,7 @@
   background-size: 42px 42px;
   opacity: .12;
 }
-.christmasPage :global(.hero-inner) { max-width: 760px !important; padding: 50px 0 !important; }
+.christmasPage :global(.hero-inner) { max-width: 660px !important; padding: 50px 0 !important; }
 .christmasPage :global(.hero .eyebrow),
 .christmasPage :global(.section-head .eyebrow) {
   border: 1px solid rgba(212,175,55,.52) !important;
