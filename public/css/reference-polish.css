@@ -1301,3 +1301,205 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
   }
   .hero-cine .hc-filter { min-height:39px !important; font-size:10px !important; padding:9px 13px !important; }
 }
+
+
+/* MOBILE LEVEL-2 TOUR DRAWER — prevent the second panel from overflowing or breaking */
+@media (max-width: 767.98px) {
+  #mobileDrawer {
+    position:fixed !important;
+    top:0 !important;
+    right:0 !important;
+    bottom:0 !important;
+    width:min(94vw,420px) !important;
+    height:100vh !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    overflow:hidden !important;
+    border-radius:20px 0 0 20px !important;
+    border:0 !important;
+    transform:translate3d(100%,0,0);
+    will-change:transform;
+  }
+  #mobileDrawer.on { transform:translate3d(0,0,0) !important; }
+  #mobileDrawer .dstage {
+    position:relative !important;
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  #mobileDrawer .dpanel {
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:100% !important;
+    min-height:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    overflow:hidden !important;
+    border-radius:inherit !important;
+    box-sizing:border-box !important;
+  }
+  #mobileDrawer .dpanel-main {
+    transform:translate3d(0,0,0);
+    opacity:1;
+    z-index:1 !important;
+  }
+  #mobileDrawer.sub-open .dpanel-main {
+    transform:translate3d(-100%,0,0) !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+  }
+  #mobileDrawer .dpanel-sub {
+    z-index:2 !important;
+    transform:translate3d(100%,0,0) !important;
+    opacity:1 !important;
+    pointer-events:none !important;
+    background:#fbf7ef !important;
+  }
+  #mobileDrawer.sub-open .dpanel-sub {
+    transform:translate3d(0,0,0) !important;
+    pointer-events:auto !important;
+  }
+  #mobileDrawer .dpanel-sub .dhead {
+    flex:0 0 auto !important;
+    min-height:68px !important;
+    display:grid !important;
+    grid-template-columns:minmax(64px,auto) minmax(0,1fr) 38px !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:12px 13px !important;
+    border-radius:20px 0 0 0 !important;
+    background:linear-gradient(135deg,#292118,#493522) !important;
+  }
+  #mobileDrawer .dpanel-sub .dback {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:6px !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    font-size:11px !important;
+    letter-spacing:.02em !important;
+  }
+  #mobileDrawer .dpanel-sub .dsub-title {
+    display:block !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+    text-align:center !important;
+    color:#fffaf2 !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+  }
+  #mobileDrawer .dpanel-sub .dclose {
+    width:36px !important;
+    height:36px !important;
+    min-width:36px !important;
+    justify-self:end !important;
+    border-radius:11px !important;
+  }
+  #mobileDrawer .dpanel-sub .dbody {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;
+    overscroll-behavior:contain !important;
+    padding:12px 13px calc(22px + env(safe-area-inset-bottom)) !important;
+    background:linear-gradient(180deg,#fbf7ef,#f4eadb) !important;
+  }
+  #mobileDrawer .dpanel-sub .dcat-label {
+    display:block !important;
+    margin:14px 2px 9px !important;
+    padding-bottom:7px !important;
+    color:#956126 !important;
+    font-size:10px !important;
+    line-height:1.3 !important;
+    letter-spacing:.12em !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-list {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100% !important;
+    gap:9px !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-card {
+    display:grid !important;
+    grid-template-columns:88px minmax(0,1fr) 16px !important;
+    align-items:center !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:86px !important;
+    gap:11px !important;
+    margin:0 !important;
+    padding:8px !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+    border:1px solid #eadcc7 !important;
+    border-radius:14px !important;
+    background:#fffdf8 !important;
+    color:#30251a !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-card img {
+    display:block !important;
+    width:88px !important;
+    height:68px !important;
+    min-width:0 !important;
+    aspect-ratio:auto !important;
+    object-fit:cover !important;
+    border-radius:9px !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-info {
+    display:flex !important;
+    flex-direction:column !important;
+    min-width:0 !important;
+    gap:4px !important;
+    overflow:hidden !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-info b {
+    display:-webkit-box !important;
+    -webkit-box-orient:vertical !important;
+    -webkit-line-clamp:2 !important;
+    overflow:hidden !important;
+    color:#30251a !important;
+    font-size:12px !important;
+    line-height:1.35 !important;
+    overflow-wrap:anywhere !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-info span {
+    display:block !important;
+    color:#a56519 !important;
+    font-size:11px !important;
+    line-height:1.25 !important;
+    font-weight:850 !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-card>i {
+    display:block !important;
+    justify-self:center !important;
+    color:#b87325 !important;
+    font-size:11px !important;
+  }
+}
+@media (max-width:360px) {
+  #mobileDrawer { width:96vw !important; }
+  #mobileDrawer .dpanel-sub .dhead {
+    grid-template-columns:minmax(56px,auto) minmax(0,1fr) 34px !important;
+    gap:5px !important;
+    padding-inline:10px !important;
+  }
+  #mobileDrawer .dpanel-sub .dback { font-size:10px !important; }
+  #mobileDrawer .dpanel-sub .dsub-title { font-size:12px !important; }
+  #mobileDrawer .dpanel-sub .dtour-card {
+    grid-template-columns:78px minmax(0,1fr) 14px !important;
+    gap:8px !important;
+  }
+  #mobileDrawer .dpanel-sub .dtour-card img {
+    width:78px !important;
+    height:62px !important;
+  }
+}
