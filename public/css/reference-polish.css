@@ -901,3 +901,108 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
   background:#fffaf1 !important;
   border-color:#e4d6bd !important;
 }
+
+
+/* FINAL OVERRIDE — compact mobile hero; this file loads after style.css */
+@media (max-width: 767.98px) {
+  .hero-cine {
+    display:block !important;
+    min-height:0 !important;
+    height:auto !important;
+    padding: 14px 0 20px !important;
+    align-items:flex-start !important;
+    background:#f7efe2 !important;
+    color:#2b2117 !important;
+    overflow:visible !important;
+  }
+  .hero-cine .hc-bg-wrap {
+    top:0 !important; left:0 !important; right:0 !important;
+    bottom:auto !important; height:0 !important; opacity:0 !important;
+  }
+  .hero-cine .hc-scrim { display:none !important; }
+  .hero-cine .hc-stage { padding:0 14px !important; }
+  .hero-cine .hc-stage > .row {
+    margin:0 !important;
+    padding:18px 17px 17px !important;
+    background:#fffaf1 !important;
+    border:1px solid #e6d3b4 !important;
+    border-radius:18px !important;
+    box-shadow:0 8px 22px rgba(77,51,20,.08) !important;
+  }
+  .hero-cine .hc-stage > .row > [class*="col-"] {
+    padding:0 !important;
+  }
+  .hero-cine .hc-kicker {
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    margin:0 0 10px !important;
+  }
+  .hero-cine .hc-kicker-num {
+    width:28px !important; height:28px !important;
+    flex:0 0 28px !important;
+    border-radius:50% !important;
+    background:#c47a20 !important;
+    color:#fff !important;
+    font-size:12px !important;
+  }
+  .hero-cine .hc-kicker-text {
+    color:#89551f !important;
+    font-size:9px !important;
+    line-height:1.35 !important;
+    letter-spacing:.055em !important;
+    white-space:normal !important;
+  }
+  .hero-cine .hc-title {
+    color:#281e15 !important;
+    font-size:clamp(30px,8.4vw,37px) !important;
+    line-height:1.02 !important;
+    letter-spacing:-.045em !important;
+    margin:0 0 10px !important;
+  }
+  .hero-cine .hc-title .hc-accent {
+    color:#c17a28 !important;
+  }
+  .hero-cine .hc-lead {
+    color:#5f4c38 !important;
+    font-size:13px !important;
+    line-height:1.48 !important;
+    max-width:48ch !important;
+    margin:0 0 13px !important;
+  }
+  .hero-cine .hc-stage .btn-gold,
+  .hero-cine .hc-stage .btn-outline-light-lux {
+    min-height:42px !important;
+    padding:10px 11px !important;
+    border-radius:10px !important;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    white-space:normal !important;
+    justify-content:center !important;
+  }
+  .hero-cine .hc-stage .btn-gold {
+    color:#fff !important;
+    background:#b87320 !important;
+    border-color:#b87320 !important;
+  }
+  .hero-cine .hc-stage .btn-outline-light-lux {
+    color:#75491e !important;
+    background:#fff7e9 !important;
+    border:1px solid #dfc7a4 !important;
+  }
+  .hero-cine .hc-spotlight,
+  .hero-cine .hc-dock {
+    display:none !important;
+  }
+}
+@media (max-width:390px) {
+  .hero-cine { padding-top:10px !important; }
+  .hero-cine .hc-stage { padding-inline:11px !important; }
+  .hero-cine .hc-stage > .row { padding:15px 14px !important; }
+  .hero-cine .hc-title { font-size:30px !important; }
+  .hero-cine .hc-lead { font-size:12px !important; }
+  .hero-cine .hc-stage .btn-gold,
+  .hero-cine .hc-stage .btn-outline-light-lux {
+    font-size:10px !important; padding-inline:8px !important;
+  }
+}
