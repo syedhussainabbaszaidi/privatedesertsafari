@@ -44,9 +44,16 @@ export function getPage(slug: string): PageData | null {
   // Use the homepage navigation as the single source of truth on every route.
   const homeSource = fs.readFileSync(path.join(contentDir, "index.html"), "utf8");
   const homeBody = (homeSource.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [,""])[1];
+  const homeTopbar = (homeBody.match(/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<!-- Sticky Dark Espresso Header)/i) || [])[0];
   const homeHeader = (homeBody.match(/<header\b[\s\S]*?<\/header>/i) || [])[0];
   const homeDrawer = (homeBody.match(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i) || [])[0];
-  if (homeHeader) html = html.replace(/<header\b[\s\S]*?<\/header>/i, homeHeader);
+  const homeFooter = (homeBody.match(/<footer\b[\s\S]*?<\/footer>/i) || [])[0];
+  if (homeTopbar) html = html.replace(/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<!-- Sticky Dark Espresso Header)/i, homeTopbar);
+  if (homeHeader) {
+    html = html.replace(/<header\b[\s\S]*?<\/header>/i, homeHeader);
+    if (slug === "christmas-offers") html = html.replace(/(<a\b(?=[^>]*href=["']christmas-offers\.html["'])[^>]*class=["'])([^"']*nav-offer-link[^"']*)(["'])/i, (_m, a, classes, q) => a + (classes.includes("active") ? classes : classes + " active") + q);
+  }
+  if (homeFooter) html = html.replace(/<footer\b[\s\S]*?<\/footer>/i, homeFooter);
   if (homeDrawer) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
   // Keep exactly one prominent Christmas Offer entry in the shared mobile drawer.
   const christmasDrawerLink = '<a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Christmas Offer <span class="mlink-pill">CHRISTMAS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
