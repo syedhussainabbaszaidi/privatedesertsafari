@@ -415,3 +415,28 @@
   .christmasPage *, .christmasPage *::before, .christmasPage *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .snowCanvas, .cursor { display: none !important; }
 }
+
+/* Christmas page: align the floating header and preserve the footer logo ratio. */
+.christmasPage :global(.site-h) {
+  top: 12px !important;
+}
+
+.christmasPage :global(.site-f .fmain > div:first-child > img) {
+  display: block !important;
+  width: auto !important;
+  max-width: 180px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+
+@media (max-width: 767.98px) {
+  .christmasPage :global(.site-h) {
+    top: 8px !important;
+  }
+
+  .christmasPage :global(.site-f .fmain > div:first-child > img) {
+    max-width: 160px !important;
+    height: 48px !important;
+  }
+}
