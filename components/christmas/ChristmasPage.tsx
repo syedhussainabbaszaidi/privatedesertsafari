@@ -122,9 +122,13 @@ export default function ChristmasPage({ html, scripts }: { html: string; scripts
     }
 
     const announcement = page.querySelector<HTMLElement>("[data-announcement-track]");
-    if (announcement && !reducedMotion) {
-      gsap.to(announcement, { xPercent: -50, duration: 28, ease: "none", repeat: -1 });
-    }
+    const marqueeTween = announcement && !reducedMotion
+      ? gsap.to(announcement, { xPercent: -50, duration: 28, ease: "none", repeat: -1 })
+      : undefined;
+    const pauseMarquee = () => marqueeTween?.pause();
+    const resumeMarquee = () => marqueeTween?.play();
+    announcement?.addEventListener("mouseenter", pauseMarquee);
+    announcement?.addEventListener("mouseleave", resumeMarquee);
 
     const hero = page.querySelector<HTMLElement>(".hero");
     const heroTitle = hero?.querySelector("h1");
@@ -225,6 +229,9 @@ export default function ChristmasPage({ html, scripts }: { html: string; scripts
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (countdownTimer) window.clearInterval(countdownTimer);
       if (cursorMove) window.removeEventListener("pointermove", cursorMove);
+      announcement?.removeEventListener("mouseenter", pauseMarquee);
+      announcement?.removeEventListener("mouseleave", resumeMarquee);
+      marqueeTween?.kill();
       if (navbar) navbar.classList.remove("christmas-scrolled");
     };
     return cleanup;
