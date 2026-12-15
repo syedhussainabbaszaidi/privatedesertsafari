@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import TourChatbot from "@/components/TourChatbot";
+import SitePreloader from "@/components/SitePreloader";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://smartpointtourism.com"),
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         }) }} />
       </head>
       <body>
+        <SitePreloader />
         {children}
         <TourChatbot />
       </body>
