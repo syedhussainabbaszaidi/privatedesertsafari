@@ -48,7 +48,7 @@ export default function ChristmasLegacyPage({ html, scripts }: { html: string; s
   const content = parse(html, {
     replace(node) {
       if (node.type !== "tag" || node.name !== "img") return;
-      const props = attributesToProps(node.attribs) as ComponentProps<typeof Image>;
+      const props = attributesToProps(node.attribs) as unknown as ComponentProps<typeof Image>;
       return (
         <Image
           {...props}
