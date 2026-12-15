@@ -38,7 +38,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "url": "https://smartpointtourism.com/",
           "telephone": "+971504647655",
           "description": "Dubai tour operator offering desert safaris, dune buggy rides, quad biking, dhow cruises, city tours and attraction tickets.",
-          "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
+          "email": "info@smartpointtourism.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Al Zarooni Building, Office #02, 34A St, Hor Al Anz",
+            "addressLocality": "Dubai",
+            "addressRegion": "Dubai",
+            "addressCountry": "AE"
+          },
           "areaServed": ["Dubai", "Abu Dhabi", "United Arab Emirates"]
         }) }} />
       </head>
