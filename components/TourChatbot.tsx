@@ -40,35 +40,6 @@ function getReply(q0: string, lang: Lang) {
   const q = clean(q0);
   const ar = lang === "ar";
 
-  useEffect(() => {
-    if (!open) return;
-    const body = document.body;
-    const html = document.documentElement;
-    const scrollY = window.scrollY;
-    const previous = {
-      bodyPosition: body.style.position,
-      bodyTop: body.style.top,
-      bodyWidth: body.style.width,
-      bodyOverflow: body.style.overflow,
-      htmlOverflow: html.style.overflow,
-    };
-
-    // Freeze the page behind the chat (including iOS Safari), while the chat itself remains scrollable.
-    html.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.width = "100%";
-    body.style.overflow = "hidden";
-
-    return () => {
-      body.style.position = previous.bodyPosition;
-      body.style.top = previous.bodyTop;
-      body.style.width = previous.bodyWidth;
-      body.style.overflow = previous.bodyOverflow;
-      html.style.overflow = previous.htmlOverflow;
-      window.scrollTo(0, scrollY);
-    };
-  }, [open]);
   if (/\b(hello|hi|hey|salam|aoa)\b|مرحبا|السلام/.test(q)) return ar
     ? "أهلاً بك! أنا مساعد سمارت بوينت للسياحة. أخبرني ما نوع الرحلة التي تبحث عنها، وسأساعدك خطوة بخطوة."
     : "Hi! Welcome to Smart Point Tourism. Tell me what kind of experience you're looking for, and I'll help you plan it.";
@@ -103,6 +74,59 @@ export default function TourChatbot() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [whatsAppReady, setWhatsAppReady] = useState(false);
   const ar = lang === "ar";
+
+  useEffect(() => {
+    if (!open) return;
+
+    const body = document.body;
+    const html = document.documentElement;
+    const scrollY = window.scrollY;
+    const previous = {
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+      htmlOverflow: html.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+    };
+
+    // Lock the document in place; overflow:hidden alone is unreliable on iOS Safari.
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    const stopBackgroundTouch = (event: TouchEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest(".sp-chat-window")) event.preventDefault();
+    };
+    const stopBackgroundWheel = (event: WheelEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest(".sp-chat-window")) event.preventDefault();
+    };
+    document.addEventListener("touchmove", stopBackgroundTouch, { passive: false, capture: true });
+    document.addEventListener("wheel", stopBackgroundWheel, { passive: false, capture: true });
+
+    return () => {
+      document.removeEventListener("touchmove", stopBackgroundTouch, true);
+      document.removeEventListener("wheel", stopBackgroundWheel, true);
+      body.style.position = previous.bodyPosition;
+      body.style.top = previous.bodyTop;
+      body.style.left = previous.bodyLeft;
+      body.style.right = previous.bodyRight;
+      body.style.width = previous.bodyWidth;
+      body.style.overflow = previous.bodyOverflow;
+      html.style.overflow = previous.htmlOverflow;
+      html.style.overscrollBehavior = previous.htmlOverscroll;
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
 
   const bookingSummary = useMemo(() => {
     if (!booking) return "";
