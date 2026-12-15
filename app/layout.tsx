@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://smartpointtourism.com"),
   title: {
     default: "Dubai Desert Safari & UAE Tours | Smart Point Tourism",
-    template: "%s | Smart Point Tourism Dubai"
+    template: "%s"
   },
   description: "Book Dubai desert safaris, dune buggies, quad bikes, dhow cruises, city tours and UAE attraction tickets with Smart Point Tourism. Direct operator rates and convenient hotel pickup.",
   applicationName: "Smart Point Tourism",
