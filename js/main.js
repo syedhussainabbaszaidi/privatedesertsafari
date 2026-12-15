@@ -17,6 +17,27 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }, { passive: true });
 
+
+  // Homepage trust highlights slider — independent from the hero carousel.
+  const trustSliderEl = document.querySelector('.trust-swiper');
+  if (trustSliderEl && typeof Swiper !== 'undefined' && !trustSliderEl.swiper) {
+    new Swiper(trustSliderEl, {
+      loop: true,
+      speed: 650,
+      slidesPerView: 3,
+      spaceBetween: 0,
+      watchOverflow: true,
+      autoplay: prefersReduced ? false : { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
+      pagination: { el: '.trust-pagination', clickable: true },
+      navigation: { nextEl: '.trust-next', prevEl: '.trust-prev' },
+      breakpoints: {
+        0: { slidesPerView: 1.12, spaceBetween: 0 },
+        576: { slidesPerView: 2, spaceBetween: 0 },
+        992: { slidesPerView: 3, spaceBetween: 0 }
+      }
+    });
+  }
+
   // Back to Top
   document.querySelectorAll('.totop').forEach(function (btn) {
     btn.addEventListener('click', function () {
