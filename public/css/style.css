@@ -3669,3 +3669,32 @@ a.btn,
     visibility:visible !important;
   }
 }
+
+
+/* Inner-page trust highlights: swipe slider on mobile only (desktop layout unchanged) */
+@media (max-width: 767.98px) {
+  .trust:not(.trust-slider-home) .tbar {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:.75rem;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:.9rem 0 1.1rem;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:1rem;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .trust:not(.trust-slider-home) .tbar::-webkit-scrollbar { display:none; }
+  .trust:not(.trust-slider-home) .ti {
+    flex:0 0 min(82%,320px);
+    min-width:0;
+    min-height:88px;
+    padding:1rem !important;
+    border:1px solid rgba(237,103,6,.24) !important;
+    background:rgba(255,255,255,.035);
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+  }
+  .trust:not(.trust-slider-home) .ti:first-child { padding-left:1rem !important; }
+}
