@@ -33,7 +33,7 @@ jobs:
           const fs = require('node:fs');
           const routes = [''];
           for (const entry of fs.readdirSync('out', { withFileTypes: true })) {
-            if (entry.isDirectory() && fs.existsSync('out/' + entry.name + '/index.html')) routes.push(entry.name);
+            if (entry.isDirectory() && entry.name !== '404' && fs.existsSync('out/' + entry.name + '/index.html')) routes.push(entry.name);
           }
           for (const route of routes) {
             const file = route ? `out/${route}/index.html` : 'out/index.html';
