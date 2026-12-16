@@ -16,8 +16,85 @@
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
+
+<style id="tickets-page-redesign">
+/* Tickets page — isolated premium redesign */
+body.tickets-page{background:#faf6ee;color:#29231c}
+body.tickets-page main{overflow:hidden}
+body.tickets-page .phero{min-height:390px;display:flex;align-items:flex-end;position:relative;background-position:center 42%;padding:95px 0 58px}
+body.tickets-page .phero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,13,.82),rgba(20,17,13,.42) 58%,rgba(20,17,13,.12)),linear-gradient(0deg,rgba(20,17,13,.48),transparent 65%)}
+body.tickets-page .phero .container{position:relative;z-index:1}
+body.tickets-page .crumbs{margin-bottom:22px}
+body.tickets-page .phero h1{max-width:780px;font-size:clamp(2.3rem,5vw,4.35rem);line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:0 0 16px}
+body.tickets-page .phero p{max-width:650px;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.7;color:#f3e8d6;margin:0}
+body.tickets-page .trust{background:#211d18;padding:0}
+body.tickets-page .trust .tbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(234,217,187,.18);border-radius:0 0 18px 18px;overflow:hidden}
+body.tickets-page .trust .ti{padding:23px 20px;display:flex;align-items:center;gap:14px;border-right:1px solid rgba(234,217,187,.14)}
+body.tickets-page .trust .ti:last-child{border:0}
+body.tickets-page .trust .ti>i{font-size:23px;color:#d49a45;flex:0 0 auto}
+body.tickets-page .trust .ti b{display:block;color:#fff;font-size:14px;letter-spacing:.01em}
+body.tickets-page .trust .ti span{display:block;color:#c9bba6;font-size:12px;margin-top:4px;line-height:1.4}
+body.tickets-page #ticketCatalog{padding-top:82px;padding-bottom:88px}
+body.tickets-page #ticketCatalog .shead{align-items:end;margin-bottom:30px}
+body.tickets-page #ticketCatalog .shead h2{font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.04em;color:#272119;font-weight:800;margin-bottom:10px}
+body.tickets-page #ticketCatalog .shead p{color:#766b5c;margin:0;line-height:1.65}
+body.tickets-page .tk-count-badge{background:#efe4d1;border:1px solid #e1d1b6;color:#654a2a;border-radius:999px;padding:10px 16px;font-weight:700;font-size:12px;white-space:nowrap}
+body.tickets-page .tk-toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px;padding:8px;background:#f0e8db;border:1px solid #e6dac8;border-radius:14px;width:max-content;max-width:100%}
+body.tickets-page .tk-filter{border:0!important;border-radius:9px!important;background:transparent!important;color:#655947!important;padding:11px 16px!important;font-size:13px!important;font-weight:700!important;transition:all .2s ease}
+body.tickets-page .tk-filter span{margin-left:5px;opacity:.65}
+body.tickets-page .tk-filter.active,body.tickets-page .tk-filter:hover{background:#29231c!important;color:#fff!important;box-shadow:0 5px 14px rgba(41,35,28,.13)}
+body.tickets-page #tkGrid{--bs-gutter-y:26px}
+body.tickets-page .tk-card{height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid #e9dfd1;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(55,42,25,.055);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+body.tickets-page .tk-card:hover{transform:translateY(-7px);border-color:#d9bd91;box-shadow:0 18px 42px rgba(55,42,25,.13)}
+body.tickets-page .tk-img{height:225px;display:block;position:relative;overflow:hidden;background:#e5d8c5}
+body.tickets-page .tk-img:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(19,16,12,.58),transparent)}
+body.tickets-page .tk-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+body.tickets-page .tk-card:hover .tk-img img{transform:scale(1.055)}
+body.tickets-page .tk-cat,body.tickets-page .tk-loc{z-index:1;position:absolute;top:15px;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.02em}
+body.tickets-page .tk-cat{left:15px;background:#fff;color:#3b3022}
+body.tickets-page .tk-loc{right:15px;background:rgba(31,26,20,.78);color:#fff;backdrop-filter:blur(8px)}
+body.tickets-page .tk-body{padding:22px 22px 16px;flex:1}
+body.tickets-page .tk-top-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#887a67;font-size:11px;font-weight:700;margin-bottom:14px}
+body.tickets-page .tk-qr-tag{color:#7c5a2c;background:#f5eddf;border-radius:999px;padding:6px 9px}
+body.tickets-page .tk-body h3{font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.025em;margin:0 0 10px;color:#29231c}
+body.tickets-page .tk-body h3 a{color:inherit;text-decoration:none}
+body.tickets-page .tk-body p{font-size:13px;line-height:1.65;color:#766d61;margin:0 0 16px;min-height:64px}
+body.tickets-page .tk-body .chips{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #eee6db;display:grid;gap:9px}
+body.tickets-page .tk-body .chips li{display:flex;align-items:flex-start;gap:9px;color:#5f574c;font-size:12px;line-height:1.45}
+body.tickets-page .tk-body .chips i{color:#a87937;margin-top:2px}
+body.tickets-page .tk-stub{margin-top:auto;padding:16px 20px 19px;border-top:1px dashed #e4d8c7;background:#fcfaf6;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.tickets-page .tk-price-box small{display:block;color:#897d6c;font-size:11px;font-weight:600;margin-bottom:2px}
+body.tickets-page .tk-price-box strong{font-size:23px;color:#2c251c;font-weight:800;letter-spacing:-.04em}
+body.tickets-page .tk-actions{display:flex;align-items:center;gap:8px}
+body.tickets-page .tc-more{font-size:12px;font-weight:800;color:#59452b;text-decoration:none;white-space:nowrap}
+body.tickets-page .tk-actions .btn-gold{border-radius:9px!important;font-size:12px!important;font-weight:800!important;white-space:nowrap;box-shadow:0 5px 12px rgba(174,120,46,.16)}
+body.tickets-page .sec.dark{background:#211d18;padding:78px 0}
+body.tickets-page .sec.dark .shead h2{color:#fff;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em}
+body.tickets-page .sec.dark .shead p{color:#c9bba6}
+body.tickets-page .sec.dark .why{height:100%;padding:28px;border:1px solid rgba(234,217,187,.16);border-radius:16px;background:rgba(255,255,255,.045)}
+body.tickets-page .sec.dark .why>i{color:#d49a45;font-size:25px;margin-bottom:18px}
+body.tickets-page .sec.dark .why h3{color:#fff;font-size:18px;font-weight:800}
+body.tickets-page .sec.dark .why p{color:#c9bba6;font-size:13px;line-height:1.7;margin:0}
+body.tickets-page .sec.alt{background:#f3ecdf;padding:76px 0}
+body.tickets-page .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.tickets-page .faq-item{background:#fff;border:1px solid #e7dccb;border-radius:13px;overflow:hidden}
+body.tickets-page .faq-btn{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;padding:19px 20px;background:transparent;border:0;color:#30291f;font-weight:750;font-size:14px}
+body.tickets-page .faq-btn i{color:#a87937;flex:0 0 auto}
+body.tickets-page .faq-inner{padding:0 20px 20px;color:#716657;font-size:13px;line-height:1.7}
+body.tickets-page .seo-guide{max-width:900px;margin:auto;background:#fff;border:1px solid #e7dccb;border-radius:18px;padding:34px}
+body.tickets-page .seo-guide h2{font-size:25px;font-weight:800;letter-spacing:-.03em;color:#2d261d}
+body.tickets-page .seo-guide p{font-size:14px;line-height:1.8;color:#716657}
+body.tickets-page .seo-kw-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+body.tickets-page .seo-kw-list span{background:#f5eddf;border:1px solid #eadbc2;border-radius:999px;padding:8px 12px;color:#71532e;font-size:11px;font-weight:700}
+body.tickets-page .cta-band{padding:82px 0;background-position:center;background-size:cover;position:relative}
+body.tickets-page .cta-band:before{content:"";position:absolute;inset:0;background:rgba(24,20,15,.72)}
+body.tickets-page .cta-band .container{position:relative;z-index:1}
+@media(max-width:991px){body.tickets-page .trust .tbar{grid-template-columns:repeat(2,minmax(0,1fr))}body.tickets-page .trust .ti:nth-child(2){border-right:0}body.tickets-page .trust .ti:nth-child(-n+2){border-bottom:1px solid rgba(234,217,187,.14)}}
+@media(max-width:767px){body.tickets-page .phero{min-height:340px;padding:85px 0 42px}body.tickets-page .trust .ti{padding:17px 13px;gap:10px}body.tickets-page .trust .ti>i{font-size:19px}body.tickets-page .trust .ti b{font-size:12px}body.tickets-page .trust .ti span{font-size:10px}body.tickets-page #ticketCatalog{padding-top:58px;padding-bottom:62px}body.tickets-page #ticketCatalog .shead{display:block}body.tickets-page .tk-count-badge{display:inline-block;margin-top:14px}body.tickets-page .tk-toolbar{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:5px}body.tickets-page .tk-filter{padding:10px 8px!important;font-size:11px!important}body.tickets-page .tk-img{height:210px}body.tickets-page .tk-body{padding:19px 18px 15px}body.tickets-page .tk-body p{min-height:0}body.tickets-page .tk-stub{padding:14px 16px}body.tickets-page .tk-price-box strong{font-size:21px}body.tickets-page .tk-actions{gap:7px}body.tickets-page .tc-more{font-size:11px}body.tickets-page .tk-actions .btn-gold{padding:8px 10px!important;font-size:11px!important}body.tickets-page .sec.dark,body.tickets-page .sec.alt{padding:58px 0}body.tickets-page .faq-grid{grid-template-columns:1fr}body.tickets-page .seo-guide{padding:24px 20px}body.tickets-page .cta-band{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){body.tickets-page .tk-card,body.tickets-page .tk-img img{transition:none}}
+</style>
 </head>
-<body>
+<body class="tickets-page">
   <div class="scroll-progress" aria-hidden="true"></div>
   <!-- Dark Espresso Topbar -->
   <div class="topbar">
