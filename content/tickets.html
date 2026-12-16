@@ -92,6 +92,49 @@ body.tickets-page .cta-band .container{position:relative;z-index:1}
 @media(max-width:991px){body.tickets-page .trust .tbar{grid-template-columns:repeat(2,minmax(0,1fr))}body.tickets-page .trust .ti:nth-child(2){border-right:0}body.tickets-page .trust .ti:nth-child(-n+2){border-bottom:1px solid rgba(234,217,187,.14)}}
 @media(max-width:767px){body.tickets-page .phero{min-height:340px;padding:85px 0 42px}body.tickets-page .trust .ti{padding:17px 13px;gap:10px}body.tickets-page .trust .ti>i{font-size:19px}body.tickets-page .trust .ti b{font-size:12px}body.tickets-page .trust .ti span{font-size:10px}body.tickets-page #ticketCatalog{padding-top:58px;padding-bottom:62px}body.tickets-page #ticketCatalog .shead{display:block}body.tickets-page .tk-count-badge{display:inline-block;margin-top:14px}body.tickets-page .tk-toolbar{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:5px}body.tickets-page .tk-filter{padding:10px 8px!important;font-size:11px!important}body.tickets-page .tk-img{height:210px}body.tickets-page .tk-body{padding:19px 18px 15px}body.tickets-page .tk-body p{min-height:0}body.tickets-page .tk-stub{padding:14px 16px}body.tickets-page .tk-price-box strong{font-size:21px}body.tickets-page .tk-actions{gap:7px}body.tickets-page .tc-more{font-size:11px}body.tickets-page .tk-actions .btn-gold{padding:8px 10px!important;font-size:11px!important}body.tickets-page .sec.dark,body.tickets-page .sec.alt{padding:58px 0}body.tickets-page .faq-grid{grid-template-columns:1fr}body.tickets-page .seo-guide{padding:24px 20px}body.tickets-page .cta-band{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){body.tickets-page .tk-card,body.tickets-page .tk-img img{transition:none}}
+
+/* Refined ticket catalogue layout */
+body.tickets-page #ticketCatalog .shead{margin-bottom:34px}
+body.tickets-page #ticketCatalog .shead>div:first-child:before{content:"DISCOVER • COMPARE • BOOK";display:block;color:#a4773b;font-size:10px;letter-spacing:.19em;font-weight:900;margin-bottom:12px}
+body.tickets-page #tkGrid{--bs-gutter-x:22px;--bs-gutter-y:22px}
+@media(min-width:992px){
+ body.tickets-page #tkGrid>.tk-col{width:50%}
+ body.tickets-page .tk-card{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);grid-template-rows:1fr auto;min-height:300px}
+ body.tickets-page .tk-img{grid-column:1;grid-row:1 / span 2;height:100%;min-height:300px}
+ body.tickets-page .tk-body{grid-column:2;grid-row:1;padding:24px 22px 10px}
+ body.tickets-page .tk-body h3{font-size:20px}
+ body.tickets-page .tk-body p{font-size:12px;min-height:0}
+ body.tickets-page .tk-body .chips{gap:7px;padding-top:12px}
+ body.tickets-page .tk-body .chips li{font-size:11px}
+ body.tickets-page .tk-stub{grid-column:2;grid-row:2;margin:0 18px 16px;padding:13px 0 0;border-top:1px solid #eee6db;background:transparent}
+ body.tickets-page .tk-price-box strong{font-size:22px}
+ body.tickets-page .tk-actions{gap:12px}
+}
+body.tickets-page .tk-card{border-radius:20px}
+body.tickets-page .tk-img{isolation:isolate}
+body.tickets-page .tk-img img{filter:saturate(.94)}
+body.tickets-page .tk-card:hover .tk-img img{filter:saturate(1.08)}
+body.tickets-page .tk-cat{box-shadow:0 4px 14px rgba(20,17,13,.12)}
+body.tickets-page .tk-loc{border:1px solid rgba(255,255,255,.2)}
+body.tickets-page .tk-qr-tag{font-weight:800;letter-spacing:.02em}
+body.tickets-page .sec.dark .shead{margin-bottom:32px}
+body.tickets-page .sec.dark .why{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+body.tickets-page .sec.dark .why:hover{transform:translateY(-5px);border-color:rgba(212,154,69,.5);background:rgba(255,255,255,.075)}
+body.tickets-page .faq-btn{transition:color .2s ease}
+body.tickets-page .faq-btn:hover{color:#a4773b}
+body.tickets-page .seo-guide{box-shadow:0 12px 35px rgba(55,42,25,.045)}
+@media(max-width:991px) and (min-width:768px){
+ body.tickets-page #tkGrid>.tk-col{width:50%}
+ body.tickets-page .tk-img{height:205px}
+}
+@media(max-width:767px){
+ body.tickets-page #tkGrid{--bs-gutter-x:14px;--bs-gutter-y:18px}
+ body.tickets-page .tk-card{display:flex;min-height:0}
+ body.tickets-page .tk-img{height:218px;min-height:218px}
+ body.tickets-page .tk-body{padding:19px 18px 15px}
+ body.tickets-page .tk-stub{margin-top:auto}
+}
+
 </style>
 </head>
 <body class="tickets-page">
