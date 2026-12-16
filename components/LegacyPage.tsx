@@ -71,5 +71,5 @@ export default function LegacyPage({ html, scripts }: { html: string; scripts: S
     };
   }, [scripts]);
 
-  return <div ref={root} onClick={handleInternalNavigation} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={root} className="pds-page-root" onClick={handleInternalNavigation} dangerouslySetInnerHTML={{ __html: html }} />;
 }
