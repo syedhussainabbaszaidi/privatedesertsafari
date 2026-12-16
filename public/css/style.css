@@ -4,8 +4,6 @@
    Bootstrap 5 Grid + Full GSAP 3 & ScrollTrigger Animations
    ========================================================================== */
 
-400;500;600;700;800&display=swap');
-
 :root {
   /* #ED6706 Desert Ember Orange Brand Theme */
   --ink: #18120E;
@@ -21,6 +19,20 @@
   --line: #F0D9C8;
   --wa: #25d366;
   --font-main: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+
+/* GLOBAL FONT RESTORE — Outfit is the original site-wide typeface. */
+html, body,
+body p, body span, body li, body label, body small, body strong, body em,
+body h1, body h2, body h3, body h4, body h5, body h6,
+body a:not([class*="fa"]):not([class*="icon"]),
+body button, body input, body select, body textarea,
+body .nav-link, body .dropdown-item, body .menu-item,
+body .tc-title, body .tc-desc, body .tc-price, body .qb-title,
+body .qb-desc, body .qb-price, body .faq-question, body .faq-answer,
+body .drawer, body .drawer *, body .mobile-drawer, body .mobile-drawer * {
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
