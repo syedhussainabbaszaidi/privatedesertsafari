@@ -13,7 +13,7 @@ function getFile(slug: string) {
   return path.join(contentDir, file);
 }
 export function getAllSlugs() {
-  return fs.readdirSync(contentDir).filter(file => file.endsWith(".html") && file !== "christmas-offers.html").map(file => file === "index.html" ? [] : [file.replace(/\.html$/, "")]);
+  return fs.readdirSync(contentDir).filter(file => file.endsWith(".html") && file !== "christmas-offers.html" && file !== "offers.html").map(file => file === "index.html" ? [] : [file.replace(/\.html$/, "")]);
 }
 export function getPage(slug: string): PageData | null {
   const file = getFile(slug);
@@ -142,7 +142,6 @@ export function getPage(slug: string): PageData | null {
       const at = drawerPos >= 0 ? drawerPos : html.search(/<main\b/i);
       html = at >= 0 ? html.slice(0, at) + homeHeader + "\n" + html.slice(at) : homeHeader + "\n" + html;
     }
-    if (slug === "christmas-offers") html = html.replace(/(<a\b(?=[^>]*href=["']christmas-offers\.html["'])[^>]*class=["'])([^"']*nav-offer-link[^"']*)(["'])/i, (_m, a, classes, q) => a + (classes.includes("active") ? classes : classes + " active") + q);
   }
   if (homeDrawer) {
     if (/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i.test(html)) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
@@ -160,23 +159,6 @@ export function getPage(slug: string): PageData | null {
       html = html.slice(0, at) + homeFooter + "\n" + html.slice(at);
     }
   }
-  // Keep exactly one prominent Christmas Offer entry in the shared mobile drawer.
-  const christmasDrawerLink = '<a class="mlink mlink-offer" href="offers.html"><span class="mlink-tag">Special Offers <span class="mlink-pill">OFFERS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
-  html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
-  const drawerStart = html.search(/<aside\b[^>]*id=["']mobileDrawer["']/i);
-  if (drawerStart >= 0) {
-    const ticketsIndex = html.slice(drawerStart).search(/<a\b(?=[^>]*href=["']tickets\.html(?:[?#][^"']*)?["'])[^>]*>/i);
-    if (ticketsIndex >= 0) {
-      const insertAt = drawerStart + ticketsIndex;
-      html = html.slice(0, insertAt) + christmasDrawerLink + "\n          " + html.slice(insertAt);
-    }
-  }
-  // Global styling ensures the shared offer item remains visible and tappable on every page.
-  const christmasDrawerStyles = '<style id="christmas-drawer-global">.drawer .dbody a.mlink.mlink-offer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:linear-gradient(105deg,#493018,#261c14)!important;border:1px solid #d9ae67!important;border-radius:10px!important;color:#fff0d2!important;margin:10px 0!important;padding:1rem!important;min-height:54px!important;position:relative!important;z-index:2!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:inset 3px 0 #e9c887,0 5px 16px #0003!important}.drawer .dbody a.mlink.mlink-offer .mlink-tag{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#fff0d2!important}.drawer .dbody a.mlink.mlink-offer .mlink-pill{display:inline-flex!important;align-items:center!important;background:#e9c887!important;color:#241a0e!important;border-radius:4px!important;padding:4px 7px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.5px!important}</style>';
-  html = html.replace(/<style id="christmas-drawer-global">[\s\S]*?<\/style>/i, "");
-  html = christmasDrawerStyles + "\n" + html;
-
-  html = html.replace(/christmas-offers\.html/gi, "offers.html");
   // Route named package links to their own dedicated landing pages.
   const variantLinkRules: [RegExp, string][] = [
     [/private[^<]*family|private desert safari/i, "private-desert-safari-family"],
