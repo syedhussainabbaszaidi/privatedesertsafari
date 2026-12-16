@@ -26,9 +26,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" />
         <link rel="stylesheet" href="/privatedesertsafari/assets/css/bootstrap.min.css" />
         <link rel="stylesheet" href="/privatedesertsafari/assets/css/fontawesome.min.css" />
         <link rel="stylesheet" href="/privatedesertsafari/assets/css/swiper-bundle.min.css" />
@@ -56,6 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         }) }} />
               <link rel="stylesheet" href="/privatedesertsafari/css/premium-refresh.css?v=20261217-v1" />
         <link rel="stylesheet" href="/privatedesertsafari/css/pds-total-redesign.css?v=20261217-v2" />
+        <link rel="stylesheet" href="/privatedesertsafari/css/gilroy-font.css?v=20261217-v1" />
       </head>
       <body>
         <SitePreloader />
