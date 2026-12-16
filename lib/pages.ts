@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { TOUR_PRICING, MENU_PRICE_OVERRIDES } from "./tour-pricing";
 
 const contentDir = path.join(process.cwd(), "content");
 export type PageData = { slug: string; title: string; description: string; html: string; scripts: { src?: string; code?: string }[] };
@@ -97,19 +98,30 @@ export function getPage(slug: string): PageData | null {
     html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
     html = html.replace('</div></main>\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\n<section class="section" style="padding-top:0">');
   }
-  // Centralised navigation starting prices aligned with the booking catalogue.
-  const menuPricePairs: [string, string, string][] = [
-    ["Hummer H2 Desert Safari", "250", "799"],
-    ["Dubai City Tour", "119", "99"],
-    ["Abu Dhabi &amp; Fossil Dunes", "119", "620"],
-    ["Hatta Mountain &amp; Dam", "180", "599"],
-    ["Fujairah East Coast Tour", "180", "630"]
-  ];
-  for (const [label, oldPrice, newPrice] of menuPricePairs) {
-    const oldMarkup = "<b>" + label + "</b><span>From AED " + oldPrice + "</span>";
-    const newMarkup = "<b>" + label + "</b><span>From AED " + newPrice + "</span>";
-    html = html.replace(oldMarkup, newMarkup);
+  // Apply the central catalogue to shared navigation and booking form prices.
+  for (const [label, price] of Object.entries(MENU_PRICE_OVERRIDES)) {
+    const start = html.indexOf("<b>" + label + "</b><span>From AED ");
+    if (start >= 0) {
+      const valueStart = start + ("<b>" + label + "</b><span>From AED ").length;
+      const valueEnd = html.indexOf("</span>", valueStart);
+      if (valueEnd > valueStart) html = html.slice(0, valueStart) + price + html.slice(valueEnd);
+    }
   }
+  if (slug === "book-now") {
+    for (const item of TOUR_PRICING) {
+      const optionName = item.name.replace(/&/g, "&amp;");
+      const start = html.indexOf('<option value="' + optionName + '">');
+      if (start >= 0) {
+        const end = html.indexOf("</option>", start);
+        if (end > start) {
+          const option = html.slice(start, end);
+          html = html.slice(0, start) + option.replace(/\(AED\s+\d+\)/, "(AED " + item.priceAED + ")") + html.slice(end);
+        }
+      }
+    }
+  }
+  const catalogItem = TOUR_PRICING.find(item => item.slug === slug);
+  if (catalogItem) html = html.replace(/Indicative starting rate: AED\s+\d+/i, "Indicative starting rate: AED " + catalogItem.priceAED);
   // Global header wording must not promise complimentary transfers on every product.
   html = html.replace(/Free 4x4(?: Hotel)? Pickup(?: in Dubai)?/gi, "Pickup options vary by tour");
   html = html.replace(/Free 4x4 hotel pickup/gi, "Pickup options vary by tour");
