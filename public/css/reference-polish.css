@@ -2209,3 +2209,8 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
     width: 100% !important;
   }
 }
+
+
+/* FINAL REQUESTED CLEANUP — remove top contact strip and trust-bar border sitewide. */
+.topbar { display:none !important; }
+.trust .tbar { border:0 !important; border-color:transparent !important; }
