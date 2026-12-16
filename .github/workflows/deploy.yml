@@ -1,4 +1,4 @@
-name: Build and deploy Smart Point Tourism
+name: Build and deploy Private Desert Safari
 on:
   push:
     branches: [main]
@@ -51,8 +51,8 @@ jobs:
           const htmlFiles = routes.map(route => route ? 'out/' + route + '/index.html' : 'out/index.html');
           for (const file of htmlFiles) {
             const html = fs.readFileSync(file, 'utf8');
-            for (const match of html.matchAll(/(?:href|src)=["'](\/smartpointtourism\/[^"'?#]+)(?:[?#][^"']*)?["']/gi)) {
-              const relative = decodeURIComponent(match[1].slice('/smartpointtourism/'.length));
+            for (const match of html.matchAll(/(?:href|src)=["'](\/privatedesertsafari\/[^"'?#]+)(?:[?#][^"']*)?["']/gi)) {
+              const relative = decodeURIComponent(match[1].slice('/privatedesertsafari/'.length));
               const direct = 'out/' + relative;
               const target = /\.[a-z0-9]{2,5}$/i.test(relative) ? direct : direct.replace(/\/$/, '') + '/index.html';
               if (!fs.existsSync(target)) throw new Error('Broken local URL in ' + file + ': ' + match[1]);

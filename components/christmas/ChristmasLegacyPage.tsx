@@ -7,7 +7,7 @@ import parse, { attributesToProps } from "html-react-parser";
 import type { ComponentProps } from "react";
 
 type ScriptItem = { src?: string; code?: string };
-const BASE = "/smartpointtourism";
+const BASE = "/privatedesertsafari";
 
 export default function ChristmasLegacyPage({ html, scripts }: { html: string; scripts: ScriptItem[] }) {
   const root = useRef<HTMLDivElement>(null);

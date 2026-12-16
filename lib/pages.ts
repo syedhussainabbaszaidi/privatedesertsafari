@@ -109,12 +109,12 @@ export function getPage(slug: string): PageData | null {
     return "<a" + nextAttrs + ">" + inner + "</a>";
   });
 
-  html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/smartpointtourism/$2"');
-  html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/smartpointtourism/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
-  html = html.replace(/((?:src|href)=["'])assets\//gi, "$1/smartpointtourism/assets/");
-  html = html.replace(/((?:src|href)=["'])css\//gi, "$1/smartpointtourism/css/");
-  html = html.replace(/((?:src|href)=["'])js\//gi, "$1/smartpointtourism/js/");
-  html = html.replace(/url\((["']?)assets\//gi, "url($1/smartpointtourism/assets/");
+  html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/privatedesertsafari/$2"');
+  html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/privatedesertsafari/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
+  html = html.replace(/((?:src|href)=["'])assets\//gi, "$1/privatedesertsafari/assets/");
+  html = html.replace(/((?:src|href)=["'])css\//gi, "$1/privatedesertsafari/css/");
+  html = html.replace(/((?:src|href)=["'])js\//gi, "$1/privatedesertsafari/js/");
+  html = html.replace(/url\((["']?)assets\//gi, "url($1/privatedesertsafari/assets/");
   // Christmas-only presentation additions; all original booking content and URLs stay intact.
   if (slug === "christmas-offers") {
     const countdown = `<section class="christmas-countdown" aria-label="Christmas offer countdown">
@@ -247,7 +247,7 @@ export function getPage(slug: string): PageData | null {
 
   // Rebrand all legacy page content and contact destinations consistently.
   html = html.replace(/Smart Point Tourism(?: LLC)?/gi, "Private Desert Safari");
-  html = html.replace(/smartpointtourism\.com/gi, "privatedesertsafari.ae");
+  html = html.replace(/privatedesertsafari\.com/gi, "privatedesertsafari.ae");
   html = html.replace(/(?:\+971\s*50\s*464\s*7655|971504647655|0504647655)/gi, "+971 55 659 5007");
   html = html.replace(/tel:\+971(?:%20|\s)*50(?:%20|\s)*464(?:%20|\s)*7655/gi, "tel:+971556595007");
   html = html.replace(/https:\/\/wa\.me\/971504647655[^"\s]*/gi, "https://wa.me/971556595007?text=Hello%20Private%20Desert%20Safari%2C%20I%20would%20like%20to%20enquire%20about%20a%20desert%20safari.");

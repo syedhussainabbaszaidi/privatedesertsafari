@@ -22,12 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug = [] } = await params;
   const page = getPage(slug.join("/"));
   if (!page) return {};
-  const canonicalPath = slug.length ? "/smartpointtourism/" + slug.join("/") + "/" : "/smartpointtourism/";
+  const canonicalPath = slug.length ? "/privatedesertsafari/" + slug.join("/") + "/" : "/privatedesertsafari/";
   const heroImage = getHeroImage(page.html);
   const socialImage = heroImage || (page.html.match(/<img\b[^>]*>/gi) || [])
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
     .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
-  const imageUrl = socialImage ? new URL(socialImage, "https://syedhussainabbaszaidi.github.io/smartpointtourism/").toString() : undefined;
+  const imageUrl = socialImage ? new URL(socialImage, "https://syedhussainabbaszaidi.github.io/privatedesertsafari/").toString() : undefined;
   const image = imageUrl ? [{ url: imageUrl, alt: page.title }] : undefined;
 
   return {
@@ -62,7 +62,7 @@ export default async function Page({ params }: Props) {
     "christmas-offers"
   ]);
   const isTourPage = slug.length === 1 && !nonTourSlugs.has(slug[0]);
-  const pageUrl = "https://syedhussainabbaszaidi.github.io/smartpointtourism" + (slug.length ? "/" + slug.join("/") + "/" : "/");
+  const pageUrl = "https://syedhussainabbaszaidi.github.io/privatedesertsafari" + (slug.length ? "/" + slug.join("/") + "/" : "/");
   const webPageData = {
     "@context": "https://schema.org",
     "@type": slug.length === 1 && slug[0] === "blog" ? "CollectionPage" : "WebPage",
@@ -73,12 +73,12 @@ export default async function Page({ params }: Props) {
     "isPartOf": {
       "@type": "WebSite",
       "name": "Private Desert Safari",
-      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
+      "url": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/"
     },
     "publisher": {
       "@type": "TravelAgency",
       "name": "Private Desert Safari",
-      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
+      "url": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/"
     }
   };
   const structuredData = isTourPage ? {
@@ -91,7 +91,7 @@ export default async function Page({ params }: Props) {
     "provider": {
       "@type": "TravelAgency",
       "name": "Private Desert Safari",
-      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/",
+      "url": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/",
       "telephone": "+971556595007"
     },
     "areaServed": [
@@ -125,7 +125,7 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedhussainabbaszaidi.github.io/smartpointtourism/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/" },
       { "@type": "ListItem", "position": 2, "name": page.title, "item": pageUrl }
     ]
   } : null;

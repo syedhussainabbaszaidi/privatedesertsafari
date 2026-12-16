@@ -4,7 +4,7 @@ import { MouseEvent, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 type ScriptItem = { src?: string; code?: string };
-const BASE = "/smartpointtourism";
+const BASE = "/privatedesertsafari";
 
 export default function LegacyPage({ html, scripts }: { html: string; scripts: ScriptItem[] }) {
   const root = useRef<HTMLDivElement>(null);
