@@ -19,11 +19,11 @@ export function getPage(slug: string): PageData | null {
   if (!fs.existsSync(file)) return null;
   const source = fs.readFileSync(file, "utf8");
   const title = decode((source.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,"Smart Point Tourism Dubai"])[1].trim());
-  const description = decode((source.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1])
+  const description = decode((source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1])
     .replace(/free 4x4 hotel pickup/gi, "tour-specific pickup options")
     .replace(/DTCM[- ](?:licensed|certified)/gi, "experienced local")
-    .replace(/4\\.9\\s*\\/\\s*5|4\\.9★\\s*Rated/gi, "guest-first service")
-    .replace(/20,000\\+\\s*(?:happy guests|guests|international travelers)/gi, "guests from around the world");
+    .replace(/4\.9\s*\/\s*5|4\.9★\s*Rated/gi, "guest-first service")
+    .replace(/20,000\+\s*(?:happy guests|guests|international travelers)/gi, "guests from around the world");
   const headMatch = source.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
   const bodyMatch = source.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   // Legacy pages keep page-specific responsive CSS in <head>. Preserve those
@@ -163,7 +163,7 @@ export function getPage(slug: string): PageData | null {
   // Add standard FAQ markup to the individual variants so they receive matching FAQ schema.
   if (["vip-desert-safari", "private-desert-safari-family", "premium-red-dunes-safari", "dune-buggy-dubai-adventure", "desert-safari-quad-bike-combo", "quad-bike-open-desert-tour", "raptor-700cc-yamaha-ride", "extreme-dune-bashing-adventure", "family-desert-safari-dubai", "red-dunes-camel-safari", "sunrise-desert-safari-dubai", "camel-desert-safari-dubai", "ferrari-world-abu-dhabi", "yas-waterworld-abu-dhabi", "louvre-museum-abu-dhabi", "warner-bros-world-abu-dhabi", "dubai-helicopter-skyline-tour", "hot-air-balloon-dubai", "dubai-full-day-city-tour", "abu-dhabi-grand-city-tour", "fossil-dunes-salt-lake-tour"].includes(slug)) {
     const faq = '<section class="sec"><div class="container"><h2>Frequently asked questions</h2><div class="faq-item"><button class="faq-btn" type="button"><span>How do I confirm the final price?</span></button><div class="faq-body"><div class="faq-inner">Send your date and guest count to our team. Your written quotation will confirm the current price, price basis, inclusions and any additional charges before payment.</div></div></div><div class="faq-item"><button class="faq-btn" type="button"><span>Is hotel pickup included?</span></button><div class="faq-body"><div class="faq-inner">Pickup depends on the selected experience and location. Your written quotation will confirm whether pickup is included or available as an optional transfer.</div></div></div></div></section>';
-    html = html.replace(/(<\\/main>)/i, faq + "$1");
+    html = html.replace(/(<\/main>)/i, faq + "$1");
   }
 
   // Add a clear, consistent price-basis disclosure to all tour and booking pages.
@@ -174,22 +174,21 @@ export function getPage(slug: string): PageData | null {
 
   // Defer below-the-fold content imagery while keeping brand marks eager.
   // The hero visual is handled separately with a page-specific preload in the route.
-  let firstHomeHeroImage = true;
+  const primaryHeroSrc = slug === "" ? ((html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1] || "") : "";
   html = html.replace(/<img\b([^>]*)>/gi, (_tag, rawAttrs: string) => {
     let attrs = rawAttrs;
     const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
+    const isPrimaryHero = !!primaryHeroSrc && src === primaryHeroSrc;
 
     if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
-    if (!isBrandAsset && slug === "" && firstHomeHeroImage) {
-      firstHomeHeroImage = false;
+    if (isPrimaryHero) {
       attrs = attrs.replace(/\sloading=["']lazy["']/i, '');
       if (!/\bloading\s*=/.test(attrs)) attrs += ' loading="eager"';
       if (!/\bfetchpriority\s*=/.test(attrs)) attrs += ' fetchpriority="high"';
     } else if (!isBrandAsset && !/\bloading\s*=/.test(attrs)) {
       attrs += ' loading="lazy"';
     }
-
     return '<img' + attrs + '>';
   });
 
