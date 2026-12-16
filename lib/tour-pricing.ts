@@ -32,9 +32,17 @@ export const TOUR_PRICING: TourPrice[] = [
   { slug: "deira-cruise-dinner", name: "Deira Creek Dhow Cruise Dinner", priceAED: 69, category: "Cruise" }
 ];
 export const MENU_PRICE_OVERRIDES: Record<string, number> = {
+  "Quad Bike &amp; Raptor 700CC": 140,
+  "Can-Am Maverick X3 &amp; Buggy": 750,
+  "Evening &amp; VIP Desert Safari": 99,
+  "Morning &amp; Sunrise Safari": 139,
+  "Overnight Desert Safari": 299,
   "Hummer H2 Desert Safari": 799,
   "Dubai City Tour": 99,
   "Abu Dhabi &amp; Fossil Dunes": 620,
   "Hatta Mountain &amp; Dam": 599,
-  "Fujairah East Coast Tour": 630
+  "Fujairah East Coast Tour": 630,
+  "Dubai Marina Dhow Cruise": 119,
+  "Deira Creek Dhow Cruise": 69,
+  "Theme Parks &amp; Air Tickets": 65
 };
