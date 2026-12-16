@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Dubai Desert Safari & UAE Tours | Smart Point Tourism",
     template: "%s"
   },
-  description: "Book Dubai desert safaris, dune buggies, quad bikes, dhow cruises, city tours and UAE attraction tickets with Smart Point Tourism. Direct operator rates and convenient hotel pickup.",
+  description: "Book Dubai desert safaris, dune buggies, quad bikes, dhow cruises, city tours and UAE attraction tickets with Smart Point Tourism. Tour-specific pickup options, clear quotations and direct booking assistance.",
   applicationName: "Smart Point Tourism",
   icons: { icon: [{ url: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-32x32.jpeg", type: "image/jpeg", sizes: "32x32" }, { url: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-192x192.jpeg", type: "image/jpeg", sizes: "192x192" }], apple: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-180x180.jpeg" },
   robots: { index: true, follow: true },
