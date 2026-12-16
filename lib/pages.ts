@@ -77,6 +77,37 @@ export function getPage(slug: string): PageData | null {
   html = christmasDrawerStyles + "\n" + html;
 
   html = html.replace(/christmas-offers\.html/gi, "offers.html");
+  // Route named package links to their own dedicated landing pages.
+  const variantLinkRules: [RegExp, string][] = [
+    [/private[^<]*family|private desert safari/i, "private-desert-safari-family"],
+    [/premium red dunes/i, "premium-red-dunes-safari"],
+    [/vip desert safari|vip safari/i, "vip-desert-safari"],
+    [/family desert safari/i, "family-desert-safari-dubai"],
+    [/sunrise desert safari|sunrise safari/i, "sunrise-desert-safari-dubai"],
+    [/red dunes[^<]*camel|camel safari/i, "red-dunes-camel-safari"],
+    [/extreme dune bashing/i, "extreme-dune-bashing-adventure"],
+    [/desert safari[^<]*quad bike|quad bike[^<]*combo/i, "desert-safari-quad-bike-combo"],
+    [/quad bike open desert|open desert quad/i, "quad-bike-open-desert-tour"],
+    [/raptor 700cc/i, "raptor-700cc-yamaha-ride"],
+    [/dune buggy dubai adventure/i, "dune-buggy-dubai-adventure"],
+    [/ferrari world/i, "ferrari-world-abu-dhabi"],
+    [/yas waterworld/i, "yas-waterworld-abu-dhabi"],
+    [/louvre/i, "louvre-museum-abu-dhabi"],
+    [/warner bros/i, "warner-bros-world-abu-dhabi"],
+    [/helicopter skyline/i, "dubai-helicopter-skyline-tour"],
+    [/hot air balloon/i, "hot-air-balloon-dubai"],
+    [/full.day city tour/i, "dubai-full-day-city-tour"],
+    [/abu dhabi grand city/i, "abu-dhabi-grand-city-tour"],
+    [/fossil dunes[^<]*salt lake/i, "fossil-dunes-salt-lake-tour"]
+  ];
+  html = html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (all, attrs: string, inner: string) => {
+    const label = inner.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    const match = variantLinkRules.find(([pattern]) => pattern.test(label));
+    if (!match) return all;
+    const nextAttrs = attrs.replace(/\bhref=(["'])[^"']*\1/i, 'href="' + match[1] + '.html"');
+    return "<a" + nextAttrs + ">" + inner + "</a>";
+  });
+
   html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/smartpointtourism/$2"');
   html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/smartpointtourism/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
   html = html.replace(/((?:src|href)=["'])assets\//gi, "$1/smartpointtourism/assets/");
