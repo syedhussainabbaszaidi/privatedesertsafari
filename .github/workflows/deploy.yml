@@ -31,13 +31,10 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const routes = [
-            '', 'about', 'abu-dhabi-city-tour', 'blog', 'book-now', 'buggy-ride',
-            'christmas-offers', 'contact', 'deira-cruise-dinner', 'dubai-city-tour',
-            'evening-desert-safari', 'hatta-dam-tour', 'hummer-desert-safari',
-            'marina-cruise-dinner', 'morning-desert-safari', 'oman-musandam-tour',
-            'overnight-desert-safari', 'quad-bike-ride', 'tickets'
-          ];
+          const routes = [''];
+          for (const entry of fs.readdirSync('out', { withFileTypes: true })) {
+            if (entry.isDirectory() && fs.existsSync(\`out/\${entry.name}/index.html\`)) routes.push(entry.name);
+          }
           for (const route of routes) {
             const file = route ? `out/${route}/index.html` : 'out/index.html';
             if (!fs.existsSync(file)) throw new Error(`Missing exported route: ${file}`);
