@@ -93,17 +93,18 @@ export function getPage(slug: string): PageData | null {
     html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
     html = html.replace('</div></main>\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\n<section class="section" style="padding-top:0">');
   }
-  // Centralised menu starting prices are aligned with the booking catalogue.
-  const menuPrices: Record<string, string> = {
-    "Hummer H2 Desert Safari": "799",
-    "Dubai City Tour": "99",
-    "Abu Dhabi &amp; Fossil Dunes": "620",
-    "Hatta Mountain &amp; Dam": "599",
-    "Fujairah East Coast Tour": "630"
-  };
-  for (const [label, price] of Object.entries(menuPrices)) {
-    const escaped = label.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  // Use the direct WhatsApp destination consistently; avoid third-party short-link redirects.");
-    html = html.replace(new RegExp("(<b>" + escaped + "</b><span>From AED )\\\\d+(</span>)", "g"), "$1" + price + "$2");
+  // Centralised navigation starting prices aligned with the booking catalogue.
+  const menuPricePairs: [string, string, string][] = [
+    ["Hummer H2 Desert Safari", "250", "799"],
+    ["Dubai City Tour", "119", "99"],
+    ["Abu Dhabi &amp; Fossil Dunes", "119", "620"],
+    ["Hatta Mountain &amp; Dam", "180", "599"],
+    ["Fujairah East Coast Tour", "180", "630"]
+  ];
+  for (const [label, oldPrice, newPrice] of menuPricePairs) {
+    const oldMarkup = "<b>" + label + "</b><span>From AED " + oldPrice + "</span>";
+    const newMarkup = "<b>" + label + "</b><span>From AED " + newPrice + "</span>";
+    html = html.replace(oldMarkup, newMarkup);
   }
   // Global header wording must not promise complimentary transfers on every product.
   html = html.replace(/Free 4x4 Hotel Pickup in Dubai/gi, "Pickup options vary by tour");
