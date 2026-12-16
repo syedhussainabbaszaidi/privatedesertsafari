@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   description: "Discover private desert dining, romantic celebrations, VIP desert camps and bespoke events in Dubai. Request a tailored quotation from Private Desert Safari.",
   applicationName: "Private Desert Safari",
-  icons: { icon: "/privatedesertsafari/favicon.svg" },
+  icons: { icon: "/privatedesertsafari/assets/images/logo/private-desert-safari-icon.svg" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

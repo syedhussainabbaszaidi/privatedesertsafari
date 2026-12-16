@@ -56,8 +56,10 @@ export function getPage(slug: string): PageData | null {
   // Inject the shared site chrome even when a legacy landing page has none.
   if (homeTopbar) {
     const topbarOnly = homeTopbar.replace(/^\s*<!-- Dark Espresso Topbar -->\s*/i, "");
-    if (/<div\b[^>]*class=["'][^"']*topbar/i.test(html)) {
-      html = html.replace(/<div\b[^>]*class=["'][^"']*topbar[^"']*["'][\s\S]*?<\/div>\s*<\/div>/i, topbarOnly);
+    if (/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<header\b)/i.test(html)) {
+      html = html.replace(/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<header\b)/i, homeTopbar + "\n");
+    } else if (/<div\b[^>]*class=["'][^"']*topbar[^"']*["'][\s\S]*?(?=<header\b)/i.test(html)) {
+      html = html.replace(/<div\b[^>]*class=["'][^"']*topbar[^"']*["'][\s\S]*?(?=<header\b)/i, topbarOnly + "\n");
     } else {
       const headerPos = html.search(/<header\b/i);
       html = headerPos >= 0 ? html.slice(0, headerPos) + topbarOnly + "\n" + html.slice(headerPos) : topbarOnly + "\n" + html;
