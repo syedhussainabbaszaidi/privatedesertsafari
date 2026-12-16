@@ -180,7 +180,7 @@ export function getPage(slug: string): PageData | null {
     let attrs = rawAttrs;
     const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
-    if (!/\balt\s*=/.test(attrs)) { const label = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Smart Point Tourism image"; attrs += \` alt="\${label}"\`; }
+    if (!/\balt\s*=/.test(attrs)) { const label = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Smart Point Tourism image"; attrs += ' alt="' + label + '"'; }
     const isPrimaryHero = !!primaryHeroSrc && src === primaryHeroSrc;
 
     if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
