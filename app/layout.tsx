@@ -53,6 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           },
           "areaServed": ["Dubai", "Abu Dhabi", "United Arab Emirates"]
         }) }} />
+              <link rel="stylesheet" href="/privatedesertsafari/css/premium-refresh.css?v=20261217-v1" />
       </head>
       <body>
         <SitePreloader />

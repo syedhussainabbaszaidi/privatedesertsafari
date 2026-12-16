@@ -6,6 +6,8 @@
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile=window.matchMedia('(max-width: 767px)').matches;
   if(typeof Swiper!=='undefined'){
+   var dinnerHero=document.querySelector('.dinner-hero-swiper');
+   if(dinnerHero)new Swiper(dinnerHero,{loop:true,speed:1000,autoplay:{delay:5600,disableOnInteraction:false,pauseOnMouseEnter:true},effect:'fade',fadeEffect:{crossFade:true},keyboard:{enabled:true},pagination:{el:'.dinner-hero-pagination',clickable:true},navigation:{nextEl:'.dinner-hero-next',prevEl:'.dinner-hero-prev'}});
    var feature=document.querySelector('.lux-feature-swiper');
    if(feature)new Swiper(feature,{slidesPerView:1.08,spaceBetween:14,speed:850,grabCursor:true,watchOverflow:true,keyboard:{enabled:true},pagination:{el:'.lux-feature-pagination',clickable:true},navigation:{nextEl:'.lux-feature-swiper .lux-swiper-next',prevEl:'.lux-feature-swiper .lux-swiper-prev'},breakpoints:{576:{slidesPerView:2,spaceBetween:18},992:{slidesPerView:3,spaceBetween:22}}});
   }
@@ -14,10 +16,10 @@
   var hero=document.querySelector('.redesign-hero');
   var heroBg=document.querySelector('.redesign-hero .lux-hero-bg');
   var tl=gsap.timeline({defaults:{ease:'power3.out'}});
-  var eyebrow=document.querySelector('.redesign-hero .lux-eyebrow');
-  var title=document.querySelector('.redesign-hero h1');
-  var lead=document.querySelector('.redesign-hero .lux-lead');
-  var actions=document.querySelectorAll('.redesign-hero .lux-actions a');
+  var eyebrow=document.querySelector('.dinner-hero .swiper-slide-active .lux-eyebrow');
+  var title=document.querySelector('.dinner-hero .swiper-slide-active h1, .dinner-hero .swiper-slide-active h2');
+  var lead=document.querySelector('.dinner-hero .swiper-slide-active p');
+  var actions=document.querySelectorAll('.dinner-hero .swiper-slide-active .lux-actions a');
   if(eyebrow)tl.from(eyebrow,{y:18,autoAlpha:0,duration:.7});
   if(title)tl.from(title,{y:58,rotateX:-8,transformOrigin:'50% 100%',autoAlpha:0,duration:1.1},'-.35');
   if(lead)tl.from(lead,{y:22,autoAlpha:0,duration:.75},'-.55');
