@@ -18,3 +18,79 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{font-family:Outfit,Ari
 .nav-quote-btn{display:inline-flex!important;align-items:center;gap:9px;padding:11px 17px!important;border-radius:999px!important;background:linear-gradient(110deg,#f2d59a,#c9954e)!important;color:#1b130b!important;border:1px solid #f3d9a9!important;font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;white-space:nowrap}.nav-quote-btn:hover{color:#1b130b!important;transform:translateY(-2px);box-shadow:0 9px 22px #0004}.drawer{background:#110d0a!important;color:#f7eddf!important;border-left:1px solid #d8ad6855!important;box-shadow:-25px 0 80px #0008!important}.drawer .dhead{background:#17110c!important;border-bottom:1px solid #d8ad6833!important}.drawer .dhead img{filter:none!important;max-width:185px!important}.drawer .dbody{background:#110d0a!important}.drawer .dbody .mlink,.drawer .dbody .mlink-btn{color:#f4eadb!important;border-bottom:1px solid #ffffff14!important}.drawer .dbody .mlink:hover,.drawer .dbody .mlink-btn:hover{background:#d8ad6814!important;color:#f4d79e!important}.drawer .dfoot{background:#17110c!important;border-top:1px solid #d8ad6833!important}.burger{width:46px!important;height:46px!important;border:1px solid #d8ad6880!important;border-radius:12px!important;background:#21170fdd!important;color:#f5d99e!important;display:grid!important;place-items:center!important}.burger i{font-size:18px!important}.scrim{z-index:1090!important;background:#080605c9!important;backdrop-filter:blur(5px)}
 @media(max-width:1199px){.dnav{gap:13px!important}.dnav>a,.mbtn{font-size:11px!important}.nav-quote-btn{padding:10px 12px!important;font-size:10px!important}}
 @media(max-width:991px){.nav-quote-btn{display:none!important}}
+
+/* GLOBAL TYPOGRAPHY & CONTRAST QA — one consistent Outfit system */
+
+:root{
+  --pd-text:#241b12;
+  --pd-text-muted:#675b4d;
+  --pd-surface:#fbf7ef;
+  --pd-surface-alt:#f0e7d8;
+  --pd-border:#dfd0b8;
+}
+/* Outfit is the single site-wide family; preserve Font Awesome icon fonts. */
+html,body,body :not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not([class*="fa-"]){
+  font-family:"Outfit",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+body{color:var(--pd-text)!important;background:var(--pd-surface)!important;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,
+.lux-hero h1,.lux-section-head h2,.lux-event-band h2,
+.ex-hero h1,.ex-intro h2,.ex-detail h2,.ex-faq h2,
+.lux-steps h3,.lux-occasion-grid strong,.lux-feature strong,
+.site-f .fcta h2{
+  font-family:"Outfit",system-ui,sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+h1,h2,h3,h4,h5,h6{line-height:1.2}
+p,li,dd,dt,small,label,.form-text{line-height:1.7}
+body p{color:var(--pd-text-muted)}
+a{ text-underline-offset:3px }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #b88643!important;outline-offset:3px!important
+}
+/* Warm light sections: dark, readable text and clear card boundaries. */
+.sec:not(.dark),.sec.dark,.sec.alt,.trust,.lux-intro,.lux-process,.lux-faq,.ex-content,.ex-quote{
+  color:var(--pd-text)!important
+}
+.sec:not(.dark) h1,.sec:not(.dark) h2,.sec:not(.dark) h3,
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.alt h2,.trust h2,
+.lux-intro h2,.lux-process h2,.lux-faq h2,.ex-content h2,.ex-quote h2{
+  color:#241a11!important
+}
+.sec:not(.dark) p,.sec.dark p,.sec.alt p,.trust p,
+.lux-intro p,.lux-process p,.lux-faq p,.ex-content p,.ex-quote p{
+  color:#625647!important
+}
+.sec.dark p,.sec.dark li,.sec.dark span{color:#625647!important}
+.sec.dark .why,.sec.dark .ds-step,.sec.dark .rvc,.sec.dark .step,.sec.dark .seo-guide,
+.qb-row,.qb-gal-sub,.lux-steps article{
+  color:#2a2118!important;border-color:var(--pd-border)!important
+}
+.sec.dark .why p,.sec.dark .ds-step p,.sec.dark .rvc p,
+.qb-row p,.lux-steps article p{color:#66594a!important}
+/* Dark panels always use light text; prevent legacy selectors from dimming copy. */
+.lux-dark-section,.lux-adventure,.lux-final-cta,.site-f,.site-f .fcta,
+.hero-bento,.cta-band,.drawer,.drawer .dhead,.drawer .dbody,.drawer .dfoot{
+  color:#f7eddf!important
+}
+.lux-dark-section p,.lux-adventure p,.lux-final-cta p,
+.site-f p,.site-f li,.site-f .fmain li,.drawer .dbody{
+  color:#d9cbb8!important
+}
+.lux-dark-section h1,.lux-dark-section h2,.lux-dark-section h3,
+.lux-adventure h1,.lux-adventure h2,.lux-adventure h3,
+.lux-final-cta h1,.lux-final-cta h2,.site-f h2,.site-f h3{
+  color:#fff7eb!important
+}
+.lux-dark-section a,.lux-adventure a,.lux-final-cta a,.site-f a{color:#f0d39b}
+.lux-dark-section a:hover,.lux-adventure a:hover,.lux-final-cta a:hover,.site-f a:hover{color:#fff!important}
+/* Form controls and small copy stay legible on both desktop and mobile. */
+input,select,textarea{color:#292117!important;background:#fffdf8}
+input::placeholder,textarea::placeholder{color:#887b69!important;opacity:1}
+button,.btn{font-family:"Outfit",system-ui,sans-serif!important}
+.text-muted,.small.text-muted{color:#716454!important}
+@media(max-width:767px){
+  body{font-size:14px}
+  p,li{line-height:1.68}
+  .lux-hero h1,.ex-hero h1{letter-spacing:-.03em!important}
+}
