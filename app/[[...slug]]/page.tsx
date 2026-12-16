@@ -113,6 +113,14 @@ export default async function Page({ params }: Props) {
       "acceptedAnswer": { "@type": "Answer", "text": item.answer }
     }))
   } : null;
+  const touristTripData = isTourPage ? {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "name": page.title,
+    "description": page.description,
+    "url": pageUrl,
+    "touristType": "Dubai and United Arab Emirates tours and experiences"
+  } : null;
   const breadcrumbData = slug.length ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -127,6 +135,7 @@ export default async function Page({ params }: Props) {
       {heroImage && <link rel="preload" as="image" href={heroImage} fetchPriority="high" />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageData).replace(/</g, "\\u003c") }} />
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
+      {touristTripData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(touristTripData).replace(/</g, "\\u003c") }} />}
       {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }} />}
       {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData).replace(/</g, "\\u003c") }} />}
       {slug.length === 1 && slug[0] === "christmas-offers" ? (
