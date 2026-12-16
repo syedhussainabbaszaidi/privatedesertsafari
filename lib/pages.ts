@@ -12,7 +12,7 @@ function getFile(slug: string) {
   return path.join(contentDir, file);
 }
 export function getAllSlugs() {
-  return fs.readdirSync(contentDir).filter(file => file.endsWith(".html")).map(file => file === "index.html" ? [] : [file.replace(/\.html$/, "")]);
+  return fs.readdirSync(contentDir).filter(file => file.endsWith(".html") && file !== "christmas-offers.html").map(file => file === "index.html" ? [] : [file.replace(/\.html$/, "")]);
 }
 export function getPage(slug: string): PageData | null {
   const file = getFile(slug);
@@ -112,6 +112,7 @@ export function getPage(slug: string): PageData | null {
   }
   // Global header wording must not promise complimentary transfers on every product.
   html = html.replace(/Free 4x4(?: Hotel)? Pickup(?: in Dubai)?/gi, "Pickup options vary by tour");
+  html = html.replace(/Free 4x4 hotel pickup/gi, "Pickup options vary by tour");
   html = html.replace(/Free 4x4 Pickup/gi, "Pickup options vary by tour");
   html = html.replace(/(?:Complimentary|Free) (?:Dubai )?hotel pickup (?:is )?included (?:on|in) all tours/gi, "Pickup arrangements vary by tour and location");
   html = html.replace(/pickup is included on all tours/gi, "pickup availability depends on the selected tour and location");
@@ -179,6 +180,7 @@ export function getPage(slug: string): PageData | null {
     let attrs = rawAttrs;
     const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
+    if (!/\\balt\\s*=/.test(attrs)) { const label = src.split("/").pop()?.replace(/\\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Smart Point Tourism image"; attrs += ` alt="${label}"`; }
     const isPrimaryHero = !!primaryHeroSrc && src === primaryHeroSrc;
 
     if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
