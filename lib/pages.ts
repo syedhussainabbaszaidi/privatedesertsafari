@@ -19,7 +19,11 @@ export function getPage(slug: string): PageData | null {
   if (!fs.existsSync(file)) return null;
   const source = fs.readFileSync(file, "utf8");
   const title = decode((source.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,"Smart Point Tourism Dubai"])[1].trim());
-  const description = decode((source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1]);
+  const description = decode((source.match(/<meta\\s+name=["']description["']\\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1])
+    .replace(/free 4x4 hotel pickup/gi, "tour-specific pickup options")
+    .replace(/DTCM[- ](?:licensed|certified)/gi, "experienced local")
+    .replace(/4\\.9\\s*\\/\\s*5|4\\.9★\\s*Rated/gi, "guest-first service")
+    .replace(/20,000\\+\\s*(?:happy guests|guests|international travelers)/gi, "guests from around the world");
   const headMatch = source.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
   const bodyMatch = source.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   // Legacy pages keep page-specific responsive CSS in <head>. Preserve those
@@ -107,7 +111,7 @@ export function getPage(slug: string): PageData | null {
     html = html.replace(oldMarkup, newMarkup);
   }
   // Global header wording must not promise complimentary transfers on every product.
-  html = html.replace(/Free 4x4 Hotel Pickup in Dubai/gi, "Pickup options vary by tour");
+  html = html.replace(/Free 4x4(?: Hotel)? Pickup(?: in Dubai)?/gi, "Pickup options vary by tour");
   html = html.replace(/Free 4x4 Pickup/gi, "Pickup options vary by tour");
   html = html.replace(/(?:Complimentary|Free) (?:Dubai )?hotel pickup (?:is )?included (?:on|in) all tours/gi, "Pickup arrangements vary by tour and location");
   html = html.replace(/pickup is included on all tours/gi, "pickup availability depends on the selected tour and location");
@@ -123,6 +127,9 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/without (?:a )?driving licen[cs]e/gi, "subject to the activity operator's driver eligibility rules");
   html = html.replace(/No licen[cs]e required/gi, "Driver eligibility rules apply");
   html = html.replace(/No licen[cs]e needed/gi, "Driver eligibility rules apply");
+  html = html.replace(/No driving licen[cs]e required/gi, "Driver eligibility rules apply");
+  html = html.replace(/licensed driver/gi, "experienced driver");
+  html = html.replace(/licensed guides?/gi, "experienced guides");
   html = html.replace(/licensed guide/gi, "local guide");
   html = html.replace(/DTCM/gi, "local tourism");
   html = html.replace(/Complimentary Dubai hotel pickup included/gi, "Pickup arrangements are confirmed for your selected package and location");
@@ -151,6 +158,12 @@ export function getPage(slug: string): PageData | null {
     html = html.replace(/Make this Seasonal<br><em>one to remember\.<\/em>/i, "Explore our latest<br><em>UAE tour offers.</em>");
     html = html.replace(/Offer Ends In/g, "Ask About Current Offers");
     html = html.replace(/Hurry! Limited Seats Available/g, "Availability and rates are confirmed by our team");
+  }
+
+  // Add standard FAQ markup to the individual variants so they receive matching FAQ schema.
+  if (["vip-desert-safari", "private-desert-safari-family", "premium-red-dunes-safari", "dune-buggy-dubai-adventure", "desert-safari-quad-bike-combo", "quad-bike-open-desert-tour", "raptor-700cc-yamaha-ride", "extreme-dune-bashing-adventure", "family-desert-safari-dubai", "red-dunes-camel-safari", "sunrise-desert-safari-dubai", "camel-desert-safari-dubai", "ferrari-world-abu-dhabi", "yas-waterworld-abu-dhabi", "louvre-museum-abu-dhabi", "warner-bros-world-abu-dhabi", "dubai-helicopter-skyline-tour", "hot-air-balloon-dubai", "dubai-full-day-city-tour", "abu-dhabi-grand-city-tour", "fossil-dunes-salt-lake-tour"].includes(slug)) {
+    const faq = '<section class="sec"><div class="container"><h2>Frequently asked questions</h2><div class="faq-item"><button class="faq-btn" type="button"><span>How do I confirm the final price?</span></button><div class="faq-body"><div class="faq-inner">Send your date and guest count to our team. Your written quotation will confirm the current price, price basis, inclusions and any additional charges before payment.</div></div></div><div class="faq-item"><button class="faq-btn" type="button"><span>Is hotel pickup included?</span></button><div class="faq-body"><div class="faq-inner">Pickup depends on the selected experience and location. Your written quotation will confirm whether pickup is included or available as an optional transfer.</div></div></div></div></section>';
+    html = html.replace(/(<\\/main>)/i, faq + "$1");
   }
 
   // Add a clear, consistent price-basis disclosure to all tour and booking pages.
