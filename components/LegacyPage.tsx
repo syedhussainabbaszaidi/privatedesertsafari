@@ -1,7 +1,7 @@
 "use client";
 
 import { MouseEvent, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 type ScriptItem = { src?: string; code?: string };
 const BASE = "/privatedesertsafari";
@@ -9,6 +9,7 @@ const BASE = "/privatedesertsafari";
 export default function LegacyPage({ html, scripts }: { html: string; scripts: ScriptItem[] }) {
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   // Legacy HTML uses ordinary anchor tags. Route eligible same-site links
   // through the Next.js router so navigation does not reload the document.
@@ -37,6 +38,29 @@ export default function LegacyPage({ html, scripts }: { html: string; scripts: S
     const routePath = destination.pathname.slice(BASE.length) || "/";
     router.push(routePath + destination.search + destination.hash);
   }
+
+  useEffect(() => {
+    if (!root.current) return;
+    const clean = (value: string) => value.replace(/\/$/, "") || "/";
+    const current = clean(pathname);
+    const anchors = Array.from(root.current.querySelectorAll<HTMLAnchorElement>(".site-h .dnav a, .drawer a.mlink, .drawer a.dtour-card, .site-h .mega a"));
+    let nestedActive = false;
+    anchors.forEach(anchor => {
+      anchor.classList.remove("active");
+      anchor.removeAttribute("aria-current");
+      const href = anchor.getAttribute("href");
+      if (!href || /^(mailto:|tel:|https?:|#|javascript:)/i.test(href)) return;
+      try {
+        const target = clean(new URL(href, window.location.href).pathname);
+        if (target === current) {
+          anchor.classList.add("active");
+          anchor.setAttribute("aria-current", "page");
+          if (anchor.closest(".mega")) nestedActive = true;
+        }
+      } catch {}
+    });
+    root.current.querySelectorAll(".site-h .hasmega").forEach(item => item.classList.toggle("is-active", nestedActive));
+  }, [pathname, html]);
 
   useEffect(() => {
     let cancelled = false;

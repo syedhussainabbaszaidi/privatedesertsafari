@@ -127,7 +127,7 @@ export function getPage(slug: string): PageData | null {
     const localSet = localSets[visualCategory];
     if (localSet) { visualSet.hero = localSet.hero; visualSet.images = localSet.images; }
   }
-  if (visualSet && html.includes('class="experience-page"') && html.includes('class="ex-hero"')) {
+  if (false) {
     const visualStyle = '<style id="pds-page-visuals">.experience-page .ex-hero:before{background-image:linear-gradient(90deg,rgba(12,9,7,.88),rgba(12,9,7,.48) 58%,rgba(12,9,7,.16)),url("' + visualSet.hero + '")!important;background-position:center 52%!important;background-size:cover!important}.pds-photo-gallery{padding:58px 0 20px;background:#f7f2e9}.pds-photo-gallery .pds-gallery-head{max-width:780px;margin:0 auto 24px;text-align:center}.pds-photo-gallery .pds-gallery-head span{font:800 10px Outfit,Arial,sans-serif;letter-spacing:.2em;color:#a47a42;text-transform:uppercase}.pds-photo-gallery .pds-gallery-head h2{font:400 clamp(30px,4vw,44px)/1.08 Georgia,serif;color:#241a12;margin:12px 0}.pds-photo-gallery .pds-gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}.pds-photo-gallery figure{position:relative;margin:0;min-height:245px;overflow:hidden;border-radius:5px;background:#21170f}.pds-photo-gallery figure:first-child{min-height:310px}.pds-photo-gallery img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;transition:transform .65s ease}.pds-photo-gallery figure:hover img{transform:scale(1.045)}.pds-photo-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;background:linear-gradient(transparent,#100d0be0);color:#fff8ed;font:400 18px Georgia,serif}@media(max-width:767px){.pds-photo-gallery{padding:36px 0 8px}.pds-photo-gallery .pds-gallery-grid{grid-template-columns:1fr 1fr;gap:9px}.pds-photo-gallery figure,.pds-photo-gallery figure:first-child{min-height:170px}.pds-photo-gallery figure:first-child{grid-column:1/-1;min-height:220px}.pds-photo-gallery figcaption{font-size:15px;padding:30px 11px 10px}}</style>';
     const visualGallery = '<section class="pds-photo-gallery" aria-label="Experience photography"><div class="container"><div class="pds-gallery-head"><span>THE EXPERIENCE IN PICTURES</span><h2>See the details that make the evening.</h2></div><div class="pds-gallery-grid">' + visualSet.images.map(item => '<figure><img src="' + item.src + '" alt="' + item.alt + '" loading="lazy" decoding="async"><figcaption>' + item.caption + '</figcaption></figure>').join("") + '</div></div></section>';
     const cardPhotos = [
@@ -161,8 +161,8 @@ export function getPage(slug: string): PageData | null {
   const homeSource = fs.readFileSync(path.join(contentDir, "index.html"), "utf8");
   const homeBody = (homeSource.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [,""])[1];
   const homeTopbar = (homeBody.match(/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<!-- Sticky Dark Espresso Header)/i) || [])[0];
-  const homeHeader = (homeBody.match(/<header\b[\s\S]*?<\/header>/i) || [])[0];
-  const homeDrawer = (homeBody.match(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i) || [])[0];
+  const homeHeader = ((homeBody.match(/<header\b[\s\S]*?<\/header>/i) || [])[0] || "").replace(/<a\b(?=[^>]*\bhref=["\x27](?:about|contact)\.html(?:[?#][^"\x27]*)?["\x27])[^>]*>[\s\S]*?<\/a>/gi, "");
+  const homeDrawer = ((homeBody.match(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i) || [])[0] || "").replace(/<a\b(?=[^>]*\bhref=["'](?:about|contact)\.html(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/gi, "");
   const homeFooter = (homeBody.match(/<footer\b[\s\S]*?<\/footer>/i) || [])[0];
   // Inject the shared site chrome even when a legacy landing page has none.
   if (homeTopbar) {

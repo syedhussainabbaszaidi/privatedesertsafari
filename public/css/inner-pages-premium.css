@@ -1,0 +1,32 @@
+/* Premium inner-page system — consistent Gilroy / espresso-gold identity */
+.pds-page-root{isolation:isolate}
+.pds-page-root .phero{min-height:clamp(430px,56vw,650px)!important;display:flex!important;align-items:flex-end!important;padding:170px 0 78px!important;background-color:#21180f!important;background-position:center!important;background-size:cover!important;position:relative!important;isolation:isolate!important}
+.pds-page-root .phero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100b08d9,#100b0866 62%,#100b0820)!important}
+.pds-page-root .phero .container{position:relative;z-index:1;width:min(1180px,calc(100% - 44px))}
+.pds-page-root .phero .crumbs{margin:0 0 24px!important;padding:0!important;list-style:none!important;display:flex;flex-wrap:wrap;gap:10px!important;color:#f0d7ad!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase}
+.pds-page-root .phero .crumbs li+li:before{content:"/";margin-right:10px;color:#cda76e}
+.pds-page-root .phero h1{max-width:920px!important;margin:0 0 18px!important;color:#fff8ed!important;font:500 clamp(42px,6.6vw,82px)/.99 "Gilroy",sans-serif!important;letter-spacing:-.045em!important;text-wrap:balance}
+.pds-page-root .phero p{max-width:680px!important;margin:0!important;color:#f1e4d1!important;font-size:clamp(14px,1.4vw,18px)!important;line-height:1.75!important}
+.pds-page-root .trust{padding:18px 0!important;background:#eee4d4!important}
+.pds-page-root .trust .tbar{border:1px solid #ddcdb4!important;border-radius:8px!important;box-shadow:0 14px 35px #24180c0b!important}
+.pds-page-root .sec{padding:clamp(58px,7vw,96px) 0!important}
+.pds-page-root .sec h2,.pds-page-root .shead h2{font-family:"Gilroy",sans-serif!important;font-weight:600!important;letter-spacing:-.035em!important}
+.pds-page-root .tc,.pds-page-root .why,.pds-page-root .faq-item,.pds-page-root .ex-detail{border-radius:8px!important;overflow:hidden;box-shadow:0 14px 38px #2b1c0d0b!important}
+.pds-page-root .tc-img{aspect-ratio:1.52!important}
+.pds-page-root .tc-img img{width:100%!important;height:100%!important;object-fit:cover!important}
+.pds-page-root .pds-journey-photos figure{border-radius:8px!important;aspect-ratio:1.34!important;min-height:220px!important;box-shadow:0 15px 38px #100b0820}
+.pds-page-root .pds-journey-photos figure:first-child{aspect-ratio:1.55!important}
+.pds-page-root .pds-journey-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.pds-page-root .pds-journey-card{border-radius:8px!important;min-height:320px!important}
+.pds-page-root .pds-journey-card img{width:100%;height:100%;object-fit:cover}
+.pds-page-root .pds-journey-card>span{position:relative;z-index:2}
+.pds-page-root .pds-journey-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pds-page-root .pds-journey-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #d4ad70;background:#d4ad70;color:#21180f;font-weight:700;letter-spacing:.03em;border-radius:5px;text-decoration:none}
+.pds-page-root .pds-journey-actions a+a{background:transparent;color:#f4e4c9;border-color:#cba66f}
+.pds-page-root .ex-hero{min-height:min(760px,88svh)!important;padding:170px 0 90px!important}
+.pds-page-root .ex-hero h1{font-family:"Gilroy",sans-serif!important;font-weight:600!important}
+.site-h .dnav>a.active,.site-h .hasmega.is-active>.mbtn{color:#bd8c4d!important}
+.site-h .hasmega.is-active>.mbtn:after{right:0!important}
+.drawer .mlink.active,.drawer .dtour-card.active{background:#efe2cc!important;color:#8e612c!important;border-color:#d7bb91!important}
+@media(max-width:991px){.pds-page-root .phero{min-height:430px!important;padding:145px 0 60px!important}.pds-page-root .phero h1{font-size:clamp(38px,8vw,62px)!important}}
+@media(max-width:767px){.pds-page-root .phero{min-height:390px!important;padding:130px 0 46px!important}.pds-page-root .phero .container{width:calc(100% - 34px)}.pds-page-root .phero .crumbs{font-size:9px!important;margin-bottom:16px!important}.pds-page-root .phero h1{font-size:clamp(36px,10.5vw,52px)!important;line-height:1.02!important}.pds-page-root .phero p{font-size:13px!important;line-height:1.65!important}.pds-page-root .pds-journey-photos{grid-template-columns:1fr 1fr!important;gap:9px!important}.pds-page-root .pds-journey-photos figure,.pds-page-root .pds-journey-photos figure:first-child{min-height:170px!important;aspect-ratio:1.1!important}.pds-page-root .pds-journey-photos figure:first-child{grid-column:1/-1!important;aspect-ratio:1.65!important}.pds-page-root .pds-journey-card{min-height:215px!important}.pds-page-root .pds-journey-actions a{flex:1 1 100%}.pds-page-root .ex-hero{min-height:600px!important;padding:140px 0 55px!important}}
