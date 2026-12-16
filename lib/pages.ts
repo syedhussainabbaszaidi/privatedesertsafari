@@ -71,6 +71,7 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/<style id="christmas-drawer-global">[\s\S]*?<\/style>/i, "");
   html = christmasDrawerStyles + "\n" + html;
 
+  html = html.replace(/christmas-offers\.html/gi, "offers.html");
   html = html.replace(/href=(["'])index\.html((?:[?#][^"']*)?)\1/gi, 'href="/smartpointtourism/$2"');
   html = html.replace(/href=(["'])(?!https?:|mailto:|tel:|#|javascript:)([^"'#?]+)\.html((?:[?#][^"']*)?)\1/gi, (_m, q, name, suffix) => 'href="/smartpointtourism/' + name.replace(/^\.\//, "") + '/' + suffix + '"');
   html = html.replace(/((?:src|href)=["'])assets\//gi, "$1/smartpointtourism/assets/");
@@ -92,6 +93,36 @@ export function getPage(slug: string): PageData | null {
     html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
     html = html.replace('</div></main>\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\n<section class="section" style="padding-top:0">');
   }
+  // Centralised menu starting prices are aligned with the booking catalogue.
+  const menuPrices: Record<string, string> = {
+    "Hummer H2 Desert Safari": "799",
+    "Dubai City Tour": "99",
+    "Abu Dhabi &amp; Fossil Dunes": "620",
+    "Hatta Mountain &amp; Dam": "599",
+    "Fujairah East Coast Tour": "630"
+  };
+  for (const [label, price] of Object.entries(menuPrices)) {
+    const escaped = label.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  // Use the direct WhatsApp destination consistently; avoid third-party short-link redirects.");
+    html = html.replace(new RegExp("(<b>" + escaped + "</b><span>From AED )\\\\d+(</span>)", "g"), "$1" + price + "$2");
+  }
+  // Global header wording must not promise complimentary transfers on every product.
+  html = html.replace(/Free 4x4 Hotel Pickup in Dubai/gi, "Pickup options vary by tour");
+  html = html.replace(/Free 4x4 Pickup/gi, "Pickup options vary by tour");
+  html = html.replace(/free 4x4 hotel pickup across Dubai &amp; Sharjah/gi, "pickup options vary by tour and location");
+  html = html.replace(/free 4x4 hotel pickup, licensed safari drivers/gi, "tour-specific pickup options and experienced local teams");
+  html = html.replace(/licensed safari drivers/gi, "experienced local safari teams");
+  html = html.replace(/verified traveler rating/gi, "guest support");
+  // Clarify the displayed rate basis before customers submit a booking.
+  html = html.replace(/(<span class="tc-price"[\s\S]*?<\/span>)/gi, '$1<small class="price-basis-note">Final quote confirms whether the rate is per person or per vehicle before payment.</small>');
+  // Remove blanket licence claims and unverified driver eligibility promises.
+  html = html.replace(/NO DRIVING LICEN[CS]E NEEDED/gi, "DRIVER REQUIREMENTS APPLY");
+  html = html.replace(/No driving licen[cs]e (?:is )?needed/gi, "Driver age and licence requirements depend on the selected vehicle");
+  html = html.replace(/without (?:a )?driving licen[cs]e/gi, "subject to the activity operator's driver eligibility rules");
+  if (slug === "buggy-ride" || slug === "quad-bike-ride") {
+    const safety = '<section class="sec" aria-labelledby="activity-safety"><div class="container"><div class="why" style="background:var(--paper-alt);border-left:4px solid var(--gold);padding:1.25rem;border-radius:12px"><h2 id="activity-safety">Activity eligibility &amp; safety</h2><p>Driver minimum age, valid driving-licence requirements, passenger age/height limits and vehicle eligibility vary by activity and operator. Confirm the exact rules before paying. Please tell our team about pregnancy, back or neck problems, heart conditions or other relevant medical concerns before booking. Wear the supplied safety equipment and follow the marshal’s instructions throughout the ride.</p></div></div></section>';
+    html = html.replace(/(<\/main>)/i, safety + "$1");
+  }
+
   // Use the direct WhatsApp destination consistently; avoid third-party short-link redirects.
   html = html.replace(/https:\/\/wa\.link\/8fte4f/gi, "https://wa.me/971504647655?text=Hello%20Smart%20Point%20Tourism%2C%20I%20would%20like%20to%20enquire%20about%20your%20UAE%20tours.");
   // Remove unverified licence and guest-rating claims until the operator supplies verifiable details.
@@ -100,6 +131,19 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/20,000\+\s*(?:happy guests|guests|international travelers)/gi, "guests from around the world");
   // Keep copyright current for the current audit year.
   html = html.replace(/©\s*2025/gi, "© 2026");
+
+  // Policy pages and the evergreen offers route share the homepage navigation/footer.
+  if (slug === "contact") {
+    const map = '<section class="sec"><div class="container"><h2>Find our Dubai office</h2><p>Al Zarooni Building, Office #02, 34A St, Hor Al Anz, Dubai, UAE</p><div style="border-radius:16px;overflow:hidden;min-height:320px"><iframe title="Smart Point Tourism Dubai office map" src="https://www.google.com/maps?q=Al+Zarooni+Building,+Office+02,+34A+St,+Hor+Al+Anz,+Dubai&output=embed" width="100%" height="320" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>';
+    html = html.replace(/(<\/main>)/i, map + "$1");
+  }
+  if (slug === "offers") {
+    html = html.replace(/Christmas/g, "Seasonal");
+    html = html.replace(/christmas/gi, "seasonal");
+    html = html.replace(/Make this Seasonal<br><em>one to remember\.<\/em>/i, "Explore our latest<br><em>UAE tour offers.</em>");
+    html = html.replace(/Offer Ends In/g, "Ask About Current Offers");
+    html = html.replace(/Hurry! Limited Seats Available/g, "Availability and rates are confirmed by our team");
+  }
 
   // Defer below-the-fold content imagery while keeping brand marks eager.
   // The hero visual is handled separately with a page-specific preload in the route.
