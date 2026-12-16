@@ -153,7 +153,10 @@ export function getPage(slug: string): PageData | null {
     }
   }
   const catalogItem = TOUR_PRICING.find(item => item.slug === slug);
-  if (catalogItem) html = html.replace(/Indicative starting rate: AED\s+\d+/i, "Indicative starting rate: AED " + catalogItem.priceAED);
+  if (catalogItem) {
+    html = html.replace(/Indicative starting rate: AED\\s+\\d+/i, "Indicative starting rate: AED " + catalogItem.priceAED);
+    html = html.replace(/(<span class="tc-price"><small>From<\\/small>\\s*)AED\\s+\\d+(<\\/span>)/i, "$1AED " + catalogItem.priceAED + "$2");
+  }
   // Global header wording must not promise complimentary transfers on every product.
   html = html.replace(/Free 4x4(?: Hotel)? Pickup(?: in Dubai)?/gi, "Pickup options vary by tour");
   html = html.replace(/Free 4x4 hotel pickup/gi, "Pickup options vary by tour");
