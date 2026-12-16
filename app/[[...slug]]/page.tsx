@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug = [] } = await params;
   const page = getPage(slug.join("/"));
   if (!page) return {};
-  const canonicalPath = slug.length ? "/" + slug.join("/") + "/" : "/";
+  const canonicalPath = slug.length ? "/smartpointtourism/" + slug.join("/") + "/" : "/smartpointtourism/";
   const heroImage = getHeroImage(page.html);
   const socialImage = heroImage || (page.html.match(/<img\b[^>]*>/gi) || [])
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
