@@ -6,10 +6,10 @@ import SitePreloader from "@/components/SitePreloader";
 export const metadata: Metadata = {
   metadataBase: new URL("https://syedhussainabbaszaidi.github.io/privatedesertsafari/"),
   title: {
-    default: "Dubai Desert Safari Experiences | Private Desert Safari",
+    default: "Luxury Desert Dining & Private Events in Dubai | Private Desert Safari",
     template: "%s"
   },
-  description: "Book private Dubai desert safari experiences, dune buggy rides and desert adventures with Private Desert Safari. Clear quotations and direct booking assistance.",
+  description: "Discover private desert dining, romantic celebrations, VIP desert camps and bespoke events in Dubai. Request a tailored quotation from Private Desert Safari.",
   applicationName: "Private Desert Safari",
   icons: { icon: "/privatedesertsafari/favicon.svg" },
   robots: { index: true, follow: true },
@@ -33,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="/privatedesertsafari/assets/css/swiper-bundle.min.css" />
         <link rel="stylesheet" href="/privatedesertsafari/css/style.css?v=20261216-outfitrestore1" />
         <link rel="stylesheet" href="/privatedesertsafari/css/animations.css" />
+        <link rel="stylesheet" href="/privatedesertsafari/css/premium-brand.css?v=20261217-premium1" />
         <link rel="stylesheet" href="/privatedesertsafari/css/reference-polish.css?v=20261216-topbarremove1" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "name": "Private Desert Safari",
           "url": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/",
           "telephone": "+971556595007",
-          "description": "Private Dubai desert safari experiences, dune buggy rides and desert adventures.",
+          "description": "Private desert dining, celebrations and curated UAE experiences in Dubai.",
           "email": "info@smartpointtourism.com",
           "address": {
             "@type": "PostalAddress",

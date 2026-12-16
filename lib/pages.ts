@@ -53,13 +53,41 @@ export function getPage(slug: string): PageData | null {
   const homeHeader = (homeBody.match(/<header\b[\s\S]*?<\/header>/i) || [])[0];
   const homeDrawer = (homeBody.match(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i) || [])[0];
   const homeFooter = (homeBody.match(/<footer\b[\s\S]*?<\/footer>/i) || [])[0];
-  if (homeTopbar) html = html.replace(/<!-- Dark Espresso Topbar -->[\s\S]*?(?=<!-- Sticky Dark Espresso Header)/i, homeTopbar);
+  // Inject the shared site chrome even when a legacy landing page has none.
+  if (homeTopbar) {
+    const topbarOnly = homeTopbar.replace(/^\s*<!-- Dark Espresso Topbar -->\s*/i, "");
+    if (/<div\b[^>]*class=["'][^"']*topbar/i.test(html)) {
+      html = html.replace(/<div\b[^>]*class=["'][^"']*topbar[^"']*["'][\s\S]*?<\/div>\s*<\/div>/i, topbarOnly);
+    } else {
+      const headerPos = html.search(/<header\b/i);
+      html = headerPos >= 0 ? html.slice(0, headerPos) + topbarOnly + "\n" + html.slice(headerPos) : topbarOnly + "\n" + html;
+    }
+  }
   if (homeHeader) {
-    html = html.replace(/<header\b[\s\S]*?<\/header>/i, homeHeader);
+    if (/<header\b[\s\S]*?<\/header>/i.test(html)) html = html.replace(/<header\b[\s\S]*?<\/header>/i, homeHeader);
+    else {
+      const drawerPos = html.search(/<div\b[^>]*id=["']drawerScrim["']/i);
+      const at = drawerPos >= 0 ? drawerPos : html.search(/<main\b/i);
+      html = at >= 0 ? html.slice(0, at) + homeHeader + "\n" + html.slice(at) : homeHeader + "\n" + html;
+    }
     if (slug === "christmas-offers") html = html.replace(/(<a\b(?=[^>]*href=["']christmas-offers\.html["'])[^>]*class=["'])([^"']*nav-offer-link[^"']*)(["'])/i, (_m, a, classes, q) => a + (classes.includes("active") ? classes : classes + " active") + q);
   }
-  if (homeFooter) html = html.replace(/<footer\b[\s\S]*?<\/footer>/i, homeFooter);
-  if (homeDrawer) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
+  if (homeDrawer) {
+    if (/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i.test(html)) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
+    else {
+      const footerPos = html.search(/<footer\b/i);
+      const at = footerPos >= 0 ? footerPos : html.search(/<main\b/i);
+      html = at >= 0 ? html.slice(0, at) + homeDrawer + "\n" + html.slice(at) : homeDrawer + "\n" + html;
+    }
+  }
+  if (homeFooter) {
+    if (/<footer\b[\s\S]*?<\/footer>/i.test(html)) html = html.replace(/<footer\b[\s\S]*?<\/footer>/i, homeFooter);
+    else {
+      const floatPos = html.search(/<a\b[^>]*class=["'][^"']*wafab-pill/i);
+      const at = floatPos >= 0 ? floatPos : html.length;
+      html = html.slice(0, at) + homeFooter + "\n" + html.slice(at);
+    }
+  }
   // Keep exactly one prominent Christmas Offer entry in the shared mobile drawer.
   const christmasDrawerLink = '<a class="mlink mlink-offer" href="offers.html"><span class="mlink-tag">Special Offers <span class="mlink-pill">OFFERS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
   html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
