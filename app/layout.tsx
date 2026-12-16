@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import TourChatbot from "@/components/TourChatbot";
 import SitePreloader from "@/components/SitePreloader";
+import ExperienceMotion from "@/components/ExperienceMotion";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://syedhussainabbaszaidi.github.io/privatedesertsafari/"),
@@ -54,11 +55,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "areaServed": ["Dubai", "Abu Dhabi", "United Arab Emirates"]
         }) }} />
               <link rel="stylesheet" href="/privatedesertsafari/css/premium-refresh.css?v=20261217-v1" />
+        <link rel="stylesheet" href="/privatedesertsafari/css/experience-system.css?v=20261217-v1" />
       </head>
       <body>
         <SitePreloader />
         {children}
         <TourChatbot />
+        <ExperienceMotion />
       </body>
     </html>
   );
