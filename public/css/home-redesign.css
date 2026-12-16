@@ -187,3 +187,73 @@
  .redesign-final .lux-btn{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.redesign-home *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Adventure section — a distinct, high-energy editorial chapter on the homepage. */
+.redesign-adventure-section{--ra-ink:#17110c;--ra-gold:#d7b77f;--ra-paper:#f7f2e9;background:var(--ra-ink);color:#fff8ed;overflow:hidden;padding:0 0 clamp(68px,8vw,112px)}
+.redesign-adventure-top{position:relative;padding:clamp(74px,8vw,118px) 0 70px;background:radial-gradient(ellipse at 82% 42%,#5a4028 0%,#2a1e14 31%,#17110c 72%)}
+.redesign-adventure-intro{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(42px,7vw,100px);align-items:center}
+.redesign-adventure-copy{position:relative;z-index:2;padding:12px 0}
+.redesign-adventure-kicker{display:flex;align-items:center;gap:11px;color:#d9c5a4;font-size:9px;font-weight:750;letter-spacing:.2em}
+.redesign-adventure-kicker i{width:25px;height:1px;background:var(--ra-gold)}
+.redesign-adventure-copy h2{font:400 clamp(48px,5.5vw,76px)/.99 Georgia,'Times New Roman',serif!important;letter-spacing:-.055em!important;color:#fff8ed!important;margin:28px 0 22px!important}
+.redesign-adventure-copy h2 em{font-style:italic;color:var(--ra-gold)!important}
+.redesign-adventure-copy>p{max-width:410px;color:#cfc0ad;font-size:14px;line-height:1.9;margin:0 0 29px}
+.redesign-adventure-cta{display:inline-flex;align-items:center;gap:22px;padding:16px 20px;border:1px solid #d7b77f;color:#f2dfbd!important;text-decoration:none!important;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:background .25s,color .25s}
+.redesign-adventure-cta:hover{background:#d7b77f;color:#1b140e!important}
+.redesign-adventure-cta i{font-size:12px}
+.redesign-adventure-note{display:flex;align-items:center;gap:12px;margin-top:clamp(50px,7vw,86px);font-size:8px;letter-spacing:.17em;color:#9e907e}
+.redesign-adventure-note>span:first-child{color:#d7b77f}
+.redesign-adventure-note .note-line{height:1px;width:34px;background:#77634a}
+.redesign-adventure-feature{position:relative;display:block;min-height:clamp(480px,48vw,650px);overflow:hidden;color:#fff!important;text-decoration:none!important;background:#302216}
+.redesign-adventure-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.redesign-adventure-feature:hover>img{transform:scale(1.055)}
+.redesign-feature-shade{position:absolute;inset:0;background:linear-gradient(0deg,#100b08d9 0%,#100b0820 48%,#100b0830 100%),linear-gradient(90deg,#100b0830,transparent 55%)}
+.redesign-feature-label{position:absolute;top:28px;left:30px;padding:10px 13px;border:1px solid #fff8ed80;background:#17110c55;color:#fff5e4;font-size:8px;letter-spacing:.18em}
+.redesign-feature-title{position:absolute;left:34px;bottom:92px;font:italic clamp(42px,5vw,66px)/1 Georgia,serif;letter-spacing:-.04em}
+.redesign-feature-link{position:absolute;left:36px;bottom:43px;color:#f0d7a9;font-size:8px;font-weight:800;letter-spacing:.16em}
+.redesign-feature-link i{margin-left:10px}
+.redesign-feature-index{position:absolute;right:27px;bottom:43px;display:flex;align-items:center;gap:9px;color:#e5d4bd;font-size:9px;letter-spacing:.15em}
+.redesign-feature-index i{width:36px;height:1px;background:#d7b77f}
+.redesign-adventure-bottom{padding-top:0}
+.redesign-adventure-bottom-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 18px;border-bottom:1px solid #ffffff30}
+.redesign-adventure-bottom-heading>span{color:#d7b77f;font-size:9px;font-weight:800;letter-spacing:.19em}
+.redesign-adventure-bottom-heading>p{margin:0;color:#c6b7a3;font:italic 17px Georgia,serif}
+.redesign-adventure-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:22px}
+.redesign-adventure-card{position:relative;display:grid;grid-template-columns:112px 1fr 28px;grid-template-rows:auto auto;column-gap:17px;align-items:center;min-height:112px;padding:12px;border:1px solid #ffffff25;color:#fff8ed!important;text-decoration:none!important;transition:border-color .3s,background .3s}
+.redesign-adventure-card:hover{border-color:#d7b77f;background:#ffffff08}
+.adventure-card-image{grid-row:1/3;display:block;width:112px;height:86px;overflow:hidden}
+.adventure-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.redesign-adventure-card:hover img{transform:scale(1.08)}
+.adventure-card-meta{align-self:end;color:#c7a878;font-size:8px;letter-spacing:.15em}
+.redesign-adventure-card strong{align-self:start;margin-top:6px;font:400 19px/1.15 Georgia,serif}
+.adventure-card-arrow{grid-column:3;grid-row:1/3;justify-self:end;color:#d7b77f;font-size:12px}
+@media(max-width:991px){
+ .redesign-adventure-intro{grid-template-columns:1fr;gap:35px}
+ .redesign-adventure-copy{max-width:650px}
+ .redesign-adventure-copy h2 br{display:none}
+ .redesign-adventure-note{margin-top:34px}
+ .redesign-adventure-feature{min-height:540px}
+ .redesign-adventure-cards{grid-template-columns:1fr}
+ .redesign-adventure-card{grid-template-columns:130px 1fr 28px;min-height:126px}
+ .adventure-card-image{width:130px;height:100px}
+}
+@media(max-width:575px){
+ .redesign-adventure-section{padding-bottom:65px}
+ .redesign-adventure-top{padding:68px 0 48px}
+ .redesign-adventure-intro{gap:28px}
+ .redesign-adventure-copy h2{font-size:48px!important;margin:22px 0 18px!important}
+ .redesign-adventure-copy>p{font-size:13px}
+ .redesign-adventure-note{font-size:7px;gap:8px;margin-top:28px}
+ .redesign-adventure-feature{min-height:420px}
+ .redesign-feature-label{top:17px;left:17px;font-size:7px}
+ .redesign-feature-title{left:20px;bottom:77px;font-size:43px}
+ .redesign-feature-link{left:21px;bottom:35px;font-size:7px}
+ .redesign-feature-index{right:16px;bottom:35px;font-size:8px}
+ .redesign-adventure-bottom-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .redesign-adventure-bottom-heading>p{font-size:15px}
+ .redesign-adventure-cards{gap:10px;padding-top:15px}
+ .redesign-adventure-card{grid-template-columns:96px 1fr 20px;min-height:100px;column-gap:12px;padding:9px}
+ .adventure-card-image{width:96px;height:78px}
+ .redesign-adventure-card strong{font-size:17px}
+ .adventure-card-meta{font-size:7px}
+}
