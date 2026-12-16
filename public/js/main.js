@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
       pauseBtn.setAttribute('aria-pressed', sliderPaused ? 'true' : 'false');
       pauseBtn.setAttribute('aria-label', sliderPaused ? 'Resume featured tour slider' : 'Pause featured tour slider');
       pauseBtn.innerHTML = sliderPaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
-      if (!sliderPaused && !progressTween) runProgressBar(current);
+      if (!sliderPaused) runProgressBar(current);
     });
     filters.forEach(function (filter) {
       filter.addEventListener('click', function () {
