@@ -121,6 +121,11 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/NO DRIVING LICEN[CS]E NEEDED/gi, "DRIVER REQUIREMENTS APPLY");
   html = html.replace(/No driving licen[cs]e (?:is )?needed/gi, "Driver age and licence requirements depend on the selected vehicle");
   html = html.replace(/without (?:a )?driving licen[cs]e/gi, "subject to the activity operator's driver eligibility rules");
+  html = html.replace(/No licen[cs]e required/gi, "Driver eligibility rules apply");
+  html = html.replace(/No licen[cs]e needed/gi, "Driver eligibility rules apply");
+  html = html.replace(/licensed guide/gi, "local guide");
+  html = html.replace(/DTCM/gi, "local tourism");
+  html = html.replace(/Complimentary Dubai hotel pickup included/gi, "Pickup arrangements are confirmed for your selected package and location");
   if (["buggy-ride", "quad-bike-ride", "dune-buggy-dubai-adventure", "desert-safari-quad-bike-combo", "quad-bike-open-desert-tour", "raptor-700cc-yamaha-ride"].includes(slug)) {
     const safety = '<section class="sec" aria-labelledby="activity-safety"><div class="container"><div class="why" style="background:var(--paper-alt);border-left:4px solid var(--gold);padding:1.25rem;border-radius:12px"><h2 id="activity-safety">Activity eligibility &amp; safety</h2><p>Driver minimum age, valid driving-licence requirements, passenger age/height limits and vehicle eligibility vary by activity and operator. Confirm the exact rules before paying. Please tell our team about pregnancy, back or neck problems, heart conditions or other relevant medical concerns before booking. Wear the supplied safety equipment and follow the marshal’s instructions throughout the ride.</p></div></div></section>';
     html = html.replace(/(<\/main>)/i, safety + "$1");
@@ -146,6 +151,12 @@ export function getPage(slug: string): PageData | null {
     html = html.replace(/Make this Seasonal<br><em>one to remember\.<\/em>/i, "Explore our latest<br><em>UAE tour offers.</em>");
     html = html.replace(/Offer Ends In/g, "Ask About Current Offers");
     html = html.replace(/Hurry! Limited Seats Available/g, "Availability and rates are confirmed by our team");
+  }
+
+  // Add a clear, consistent price-basis disclosure to all tour and booking pages.
+  if (!["about", "blog", "contact", "privacy-policy", "terms-and-conditions", "cancellation-refund-policy"].includes(slug)) {
+    const priceNote = '<p class="price-basis-note" style="font-size:.82rem;color:#6b4a2f;margin:10px 0">Starting rates are indicative. Your written quote confirms whether the price is per person, per vehicle or per ticket, plus inclusions and transfer costs, before payment.</p>';
+    if (!html.includes("price-basis-note")) html = html.replace(/(<footer\b)/i, priceNote + "$1");
   }
 
   // Defer below-the-fold content imagery while keeping brand marks eager.
