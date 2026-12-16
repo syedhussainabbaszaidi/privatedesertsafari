@@ -248,12 +248,6 @@ export function getPage(slug: string): PageData | null {
 
   html = html.replace(/(<div class="qb-price"[\s\S]*?<\/div>)/gi, "$1<small class=\"price-basis-note\">Price basis confirmed in your written quote.</small>");
 
-  // Add a clear, consistent price-basis disclosure to all tour and booking pages.
-  if (!["about", "blog", "contact", "tickets", "privacy-policy", "terms-and-conditions", "cancellation-refund-policy"].includes(slug)) {
-    const priceNote = '<p class="price-basis-note" style="font-size:.82rem;color:#6b4a2f;margin:10px 0">Starting rates are indicative. Your written quote confirms whether the price is per person, per vehicle or per ticket, plus inclusions and transfer costs, before payment.</p>';
-    if (!html.includes("price-basis-note")) html = html.replace(/(<footer\b)/i, priceNote + "$1");
-  }
-
   // Defer below-the-fold content imagery while keeping brand marks eager.
   // The hero visual is handled separately with a page-specific preload in the route.
   const primaryHeroSrc = slug === "" ? ((html.match(/<div\b[^>]*class=["'][^"']*\bhc-slide active\b[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*src=["']([^"']+)["']/i) || [])[1] || "") : "";
@@ -278,6 +272,7 @@ export function getPage(slug: string): PageData | null {
   // Rebrand all legacy page content and contact destinations consistently.
   html = html.replace(/Smart Point Tourism(?: LLC)?/gi, "Private Desert Safari");
   html = html.replace(/privatedesertsafari\.com/gi, "privatedesertsafari.ae");
+  html = html.replace(/smartpointtourism\.com/gi, "privatedesertsafari.ae");
   html = html.replace(/(?:\+971\s*50\s*464\s*7655|971504647655|0504647655)/gi, "+971 55 659 5007");
   html = html.replace(/tel:\+971(?:%20|\s)*50(?:%20|\s)*464(?:%20|\s)*7655/gi, "tel:+971556595007");
   html = html.replace(/https:\/\/wa\.me\/971504647655[^"\s]*/gi, "https://wa.me/971556595007?text=Hello%20Private%20Desert%20Safari%2C%20I%20would%20like%20to%20enquire%20about%20a%20desert%20safari.");

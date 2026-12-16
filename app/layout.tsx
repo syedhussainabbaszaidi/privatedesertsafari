@@ -42,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "url": "https://syedhussainabbaszaidi.github.io/privatedesertsafari/",
           "telephone": "+971556595007",
           "description": "Private desert dining, celebrations and curated UAE experiences in Dubai.",
-          "email": "info@smartpointtourism.com",
+          "email": "info@privatedesertsafari.ae",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Al Zarooni Building, Office #02, 34A St, Hor Al Anz",
