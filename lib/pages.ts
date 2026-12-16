@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { TOUR_PRICING, MENU_PRICE_OVERRIDES } from "./tour-pricing";
+import { enhanceTourPage } from "./experience-enhancer";
 
 const contentDir = path.join(process.cwd(), "content");
 export type PageData = { slug: string; title: string; description: string; html: string; scripts: { src?: string; code?: string }[] };
@@ -371,5 +372,6 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/<img[^>]+(?:logo|brand)[^>]*>/gi, '<span class="pds-wordmark" role="img" aria-label="Private Desert Safari"><strong>PRIVATE</strong><span>DESERT SAFARI</span><small>privatedesertsafari.ae</small></span>');
   const pdsBrandStyles = '<style id="pds-brand-system">.pds-wordmark{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.05;text-decoration:none!important;color:#fff!important;white-space:nowrap;letter-spacing:1.4px}.pds-wordmark strong{font-size:clamp(15px,1.5vw,20px);font-weight:850;letter-spacing:2.2px;color:#d7ad69}.pds-wordmark span{font-size:clamp(11px,1.1vw,15px);font-weight:800;letter-spacing:1.8px;color:inherit}.pds-wordmark small{font-size:8px;letter-spacing:1.1px;opacity:.78;color:inherit}@media(max-width:767px){.pds-wordmark strong{font-size:15px}.pds-wordmark span{font-size:11px}}</style>';
   html = pdsBrandStyles + html;
+  html = enhanceTourPage(slug, title, description, html, TOUR_PRICING);
   return { slug, title, description, html, scripts };
 }

@@ -1,7 +1,7 @@
 name: Build and deploy Private Desert Safari
 on:
   push:
-    branches: [main]
+    branches: [main, complete-redesign-qa]
   workflow_dispatch:
 
 permissions:
@@ -80,6 +80,7 @@ jobs:
         with:
           path: out
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

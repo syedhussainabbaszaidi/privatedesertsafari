@@ -24,7 +24,7 @@ export default function ExperienceMotion(){
     if(el===hero)return;
     gsap.fromTo(el,{y:34,autoAlpha:.78},{y:0,autoAlpha:1,duration:.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
    });
-   gsap.utils.toArray<HTMLElement>(".pds-page-root .lux-feature,.pds-page-root .ex-related-card,.pds-page-root .tc,.pds-page-root .redesign-event-card,.pds-page-root .ex-detail,.pds-page-root .dtour-card,.pds-page-root .faq-item").forEach((el,i)=>{
+   gsap.utils.toArray<HTMLElement>(".pds-page-root .pds-journey-photo,.pds-page-root .pds-journey-card,.pds-page-root .pds-journey-plan li,.pds-page-root .lux-feature,.pds-page-root .ex-related-card,.pds-page-root .tc,.pds-page-root .redesign-event-card,.pds-page-root .ex-detail,.pds-page-root .dtour-card,.pds-page-root .faq-item").forEach((el,i)=>{
     gsap.fromTo(el,{y:24,autoAlpha:0,scale:.985},{y:0,autoAlpha:1,scale:1,duration:.62,delay:(i%4)*.055,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
    });
    gsap.utils.toArray<HTMLElement>(".pds-page-root .redesign-editorial-image img,.pds-page-root .redesign-gallery-grid img,.pds-page-root .tc-img img,.pds-page-root .pds-photo-gallery img").forEach((img)=>{
