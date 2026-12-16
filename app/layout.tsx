@@ -54,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="/privatedesertsafari/css/pds-total-redesign.css?v=20261217-v2" />
         <link rel="stylesheet" href="/privatedesertsafari/css/gilroy-font.css?v=20261217-v1" />
         <link rel="stylesheet" href="/privatedesertsafari/css/inner-pages-premium.css?v=20261217-v1" />
+        <link rel="stylesheet" href="/privatedesertsafari/css/three-motion.css?v=20261217-v1" />
       </head>
       <body>
         {children}
