@@ -1,13 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import ChristmasLegacyPage from "@/components/christmas/ChristmasLegacyPage";
 import styles from "./christmas.module.css";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ScriptItem = { src?: string; code?: string };
 
@@ -45,197 +40,119 @@ function SantaIllustration() {
 export default function ChristmasPage({ html, scripts }: { html: string; scripts: ScriptItem[] }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useEffect(() => {
     const page = root.current;
     if (!page) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const canvas = page.querySelector<HTMLCanvasElement>("[data-snow-canvas]");
     const ctx = canvas?.getContext("2d");
     let frame = 0;
-    let snow: { x: number; y: number; r: number; speed: number; drift: number; alpha: number; blur: number; phase: number }[] = [];
+    let snow: {x:number;y:number;r:number;speed:number;drift:number;alpha:number;phase:number}[] = [];
+    let countdownTimer = 0;
+    let preloaderTimer = 0;
     let resizeHandler: (() => void) | undefined;
+    let scrollHandler: (() => void) | undefined;
+    let pointerHandler: ((event: PointerEvent) => void) | undefined;
+    const cleanups: Array<() => void> = [];
 
-    if (canvas && ctx && !reducedMotion) {
+    if (!reduced && canvas && ctx) {
       const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
         canvas.width = Math.floor(window.innerWidth * dpr);
         canvas.height = Math.floor(window.innerHeight * dpr);
         canvas.style.width = window.innerWidth + "px";
         canvas.style.height = window.innerHeight + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = window.innerWidth < 700 ? 40 : 120;
-        snow = Array.from({ length: count }, () => ({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          r: Math.random() * 2.4 + .5,
-          speed: Math.random() * .8 + .25,
-          drift: Math.random() * .65 - .32,
-          alpha: Math.random() * .5 + .25,
-          blur: Math.random() > .82 ? 2.2 : 0,
-          phase: Math.random() * Math.PI * 2
-        }));
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        const count = window.innerWidth < 700 ? 28 : 75;
+        snow = Array.from({length:count},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*2+.5,speed:Math.random()*.65+.2,drift:Math.random()*.5-.25,alpha:Math.random()*.45+.2,phase:Math.random()*6.28}));
       };
       const draw = () => {
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        snow.forEach(p => {
-          p.phase += .008;
-          p.y += p.speed;
-          p.x += p.drift + Math.sin(p.phase) * .25;
-          if (p.y > window.innerHeight + 8) { p.y = -8; p.x = Math.random() * window.innerWidth; }
-          if (p.x < -8) p.x = window.innerWidth + 8;
-          if (p.x > window.innerWidth + 8) p.x = -8;
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = "#fff8e7";
-          ctx.shadowBlur = p.blur;
-          ctx.shadowColor = "#fff8e7";
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+        snow.forEach(p=>{
+          p.phase += .008; p.y += p.speed; p.x += p.drift + Math.sin(p.phase)*.2;
+          if(p.y>window.innerHeight+8){p.y=-8;p.x=Math.random()*window.innerWidth;}
+          if(p.x < -8) p.x=window.innerWidth+8;
+          if(p.x > window.innerWidth+8) p.x=-8;
+          ctx.globalAlpha=p.alpha;ctx.fillStyle="#fff8e7";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
         });
-        frame = window.requestAnimationFrame(draw);
+        ctx.globalAlpha=1;frame=window.requestAnimationFrame(draw);
       };
-      resize();
-      resizeHandler = resize;
-      window.addEventListener("resize", resize);
-      frame = window.requestAnimationFrame(draw);
+      resize();resizeHandler=resize;window.addEventListener("resize",resize,{passive:true});frame=window.requestAnimationFrame(draw);
     }
 
-    const progress = page.querySelector<HTMLElement>("[data-scroll-progress]");
-    if (progress && !reducedMotion) {
-      gsap.to(progress, {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: .25 }
-      });
-    }
-
-    const preloader = page.querySelector<HTMLElement>("[data-christmas-preloader]");
-    if (preloader && !reducedMotion) {
-      gsap.timeline({ delay: .15, onComplete: () => preloader.remove() })
-        .to(preloader, { delay: 1.15, yPercent: -105, duration: .7, ease: "power4.inOut" });
-    } else {
-      preloader?.remove();
-    }
-
-    const announcement = page.querySelector<HTMLElement>("[data-announcement-track]");
-    const marqueeTween = announcement && !reducedMotion
-      ? gsap.to(announcement, { xPercent: -50, duration: 28, ease: "none", repeat: -1 })
-      : undefined;
-    const pauseMarquee = () => marqueeTween?.pause();
-    const resumeMarquee = () => marqueeTween?.play();
-    announcement?.addEventListener("mouseenter", pauseMarquee);
-    announcement?.addEventListener("mouseleave", resumeMarquee);
-
-    const hero = page.querySelector<HTMLElement>(".hero");
-    const heroTitle = hero?.querySelector("h1");
-    if (hero && heroTitle && !reducedMotion) {
-      gsap.fromTo(heroTitle, { y: 58, opacity: 0, rotateX: -12, transformPerspective: 700 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1, ease: "power3.out", delay: .18 });
-      gsap.fromTo(hero.querySelectorAll("p, .eyebrow, .actions, .proof"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .75, stagger: .12, delay: .42, ease: "power2.out" });
-    }
-
-    const navbar = page.querySelector<HTMLElement>(".site-h");
-    if (navbar && !reducedMotion) {
-      ScrollTrigger.create({
-        trigger: document.documentElement,
-        start: "top -45px",
-        onEnter: () => navbar.classList.add("christmas-scrolled"),
-        onLeaveBack: () => navbar.classList.remove("christmas-scrolled")
-      });
-    }
-
-    const revealTargets = page.querySelectorAll<HTMLElement>(".strip, .christmas-countdown, #offers .section-head, #offers .card, .callout, .faq, .site-f .fcta, .site-f .fmain");
-    if (!reducedMotion && revealTargets.length) {
-      ScrollTrigger.batch(revealTargets, {
-        start: "top 88%",
-        once: true,
-        onEnter: batch => gsap.fromTo(batch, { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .12, ease: "power3.out", overwrite: true })
-      });
-    }
-
-    const countdown = page.querySelector<HTMLElement>(".christmas-countdown");
-    let countdownTimer = 0;
-    if (countdown) {
-      const units = {
-        days: countdown.querySelector<HTMLElement>("[data-countdown-days]"),
-        hours: countdown.querySelector<HTMLElement>("[data-countdown-hours]"),
-        minutes: countdown.querySelector<HTMLElement>("[data-countdown-minutes]"),
-        seconds: countdown.querySelector<HTMLElement>("[data-countdown-seconds]")
-      };
-      const updateCountdown = () => {
-        const target = new Date(2026, 11, 25, 23, 59, 0, 0).getTime();
-        const distance = Math.max(0, target - Date.now());
-        const values = {
-          days: Math.floor(distance / 86400000),
-          hours: Math.floor((distance % 86400000) / 3600000),
-          minutes: Math.floor((distance % 3600000) / 60000),
-          seconds: Math.floor((distance % 60000) / 1000)
-        };
-        Object.entries(values).forEach(([key, value]) => {
-          const el = units[key as keyof typeof units];
-          if (!el) return;
-          const next = String(value).padStart(2, "0");
-          if (el.textContent !== next) {
-            el.textContent = next;
-            if (!reducedMotion) gsap.fromTo(el, { y: 13, opacity: .35 }, { y: 0, opacity: 1, duration: .28, ease: "power2.out" });
-          }
-        });
-      };
-      updateCountdown();
-      countdownTimer = window.setInterval(updateCountdown, 1000);
-    }
-
-    const cards = page.querySelectorAll<HTMLElement>("#offers .card");
-    if (finePointer && !reducedMotion) {
-      cards.forEach(card => {
-        const move = (event: MouseEvent) => {
-          const rect = card.getBoundingClientRect();
-          const px = (event.clientX - rect.left) / rect.width;
-          const py = (event.clientY - rect.top) / rect.height;
-          gsap.to(card, { rotateY: (px - .5) * 5, rotateX: (.5 - py) * 4, y: -8, duration: .35, ease: "power2.out", transformPerspective: 900 });
-        };
-        const leave = () => gsap.to(card, { rotateX: 0, rotateY: 0, y: 0, duration: .55, ease: "power3.out" });
-        card.addEventListener("mousemove", move);
-        card.addEventListener("mouseleave", leave);
-        gsap.set(card, { transformStyle: "preserve-3d" });
-      });
-    }
-
-    const cursor = page.querySelector<HTMLElement>("[data-christmas-cursor]");
-    let cursorMove: ((event: PointerEvent) => void) | undefined;
-    if (cursor && finePointer && !reducedMotion) {
-      cursorMove = event => {
-        gsap.to(cursor, { x: event.clientX, y: event.clientY, duration: .12, ease: "power2.out" });
-        const sparkle = document.createElement("i");
-        sparkle.className = "christmas-cursor-sparkle";
-        sparkle.style.left = event.clientX + "px";
-        sparkle.style.top = event.clientY + "px";
-        page.appendChild(sparkle);
-        gsap.fromTo(sparkle, { scale: .2, opacity: .9 }, { scale: 1.7, opacity: 0, duration: .55, onComplete: () => sparkle.remove() });
-      };
-      window.addEventListener("pointermove", cursorMove, { passive: true });
-    }
-
-    const santa = page.querySelector<HTMLElement>("[data-santa-art]");
-    if (santa && !reducedMotion) {
-      gsap.to(santa, { y: -16, rotation: 2, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    }
-
-    const cleanup = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      if (resizeHandler) window.removeEventListener("resize", resizeHandler);
-      if (countdownTimer) window.clearInterval(countdownTimer);
-      if (cursorMove) window.removeEventListener("pointermove", cursorMove);
-      announcement?.removeEventListener("mouseenter", pauseMarquee);
-      announcement?.removeEventListener("mouseleave", resumeMarquee);
-      marqueeTween?.kill();
-      if (navbar) navbar.classList.remove("christmas-scrolled");
+    const progress=page.querySelector<HTMLElement>("[data-scroll-progress]");
+    const updateProgress=()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      if(progress) progress.style.transform="scaleX("+(max>0?window.scrollY/max:0)+")";
+      page.querySelector<HTMLElement>(".site-h")?.classList.toggle("christmas-scrolled",window.scrollY>45);
     };
-    return cleanup;
-  }, { scope: root, dependencies: [html, scripts], revertOnUpdate: true });
+    scrollHandler=updateProgress;window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
+
+    const preloader=page.querySelector<HTMLElement>("[data-christmas-preloader]");
+    if(preloader){preloaderTimer=window.setTimeout(()=>{preloader.classList.add(styles.preloaderHidden);window.setTimeout(()=>preloader.remove(),650);},reduced?0:850);}
+
+    const announcement=page.querySelector<HTMLElement>("[data-announcement-track]");
+    if(announcement && !reduced) announcement.classList.add(styles.marqueeAnimated);
+
+    const hero=page.querySelector<HTMLElement>(".hero");
+    if(hero && !reduced){
+      hero.classList.add(styles.heroAnimated);
+      hero.querySelectorAll("h1,p,.eyebrow,.actions,.proof").forEach((el,i)=>{
+        (el as HTMLElement).style.setProperty("--christmas-stagger",String(i));
+        el.classList.add(styles.heroItem);
+      });
+    }
+
+    const revealTargets=page.querySelectorAll<HTMLElement>(".strip,.christmas-countdown,#offers .section-head,#offers .card,.callout,.faq,.site-f .fcta,.site-f .fmain");
+    let observer: IntersectionObserver | undefined;
+    if(!reduced && "IntersectionObserver" in window){
+      observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add(styles.revealed);observer?.unobserve(entry.target);}
+      }),{threshold:.08,rootMargin:"0px 0px -30px 0px"});
+      revealTargets.forEach(el=>{el.classList.add(styles.revealItem);observer?.observe(el);});
+    }
+
+    const countdown=page.querySelector<HTMLElement>(".christmas-countdown");
+    if(countdown){
+      const units={days:countdown.querySelector<HTMLElement>("[data-countdown-days]"),hours:countdown.querySelector<HTMLElement>("[data-countdown-hours]"),minutes:countdown.querySelector<HTMLElement>("[data-countdown-minutes]"),seconds:countdown.querySelector<HTMLElement>("[data-countdown-seconds]")};
+      const update=()=>{
+        const target=new Date(2026,11,25,23,59,0,0).getTime(),distance=Math.max(0,target-Date.now());
+        const values={days:Math.floor(distance/86400000),hours:Math.floor(distance%86400000/3600000),minutes:Math.floor(distance%3600000/60000),seconds:Math.floor(distance%60000/1000)};
+        Object.entries(values).forEach(([key,value])=>{const el=units[key as keyof typeof units];if(el)el.textContent=String(value).padStart(2,"0");});
+      };
+      update();countdownTimer=window.setInterval(update,1000);
+    }
+
+    const cards=page.querySelectorAll<HTMLElement>("#offers .card");
+    const cardHandlers:Array<[HTMLElement,(e:PointerEvent)=>void,()=>void]>=[];
+    if(finePointer&&!reduced) cards.forEach(card=>{
+      const move=(e:PointerEvent)=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty("--christmas-tilt-x",(-y*4)+"deg");card.style.setProperty("--christmas-tilt-y",(x*5)+"deg");};
+      const leave=()=>{card.style.setProperty("--christmas-tilt-x","0deg");card.style.setProperty("--christmas-tilt-y","0deg");};
+      card.addEventListener("pointermove",move);card.addEventListener("pointerleave",leave);cardHandlers.push([card,move,leave]);
+    });
+
+    const cursor=page.querySelector<HTMLElement>("[data-christmas-cursor]");
+    if(cursor&&finePointer&&!reduced){
+      pointerHandler=e=>{cursor.style.transform="translate3d("+e.clientX+"px,"+e.clientY+"px,0)";};
+      window.addEventListener("pointermove",pointerHandler,{passive:true});
+    }
+    const santa=page.querySelector<HTMLElement>("[data-santa-art]");
+    if(santa&&!reduced)santa.classList.add(styles.santaAnimated);
+
+    return ()=>{
+      if(frame)window.cancelAnimationFrame(frame);
+      if(countdownTimer)window.clearInterval(countdownTimer);
+      if(preloaderTimer)window.clearTimeout(preloaderTimer);
+      if(resizeHandler)window.removeEventListener("resize",resizeHandler);
+      if(scrollHandler)window.removeEventListener("scroll",scrollHandler);
+      if(pointerHandler)window.removeEventListener("pointermove",pointerHandler);
+      observer?.disconnect();
+      cardHandlers.forEach(([card,move,leave])=>{card.removeEventListener("pointermove",move);card.removeEventListener("pointerleave",leave);card.style.removeProperty("--christmas-tilt-x");card.style.removeProperty("--christmas-tilt-y");});
+      page.querySelector<HTMLElement>(".site-h")?.classList.remove("christmas-scrolled");
+    };
+  },[html,scripts]);
+
 
   return (
     <div ref={root} className={styles.christmasPage}>
