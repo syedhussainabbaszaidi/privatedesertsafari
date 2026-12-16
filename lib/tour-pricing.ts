@@ -28,7 +28,8 @@ export const TOUR_PRICING: TourPrice[] = [
   { slug: "abu-dhabi-grand-city-tour", name: "Abu Dhabi Grand City Tour", priceAED: 119, category: "City Tour" },
   { slug: "hatta-dam-tour", name: "Hatta Mountain & Dam Tour", priceAED: 599, category: "City Tour" },
   { slug: "oman-musandam-tour", name: "Fujairah East Coast City Tour", priceAED: 630, category: "City Tour" },
-  { slug: "fossil-dunes-salt-lake-tour", name: "Fossil Dunes & Salt Lake Tour", priceAED: 620, category: "City Tour" }
+  { slug: "fossil-dunes-salt-lake-tour", name: "Fossil Dunes & Salt Lake Tour", priceAED: 620, category: "City Tour" },
+  { slug: "deira-cruise-dinner", name: "Deira Creek Dhow Cruise Dinner", priceAED: 69, category: "Cruise" }
 ];
 export const MENU_PRICE_OVERRIDES: Record<string, number> = {
   "Hummer H2 Desert Safari": 799,
