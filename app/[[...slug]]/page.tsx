@@ -100,8 +100,8 @@ export default async function Page({ params }: Props) {
       { "@type": "Country", "name": "United Arab Emirates" }
     ]
   } : null;
-  const cleanFaqText = (value: string) => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\\s+/g, " ").trim();
-  const faqEntities = Array.from(page.html.matchAll(/<div class=["']faq-item["']>[\\s\\S]*?<button[^>]*>\\s*<span>([\\s\\S]*?)<\\/span>[\\s\\S]*?<div class=["']faq-inner["']>([\\s\\S]*?)<\\/div>/gi))
+  const cleanFaqText = (value: string) => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const faqEntities = Array.from(page.html.matchAll(/<div class=["']faq-item["']>[\s\S]*?<button[^>]*>\s*<span>([\s\S]*?)<\/span>[\s\S]*?<div class=["']faq-inner["']>([\s\S]*?)<\/div>/gi))
     .map(match => ({ question: cleanFaqText(match[1]), answer: cleanFaqText(match[2]) }))
     .filter(item => item.question && item.answer);
   const faqData = faqEntities.length ? {
