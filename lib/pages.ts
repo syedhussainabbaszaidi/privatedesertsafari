@@ -219,7 +219,7 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/(<div class="qb-price"[\s\S]*?<\/div>)/gi, "$1<small class=\"price-basis-note\">Price basis confirmed in your written quote.</small>");
 
   // Add a clear, consistent price-basis disclosure to all tour and booking pages.
-  if (!["about", "blog", "contact", "privacy-policy", "terms-and-conditions", "cancellation-refund-policy"].includes(slug)) {
+  if (!["about", "blog", "contact", "tickets", "privacy-policy", "terms-and-conditions", "cancellation-refund-policy"].includes(slug)) {
     const priceNote = '<p class="price-basis-note" style="font-size:.82rem;color:#6b4a2f;margin:10px 0">Starting rates are indicative. Your written quote confirms whether the price is per person, per vehicle or per ticket, plus inclusions and transfer costs, before payment.</p>';
     if (!html.includes("price-basis-note")) html = html.replace(/(<footer\b)/i, priceNote + "$1");
   }
