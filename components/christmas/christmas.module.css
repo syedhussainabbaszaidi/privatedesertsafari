@@ -439,3 +439,23 @@
     height: 48px !important;
   }
 }
+
+
+/* Replacements for the former GSAP Christmas interactions */
+.preloaderHidden{opacity:0!important;visibility:hidden!important;transform:translateY(-105%)!important;transition:opacity .55s ease,transform .65s cubic-bezier(.7,0,.2,1),visibility .65s}
+.marqueeAnimated{animation:christmasMarquee 28s linear infinite}
+.marqueeAnimated:hover{animation-play-state:paused}
+@keyframes christmasMarquee{to{transform:translateX(-50%)}}
+.heroAnimated :global(.hero-inner) :global(h1),
+.heroAnimated :global(.hero-inner) :global(p),
+.heroAnimated :global(.hero-inner) :global(.eyebrow),
+.heroAnimated :global(.hero-inner) :global(.actions),
+.heroAnimated :global(.hero-inner) :global(.proof){animation:christmasHeroIn .75s both;animation-delay:calc(var(--christmas-stagger,0)*.1s)}
+@keyframes christmasHeroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.revealItem{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.revealItem:not(.revealed){opacity:0;transform:translateY(32px)}
+.revealItem.revealed{opacity:1;transform:translateY(0)}
+.christmasPage :global(#offers .card){transform:perspective(900px) rotateX(var(--christmas-tilt-x,0deg)) rotateY(var(--christmas-tilt-y,0deg));transition:transform .15s ease-out,border-color .35s,box-shadow .35s}
+.santaAnimated{animation:christmasSantaFloat 3.4s ease-in-out infinite}
+@keyframes christmasSantaFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.marqueeAnimated,.heroAnimated :global(*) , .santaAnimated{animation:none!important}.revealItem,.revealItem:not(.revealed){opacity:1!important;transform:none!important;transition:none!important}.christmasPage :global(#offers .card){transform:none!important}}
