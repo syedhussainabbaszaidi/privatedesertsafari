@@ -1,0 +1,89 @@
+/* Oceanfye-inspired editorial resort design system — typography, spacing and finish */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root{
+  --ocean-ink:#211d18;
+  --ocean-muted:#766f64;
+  --ocean-paper:#f8f5ef;
+  --ocean-paper-2:#eee8dc;
+  --ocean-line:#d9d0c1;
+  --ocean-accent:#b58a52;
+  --ocean-serif:'Playfair Display',Georgia,serif;
+  --ocean-sans:'DM Sans',Arial,sans-serif;
+}
+html,body,body *:not(i):not(svg):not(path){
+  font-family:var(--ocean-sans)!important;
+  font-synthesis:none;
+}
+body{background:var(--ocean-paper)!important;color:var(--ocean-ink)!important;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,
+.pds-page-root .phero h1,
+.dinner-hero-content h1,.dinner-hero-content h2,
+.redesign-hero h1,.redesign-heading-row h2,
+.redesign-events-head h2,.redesign-gallery-head h2,
+.redesign-editorial-copy h2,.redesign-romance-copy h2{
+  font-family:var(--ocean-serif)!important;
+  font-weight:400!important;
+  letter-spacing:-.035em!important;
+  line-height:1.08!important;
+  text-wrap:balance;
+}
+h1{font-size:clamp(44px,6vw,82px)!important}
+h2{font-size:clamp(34px,4.5vw,58px)!important}
+h3{font-size:clamp(22px,2.5vw,32px)!important}
+p,li{line-height:1.8}
+a,button,input,select,textarea{font-family:var(--ocean-sans)!important}
+.lux-eyebrow,.eyebrow,.phero .crumbs,.dinner-hero-caption,
+.redesign-hero-caption,.section-kicker,.sec-label{
+  font-family:var(--ocean-sans)!important;
+  font-size:10px!important;font-weight:600!important;
+  letter-spacing:.19em!important;text-transform:uppercase;
+}
+.site-h{padding:16px 0!important}
+.site-h .navrow,.site-h.scrolled .navrow{
+  min-height:70px!important;border-radius:2px!important;
+  background:rgba(28,24,19,.88)!important;
+  border:1px solid rgba(232,218,194,.25)!important;
+  box-shadow:0 12px 40px #100b071c!important;
+  backdrop-filter:blur(18px)!important;
+}
+.site-h .dnav{gap:clamp(12px,1.65vw,26px)!important}
+.site-h .dnav>a,.site-h .mbtn{font-size:11px!important;font-weight:500!important;letter-spacing:.07em!important}
+.site-h .brand img{max-width:205px!important}
+.site-h .btn-gold,.site-h .navrow .btn-gold,.lux-btn,.btn-gold,.btn-ink,.btn-outline-light-lux{
+  min-height:48px;border-radius:1px!important;padding:13px 22px!important;
+  font-size:10px!important;font-weight:600!important;letter-spacing:.13em!important;
+  text-transform:uppercase;box-shadow:none!important;
+}
+.pds-page-root .phero{min-height:480px!important;padding:178px 0 88px!important}
+.pds-page-root .phero h1{max-width:900px;font-size:clamp(48px,6.7vw,88px)!important}
+.pds-page-root .sec{padding:clamp(66px,8vw,112px) 0!important}
+.pds-page-root .sec.alt{background:#eee8dc!important}
+.pds-page-root .shead{margin-bottom:42px!important}
+.pds-page-root .shead h2{font-size:clamp(36px,4.7vw,60px)!important}
+.pds-page-root .tc,.pds-page-root .why,.pds-page-root .faq-item,
+.pds-page-root .lux-feature,.redesign-event-card{
+  border-radius:1px!important;box-shadow:none!important;
+}
+.pds-page-root .tc{border:1px solid var(--ocean-line)!important;background:#fffdf9!important}
+.pds-page-root .tc h3,.pds-page-root .why h3{font-family:var(--ocean-serif)!important;font-weight:400!important}
+.pds-page-root .tc:hover,.pds-page-root .why:hover{transform:translateY(-4px);box-shadow:0 18px 40px #21180e12!important}
+.dinner-hero{min-height:650px!important}
+.dinner-hero-content h1,.dinner-hero-content h2{font-size:clamp(54px,7vw,96px)!important;font-weight:400!important}
+.redesign-hero h1{font-size:clamp(56px,7.5vw,104px)!important;font-weight:400!important}
+.redesign-heading-row,.redesign-events-head,.redesign-gallery-head{margin-bottom:clamp(32px,5vw,62px)!important}
+.redesign-home .lux-feature{border-radius:1px!important}
+.redesign-home .lux-feature strong{font-family:var(--ocean-serif)!important;font-size:clamp(28px,3vw,38px)!important;font-weight:400!important}
+.redesign-editorial-image,.redesign-romance-visual{border-radius:1px!important}
+.site-f{border-top:1px solid #b58a5238!important}
+.drawer,.drawer .dpanel{font-family:var(--ocean-sans)!important}
+@media(max-width:767.98px){
+ .site-h{padding:9px 0!important}
+ .site-h .navrow,.site-h.scrolled .navrow{min-height:60px!important;border-radius:1px!important}
+ .pds-page-root .phero{min-height:390px!important;padding:145px 0 58px!important}
+ .pds-page-root .sec{padding:58px 0!important}
+ .dinner-hero{min-height:610px!important}
+ .dinner-hero-content h1,.dinner-hero-content h2{font-size:clamp(43px,12vw,62px)!important}
+ .redesign-hero h1{font-size:clamp(44px,12vw,66px)!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
