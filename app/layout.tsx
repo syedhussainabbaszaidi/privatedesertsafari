@@ -35,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="/privatedesertsafari/css/animations.css" />
         <link rel="stylesheet" href="/privatedesertsafari/css/reference-polish.css?v=20261216-topbarremove1" />
         <link rel="stylesheet" href="/privatedesertsafari/css/premium-brand.css?v=20261217-premium2" />
+        <link rel="stylesheet" href="/privatedesertsafari/css/home-redesign.css?v=20261217-v1" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "TravelAgency",
