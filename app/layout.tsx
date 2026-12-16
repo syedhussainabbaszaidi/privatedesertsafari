@@ -6,16 +6,16 @@ import SitePreloader from "@/components/SitePreloader";
 export const metadata: Metadata = {
   metadataBase: new URL("https://syedhussainabbaszaidi.github.io/smartpointtourism/"),
   title: {
-    default: "Dubai Desert Safari & UAE Tours | Smart Point Tourism",
+    default: "Dubai Desert Safari Experiences | Private Desert Safari",
     template: "%s"
   },
-  description: "Book Dubai desert safaris, dune buggies, quad bikes, dhow cruises, city tours and UAE attraction tickets with Smart Point Tourism. Tour-specific pickup options, clear quotations and direct booking assistance.",
-  applicationName: "Smart Point Tourism",
-  icons: { icon: [{ url: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-32x32.jpeg", type: "image/jpeg", sizes: "32x32" }, { url: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-192x192.jpeg", type: "image/jpeg", sizes: "192x192" }], apple: "/smartpointtourism/assets/images/logo/cropped-WhatsApp-Image-2023-03-15-at-2.08.16-PM-180x180.jpeg" },
+  description: "Book private Dubai desert safari experiences, dune buggy rides and desert adventures with Private Desert Safari. Clear quotations and direct booking assistance.",
+  applicationName: "Private Desert Safari",
+  icons: { icon: "/smartpointtourism/favicon.svg" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    siteName: "Smart Point Tourism",
+    siteName: "Private Desert Safari",
     locale: "en_AE"
   },
   twitter: { card: "summary_large_image" }
@@ -37,10 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "TravelAgency",
-          "name": "Smart Point Tourism LLC",
+          "name": "Private Desert Safari",
           "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/",
-          "telephone": "+971504647655",
-          "description": "Dubai tour operator offering desert safaris, dune buggy rides, quad biking, dhow cruises, city tours and attraction tickets.",
+          "telephone": "+971556595007",
+          "description": "Private Dubai desert safari experiences, dune buggy rides and desert adventures.",
           "email": "info@smartpointtourism.com",
           "address": {
             "@type": "PostalAddress",

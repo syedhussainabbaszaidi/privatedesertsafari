@@ -36,10 +36,10 @@ export default function SitePreloader() {
   if (state === "gone") return null;
 
   return (
-    <div className={`site-preloader-ui ${state === "hide" ? "is-hidden" : ""}`} role="status" aria-label="Loading Smart Point Tourism" aria-live="polite">
+    <div className={`site-preloader-ui ${state === "hide" ? "is-hidden" : ""}`} role="status" aria-label="Loading Private Desert Safari" aria-live="polite">
       <div className="sp-loader-sun" aria-hidden="true"><span /></div>
-      <img className="site-preloader-logo" src="/smartpointtourism/assets/images/logo/Untitled_design-removebg-preview.png" alt="Smart Point Tourism" />
-      <div className="site-preloader-caption">YOUR UAE JOURNEY STARTS HERE</div>
+      <div className="pds-loader-wordmark"><strong>PRIVATE</strong><span>DESERT SAFARI</span><small>privatedesertsafari.ae</small></div>
+      <div className="site-preloader-caption">DUBAI DESERT SAFARI EXPERIENCES</div>
       <div className="site-preloader-track" aria-hidden="true"><span /></div>
     </div>
   );

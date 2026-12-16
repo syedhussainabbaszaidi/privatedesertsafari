@@ -19,8 +19,8 @@ export function getPage(slug: string): PageData | null {
   const file = getFile(slug);
   if (!fs.existsSync(file)) return null;
   const source = fs.readFileSync(file, "utf8");
-  const title = decode((source.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,"Smart Point Tourism Dubai"])[1].trim());
-  const description = decode((source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Smart Point Tourism."])[1])
+  const title = decode((source.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [,"Private Desert Safari Dubai"])[1].trim()).replace(/Private Desert Safari(?: LLC)?/gi, "Private Desert Safari");
+  const description = decode((source.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [,"Explore Dubai tours and experiences with Private Desert Safari."])[1])
     .replace(/free 4x4 hotel pickup/gi, "tour-specific pickup options")
     .replace(/DTCM[- ](?:licensed|certified)/gi, "experienced local")
     .replace(/4\.9\s*\/\s*5|4\.9★\s*Rated/gi, "guest-first service")
@@ -189,7 +189,7 @@ export function getPage(slug: string): PageData | null {
   }
 
   // Use the direct WhatsApp destination consistently; avoid third-party short-link redirects.
-  html = html.replace(/https:\/\/wa\.link\/8fte4f/gi, "https://wa.me/971504647655?text=Hello%20Smart%20Point%20Tourism%2C%20I%20would%20like%20to%20enquire%20about%20your%20UAE%20tours.");
+  html = html.replace(/https:\/\/wa\.link\/8fte4f/gi, "https://wa.me/971556595007?text=Hello%20Smart%20Point%20Tourism%2C%20I%20would%20like%20to%20enquire%20about%20your%20UAE%20tours.");
   // Remove unverified licence and guest-rating claims until the operator supplies verifiable details.
   html = html.replace(/DTCM[- ](?:licensed|certified|certified drivers|licensed operator)/gi, "experienced local");
   html = html.replace(/4\.9\s*\/\s*5|4\.9★\s*Rated/gi, "Guest-first service");
@@ -199,7 +199,7 @@ export function getPage(slug: string): PageData | null {
 
   // Policy pages and the evergreen offers route share the homepage navigation/footer.
   if (slug === "contact") {
-    const map = '<section class="sec"><div class="container"><h2>Find our Dubai office</h2><p>Al Zarooni Building, Office #02, 34A St, Hor Al Anz, Dubai, UAE</p><div style="border-radius:16px;overflow:hidden;min-height:320px"><iframe title="Smart Point Tourism Dubai office map" src="https://www.google.com/maps?q=Al+Zarooni+Building,+Office+02,+34A+St,+Hor+Al+Anz,+Dubai&output=embed" width="100%" height="320" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>';
+    const map = '<section class="sec"><div class="container"><h2>Find our Dubai office</h2><p>Al Zarooni Building, Office #02, 34A St, Hor Al Anz, Dubai, UAE</p><div style="border-radius:16px;overflow:hidden;min-height:320px"><iframe title="Private Desert Safari Dubai office map" src="https://www.google.com/maps?q=Al+Zarooni+Building,+Office+02,+34A+St,+Hor+Al+Anz,+Dubai&output=embed" width="100%" height="320" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>';
     html = html.replace(/(<\/main>)/i, map + "$1");
   }
   if (slug === "offers") {
@@ -231,7 +231,7 @@ export function getPage(slug: string): PageData | null {
     let attrs = rawAttrs;
     const src = (attrs.match(/\bsrc=["']([^"']+)["']/i) || [])[1] || "";
     const isBrandAsset = /(?:logo|brand|icon|avatar)/i.test(src);
-    if (!/\balt\s*=/.test(attrs)) { const label = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Smart Point Tourism image"; attrs += ' alt="' + label + '"'; }
+    if (!/\balt\s*=/.test(attrs)) { const label = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || "Private Desert Safari image"; attrs += ' alt="' + label + '"'; }
     const isPrimaryHero = !!primaryHeroSrc && src === primaryHeroSrc;
 
     if (!/\bdecoding\s*=/.test(attrs)) attrs += ' decoding="async"';
@@ -245,5 +245,14 @@ export function getPage(slug: string): PageData | null {
     return '<img' + attrs + '>';
   });
 
+  // Rebrand all legacy page content and contact destinations consistently.
+  html = html.replace(/Private Desert Safari(?: LLC)?/gi, "Private Desert Safari");
+  html = html.replace(/smartpointtourism\.com/gi, "privatedesertsafari.ae");
+  html = html.replace(/(?:\+971\s*50\s*464\s*7655|971556595007|0504647655)/gi, "+971 55 659 5007");
+  html = html.replace(/tel:\+971(?:%20|\s)*50(?:%20|\s)*464(?:%20|\s)*7655/gi, "tel:+971556595007");
+  html = html.replace(/https:\/\/wa\.me\/971556595007[^"\s]*/gi, "https://wa.me/971556595007?text=Hello%20Private%20Desert%20Safari%2C%20I%20would%20like%20to%20enquire%20about%20a%20desert%20safari.");
+  html = html.replace(/<img[^>]+(?:logo|brand)[^>]*>/gi, '<span class="pds-wordmark" role="img" aria-label="Private Desert Safari"><strong>PRIVATE</strong><span>DESERT SAFARI</span><small>privatedesertsafari.ae</small></span>');
+  const pdsBrandStyles = '<style id="pds-brand-system">.pds-wordmark{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.05;text-decoration:none!important;color:#fff!important;white-space:nowrap;letter-spacing:1.4px}.pds-wordmark strong{font-size:clamp(15px,1.5vw,20px);font-weight:850;letter-spacing:2.2px;color:#d7ad69}.pds-wordmark span{font-size:clamp(11px,1.1vw,15px);font-weight:800;letter-spacing:1.8px;color:inherit}.pds-wordmark small{font-size:8px;letter-spacing:1.1px;opacity:.78;color:inherit}@media(max-width:767px){.pds-wordmark strong{font-size:15px}.pds-wordmark span{font-size:11px}}</style>';
+  html = pdsBrandStyles + html;
   return { slug, title, description, html, scripts };
 }

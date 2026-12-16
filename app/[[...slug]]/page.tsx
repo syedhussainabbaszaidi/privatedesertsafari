@@ -72,12 +72,12 @@ export default async function Page({ params }: Props) {
     "inLanguage": "en-AE",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "Smart Point Tourism",
+      "name": "Private Desert Safari",
       "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
     },
     "publisher": {
       "@type": "TravelAgency",
-      "name": "Smart Point Tourism LLC",
+      "name": "Private Desert Safari",
       "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
     }
   };
@@ -90,9 +90,9 @@ export default async function Page({ params }: Props) {
     "url": pageUrl,
     "provider": {
       "@type": "TravelAgency",
-      "name": "Smart Point Tourism LLC",
+      "name": "Private Desert Safari",
       "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/",
-      "telephone": "+971504647655"
+      "telephone": "+971556595007"
     },
     "areaServed": [
       { "@type": "City", "name": "Dubai" },

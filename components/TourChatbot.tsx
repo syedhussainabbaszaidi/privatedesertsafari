@@ -42,11 +42,11 @@ function getReply(q0: string, lang: Lang) {
 
   if (/\b(hello|hi|hey|salam|aoa)\b|مرحبا|السلام/.test(q)) return ar
     ? "أهلاً بك! أنا مساعد سمارت بوينت للسياحة. أخبرني ما نوع الرحلة التي تبحث عنها، وسأساعدك خطوة بخطوة."
-    : "Hi! Welcome to Smart Point Tourism. Tell me what kind of experience you're looking for, and I'll help you plan it.";
+    : "Hi! Welcome to Private Desert Safari. Tell me what kind of experience you're looking for, and I'll help you plan it.";
   if (/\b(thank|thanks|shukriya|jazak)\b|شكرا/.test(q)) return ar ? "على الرحب والسعة! هل تريد الاستفسار عن رحلة أخرى؟" : "You're welcome! Would you like help with anything else?";
   if (/\b(contact|phone|number|call|whatsapp|email)\b|رقم|تواصل|واتساب/.test(q)) return ar
-    ? "يمكنك التواصل مع فريقنا عبر واتساب أو الاتصال على +971 50 464 7655."
-    : "You can reach our team on WhatsApp or call +971 50 464 7655. I can also help you prepare a booking enquiry here.";
+    ? "يمكنك التواصل مع فريقنا عبر واتساب أو الاتصال على +971 55 659 5007."
+    : "You can reach our team on WhatsApp or call +971 55 659 5007. I can also help you prepare a booking enquiry here.";
   if (/\b(address|location|office)\b|عنوان|موقع/.test(q)) return ar
     ? "مكتبنا في هور العنز، دبي. يُفضّل التواصل معنا لتأكيد الموقع قبل الزيارة."
     : "Our office is in Hor Al Anz, Dubai. Please contact the team to confirm the exact location before visiting.";
@@ -70,7 +70,7 @@ export default function TourChatbot() {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([{ role: "agent", text: "Hi! I'm the Smart Point Tourism assistant. What are you in the mood for — a desert adventure, city sightseeing, a cruise, or something else?" }]);
+  const [messages, setMessages] = useState<Message[]>([{ role: "agent", text: "Hi! I'm the Private Desert Safari assistant. What are you in the mood for — a desert adventure, city sightseeing, a cruise, or something else?" }]);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [whatsAppReady, setWhatsAppReady] = useState(false);
   const ar = lang === "ar";
@@ -132,7 +132,7 @@ export default function TourChatbot() {
     if (!booking) return "";
     const t = tours[booking.tourIndex];
     return [
-      "Hello Smart Point Tourism, I'd like to enquire about " + t[0] + ".",
+      "Hello Private Desert Safari, I'd like to enquire about " + t[0] + ".",
       "Preferred date: " + booking.date,
       "Guests: " + booking.guests,
       "Pickup location: " + booking.pickup,
@@ -196,20 +196,20 @@ export default function TourChatbot() {
 
   function startWhatsApp() {
     if (!booking || !whatsAppReady) return;
-    window.open("https://wa.me/971504647655?text=" + encodeURIComponent(bookingSummary), "_blank", "noopener,noreferrer");
+    window.open("https://wa.me/971556595007?text=" + encodeURIComponent(bookingSummary), "_blank", "noopener,noreferrer");
   }
 
   return <>
-    <button className="sp-chat-launcher" type="button" aria-label="Open Smart Point assistant" onClick={() => setOpen(v => !v)}>{open ? "×" : "✦"}</button>
+    <button className="sp-chat-launcher" type="button" aria-label="Open Private Desert Safari assistant" onClick={() => setOpen(v => !v)}>{open ? "×" : "✦"}</button>
     {open && <section className="sp-chat-window" dir={ar ? "rtl" : "ltr"}>
       <header className="sp-chat-head">
         <div className="sp-chat-brandmark">SP</div>
-        <div className="sp-chat-head-copy"><strong>{ar ? "مساعد سمارت بوينت" : "Smart Point Assistant"}</strong><small><i />{ar ? "يسعدني مساعدتك" : "Here to plan your experience"}</small></div>
+        <div className="sp-chat-head-copy"><strong>{ar ? "مساعد سمارت بوينت" : "Private Desert Safari Assistant"}</strong><small><i />{ar ? "يسعدني مساعدتك" : "Here to plan your experience"}</small></div>
         <select className="sp-chat-language-select" aria-label="Language" value={lang} onChange={e => setLang(e.target.value as Lang)}><option value="en">EN</option><option value="ar">عربي</option></select>
         <button className="sp-chat-close" type="button" onClick={() => setOpen(false)}>×</button>
       </header>
       <div className="sp-chat-body sp-chat-conversation">
-        <div className="sp-chat-welcome"><span className="sp-chat-eyebrow">SMART POINT TOURISM · UAE</span><h3>{ar ? "دعنا نخطط لرحلتك" : "Let's plan your experience"}</h3><p>{ar ? "تحدث معي بشكل طبيعي، وسأرشدك خطوة بخطوة." : "Just chat naturally. I'll ask a few details and prepare your WhatsApp enquiry."}</p></div>
+        <div className="sp-chat-welcome"><span className="sp-chat-eyebrow">PRIVATE DESERT SAFARI · UAE</span><h3>{ar ? "دعنا نخطط لرحلتك" : "Let's plan your experience"}</h3><p>{ar ? "تحدث معي بشكل طبيعي، وسأرشدك خطوة بخطوة." : "Just chat naturally. I'll ask a few details and prepare your WhatsApp enquiry."}</p></div>
         {messages.map((m, i) => <div key={i} className={m.role === "user" ? "sp-chat-user-row" : "sp-chat-message"}>{m.role === "agent" && <span className="sp-chat-avatar">SP</span>}<div className={m.role === "user" ? "sp-chat-user-bubble" : "sp-chat-bubble"}>{m.text.split("\n").map((line, j) => <span key={j}>{line}{j < m.text.split("\n").length - 1 ? <br /> : null}</span>)}</div></div>)}
         {messages.length === 1 && <div className="sp-chat-suggestions">{(ar ? ["أريد رحلة سفاري في الصحراء","ما أفضل جولة للعائلة؟","أحتاج استقبال من الفندق"] : ["I'd like a desert safari","What's good for a family?","I need hotel pickup"]).map(s => <button key={s} type="button" onClick={() => handleSend(s)}>{s}</button>)}</div>}
         {booking && <div className="sp-chat-booking-form">
@@ -226,7 +226,7 @@ export default function TourChatbot() {
         <input aria-label="Ask a question" value={input} onChange={e => setInput(e.target.value)} placeholder={ar ? "اكتب رسالتك هنا..." : "Type your message..."} />
         <button type="submit" disabled={!input.trim()} aria-label="Send">➤</button>
       </form>
-      <footer className="sp-chat-footer"><span>SMART POINT TOURISM</span><span>Dubai · UAE</span></footer>
+      <footer className="sp-chat-footer"><span>PRIVATE DESERT SAFARI</span><span>Dubai · UAE</span></footer>
     </section>}
   </>;
 }
