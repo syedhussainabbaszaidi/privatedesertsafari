@@ -346,3 +346,13 @@ body { margin: 0; }
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
+
+/* Separate the site WhatsApp shortcut from the chatbot launcher on every viewport. */
+.sp-chat-launcher{right:18px!important;bottom:88px!important;width:56px!important;height:56px!important}
+.sp-chat-window{right:16px!important;bottom:156px!important;max-height:min(680px,calc(100vh - 184px))!important}
+@media(max-width:767px){
+  .wafab-pill{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px)}
+  .sp-chat-launcher{right:12px!important;bottom:82px!important}
+  .sp-chat-window{right:12px!important;bottom:148px!important;width:calc(100vw - 24px)!important}
+  body{padding-bottom:68px}
+}
