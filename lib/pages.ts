@@ -56,7 +56,7 @@ export function getPage(slug: string): PageData | null {
   if (homeFooter) html = html.replace(/<footer\b[\s\S]*?<\/footer>/i, homeFooter);
   if (homeDrawer) html = html.replace(/<aside\b[^>]*id=["']mobileDrawer["'][\s\S]*?<\/aside>/i, homeDrawer);
   // Keep exactly one prominent Christmas Offer entry in the shared mobile drawer.
-  const christmasDrawerLink = '<a class="mlink mlink-offer" href="christmas-offers.html"><span class="mlink-tag">Christmas Offer <span class="mlink-pill">CHRISTMAS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
+  const christmasDrawerLink = '<a class="mlink mlink-offer" href="offers.html"><span class="mlink-tag">Special Offers <span class="mlink-pill">OFFERS</span></span><i class="fa-solid fa-arrow-right-long"></i></a>';
   html = html.replace(/<a\b(?=[^>]*class=["'][^"']*\bmlink-offer\b[^"']*["'])[^>]*>[\s\S]*?<\/a>/gi, "");
   const drawerStart = html.search(/<aside\b[^>]*id=["']mobileDrawer["']/i);
   if (drawerStart >= 0) {
@@ -109,6 +109,8 @@ export function getPage(slug: string): PageData | null {
   // Global header wording must not promise complimentary transfers on every product.
   html = html.replace(/Free 4x4 Hotel Pickup in Dubai/gi, "Pickup options vary by tour");
   html = html.replace(/Free 4x4 Pickup/gi, "Pickup options vary by tour");
+  html = html.replace(/(?:Complimentary|Free) (?:Dubai )?hotel pickup (?:is )?included (?:on|in) all tours/gi, "Pickup arrangements vary by tour and location");
+  html = html.replace(/pickup is included on all tours/gi, "pickup availability depends on the selected tour and location");
   html = html.replace(/free 4x4 hotel pickup across Dubai &amp; Sharjah/gi, "pickup options vary by tour and location");
   html = html.replace(/free 4x4 hotel pickup, licensed safari drivers/gi, "tour-specific pickup options and experienced local teams");
   html = html.replace(/licensed safari drivers/gi, "experienced local safari teams");
@@ -119,7 +121,7 @@ export function getPage(slug: string): PageData | null {
   html = html.replace(/NO DRIVING LICEN[CS]E NEEDED/gi, "DRIVER REQUIREMENTS APPLY");
   html = html.replace(/No driving licen[cs]e (?:is )?needed/gi, "Driver age and licence requirements depend on the selected vehicle");
   html = html.replace(/without (?:a )?driving licen[cs]e/gi, "subject to the activity operator's driver eligibility rules");
-  if (slug === "buggy-ride" || slug === "quad-bike-ride") {
+  if (["buggy-ride", "quad-bike-ride", "dune-buggy-dubai-adventure", "desert-safari-quad-bike-combo", "quad-bike-open-desert-tour", "raptor-700cc-yamaha-ride"].includes(slug)) {
     const safety = '<section class="sec" aria-labelledby="activity-safety"><div class="container"><div class="why" style="background:var(--paper-alt);border-left:4px solid var(--gold);padding:1.25rem;border-radius:12px"><h2 id="activity-safety">Activity eligibility &amp; safety</h2><p>Driver minimum age, valid driving-licence requirements, passenger age/height limits and vehicle eligibility vary by activity and operator. Confirm the exact rules before paying. Please tell our team about pregnancy, back or neck problems, heart conditions or other relevant medical concerns before booking. Wear the supplied safety equipment and follow the marshal’s instructions throughout the ride.</p></div></div></section>';
     html = html.replace(/(<\/main>)/i, safety + "$1");
   }
