@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function setDrawer(open) {
     if (!drawer || !scrim) return;
+    if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     drawer.classList.toggle('on', open);
     scrim.classList.toggle('on', open);
     if (!open) drawer.classList.remove('sub-open');
@@ -55,6 +56,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
   if (backMainBtn && drawer) backMainBtn.addEventListener('click', () => drawer.classList.remove('sub-open'));
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && drawer && drawer.classList.contains('on')) {
+      setDrawer(false);
+      if (burger) burger.focus();
+    }
+  });
 
   // 3. Full-GSAP Cinematic Hero Slider + Ken Burns + Masked Line Reveal + Autoplay Dock
   const heroCine = document.getElementById('heroCine');
@@ -76,6 +83,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let current = 0;
     let progressTween = null;
+    let sliderPaused = false;
+    const pauseBtn = document.getElementById('hcPause');
     const SLIDE_DURATION = 6;
 
     function runProgressBar(idx) {
@@ -85,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (bar && hasGSAP) gsap.set(bar, { scaleX: 0 });
       });
       const activeBar = tabs[idx] ? tabs[idx].querySelector('.hc-tab-bar') : null;
-      if (activeBar && hasGSAP && !prefersReduced) {
+      if (activeBar && hasGSAP && !prefersReduced && !sliderPaused) {
         progressTween = gsap.fromTo(
           activeBar,
           { scaleX: 0 },
@@ -107,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
       current = nextIdx;
       const tab = tabs[nextIdx];
 
-      tabs.forEach((t, i) => t.classList.toggle('active', i === nextIdx));
+      tabs.forEach((t, i) => { t.classList.toggle('active', i === nextIdx); t.setAttribute('aria-selected', i === nextIdx ? 'true' : 'false'); });
       filters.forEach((filter, i) => filter.classList.toggle('active', i === nextIdx));
 
       // Crossfade & Ken Burns background image
@@ -195,6 +204,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
     tabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { goToSlide(idx); });
+      tab.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const next = (idx + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[next].focus();
+          goToSlide(next);
+        }
+      });
+    });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
+      sliderPaused = !sliderPaused;
+      if (progressTween) progressTween.paused(sliderPaused);
+      pauseBtn.setAttribute('aria-pressed', sliderPaused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-label', sliderPaused ? 'Resume featured tour slider' : 'Pause featured tour slider');
+      pauseBtn.innerHTML = sliderPaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+      if (!sliderPaused && !progressTween) runProgressBar(current);
     });
     filters.forEach(function (filter) {
       filter.addEventListener('click', function () {
