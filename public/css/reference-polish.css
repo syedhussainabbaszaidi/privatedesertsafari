@@ -2226,3 +2226,13 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px s
   .qb-row-cta .d-flex a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 }
 html,body{max-width:100%;overflow-x:clip}
+
+
+/* Final accessibility and booking clarity refinements */
+.price-basis-note{display:block!important;max-width:52ch;font-size:.8rem!important;line-height:1.45!important;color:#5d432d!important;margin-top:8px!important}
+.btn-gold,.offer-modal .offer-modal-cta{color:#24180e!important}
+@media(max-width:767px){
+  .wafab-pill{min-height:48px}
+  .hc-dock .hc-tab{min-height:56px}
+  .drawer .dclose,.drawer .mlink-btn{min-height:44px}
+}
