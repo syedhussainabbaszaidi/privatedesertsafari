@@ -246,11 +246,11 @@ export function getPage(slug: string): PageData | null {
   });
 
   // Rebrand all legacy page content and contact destinations consistently.
-  html = html.replace(/Private Desert Safari(?: LLC)?/gi, "Private Desert Safari");
+  html = html.replace(/Smart Point Tourism(?: LLC)?/gi, "Private Desert Safari");
   html = html.replace(/smartpointtourism\.com/gi, "privatedesertsafari.ae");
-  html = html.replace(/(?:\+971\s*50\s*464\s*7655|971556595007|0504647655)/gi, "+971 55 659 5007");
+  html = html.replace(/(?:\+971\s*50\s*464\s*7655|971504647655|0504647655)/gi, "+971 55 659 5007");
   html = html.replace(/tel:\+971(?:%20|\s)*50(?:%20|\s)*464(?:%20|\s)*7655/gi, "tel:+971556595007");
-  html = html.replace(/https:\/\/wa\.me\/971556595007[^"\s]*/gi, "https://wa.me/971556595007?text=Hello%20Private%20Desert%20Safari%2C%20I%20would%20like%20to%20enquire%20about%20a%20desert%20safari.");
+  html = html.replace(/https:\/\/wa\.me\/971504647655[^"\s]*/gi, "https://wa.me/971556595007?text=Hello%20Private%20Desert%20Safari%2C%20I%20would%20like%20to%20enquire%20about%20a%20desert%20safari.");
   html = html.replace(/<img[^>]+(?:logo|brand)[^>]*>/gi, '<span class="pds-wordmark" role="img" aria-label="Private Desert Safari"><strong>PRIVATE</strong><span>DESERT SAFARI</span><small>privatedesertsafari.ae</small></span>');
   const pdsBrandStyles = '<style id="pds-brand-system">.pds-wordmark{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.05;text-decoration:none!important;color:#fff!important;white-space:nowrap;letter-spacing:1.4px}.pds-wordmark strong{font-size:clamp(15px,1.5vw,20px);font-weight:850;letter-spacing:2.2px;color:#d7ad69}.pds-wordmark span{font-size:clamp(11px,1.1vw,15px);font-weight:800;letter-spacing:1.8px;color:inherit}.pds-wordmark small{font-size:8px;letter-spacing:1.1px;opacity:.78;color:inherit}@media(max-width:767px){.pds-wordmark strong{font-size:15px}.pds-wordmark span{font-size:11px}}</style>';
   html = pdsBrandStyles + html;
