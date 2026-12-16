@@ -181,7 +181,7 @@ export function getPage(slug: string): PageData | null {
     html = html.replace(/(<\/main>)/i, faq + "$1");
   }
 
-  html = html.replace(/(<div class="qb-price"[\\s\\S]*?<\\/div>)/gi, "$1<small class=\"price-basis-note\">Price basis confirmed in your written quote.</small>");
+  html = html.replace(/(<div class="qb-price"[\s\S]*?<\/div>)/gi, "$1<small class=\"price-basis-note\">Price basis confirmed in your written quote.</small>");
 
   // Add a clear, consistent price-basis disclosure to all tour and booking pages.
   if (!["about", "blog", "contact", "privacy-policy", "terms-and-conditions", "cancellation-refund-policy"].includes(slug)) {
