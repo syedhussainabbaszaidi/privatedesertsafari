@@ -4,7 +4,7 @@ import TourChatbot from "@/components/TourChatbot";
 import SitePreloader from "@/components/SitePreloader";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://smartpointtourism.com"),
+  metadataBase: new URL("https://syedhussainabbaszaidi.github.io/smartpointtourism/"),
   title: {
     default: "Dubai Desert Safari & UAE Tours | Smart Point Tourism",
     template: "%s"
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "@context": "https://schema.org",
           "@type": "TravelAgency",
           "name": "Smart Point Tourism LLC",
-          "url": "https://smartpointtourism.com/",
+          "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/",
           "telephone": "+971504647655",
           "description": "Dubai tour operator offering desert safaris, dune buggy rides, quad biking, dhow cruises, city tours and attraction tickets.",
           "email": "info@smartpointtourism.com",

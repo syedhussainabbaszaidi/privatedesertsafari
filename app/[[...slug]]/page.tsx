@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const socialImage = heroImage || (page.html.match(/<img\b[^>]*>/gi) || [])
     .map(tag => (tag.match(/\bsrc=["']([^"']+)["']/i) || [])[1])
     .find(src => !!src && !/(logo|brand|icon|avatar)/i.test(src));
-  const image = socialImage ? [{ url: socialImage, alt: page.title }] : undefined;
+  const imageUrl = socialImage ? new URL(socialImage, "https://syedhussainabbaszaidi.github.io/smartpointtourism/").toString() : undefined;
+  const image = imageUrl ? [{ url: imageUrl, alt: page.title }] : undefined;
 
   return {
     title: page.title,
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: socialImage ? [socialImage] : undefined
+      images: imageUrl ? [imageUrl] : undefined
     }
   };
 }
@@ -62,7 +63,7 @@ export default async function Page({ params }: Props) {
     "overnight-desert-safari", "quad-bike-ride", "tickets"
   ]);
   const isTourPage = slug.length === 1 && tourSlugs.has(slug[0]);
-  const pageUrl = "https://smartpointtourism.com" + (slug.length ? "/" + slug.join("/") + "/" : "/");
+  const pageUrl = "https://syedhussainabbaszaidi.github.io/smartpointtourism" + (slug.length ? "/" + slug.join("/") + "/" : "/");
   const webPageData = {
     "@context": "https://schema.org",
     "@type": slug.length === 1 && slug[0] === "blog" ? "CollectionPage" : "WebPage",
@@ -73,12 +74,12 @@ export default async function Page({ params }: Props) {
     "isPartOf": {
       "@type": "WebSite",
       "name": "Smart Point Tourism",
-      "url": "https://smartpointtourism.com/"
+      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
     },
     "publisher": {
       "@type": "TravelAgency",
       "name": "Smart Point Tourism LLC",
-      "url": "https://smartpointtourism.com/"
+      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/"
     }
   };
   const structuredData = isTourPage ? {
@@ -91,7 +92,7 @@ export default async function Page({ params }: Props) {
     "provider": {
       "@type": "TravelAgency",
       "name": "Smart Point Tourism LLC",
-      "url": "https://smartpointtourism.com/",
+      "url": "https://syedhussainabbaszaidi.github.io/smartpointtourism/",
       "telephone": "+971504647655"
     },
     "areaServed": [
@@ -104,7 +105,7 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartpointtourism.com/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedhussainabbaszaidi.github.io/smartpointtourism/" },
       { "@type": "ListItem", "position": 2, "name": page.title, "item": pageUrl }
     ]
   } : null;

@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return getAllSlugs().map(slug => ({
-    url: "https://smartpointtourism.com" + (slug.length ? "/" + slug.join("/") + "/" : "/"),
+    url: "https://syedhussainabbaszaidi.github.io/smartpointtourism" + (slug.length ? "/" + slug.join("/") + "/" : "/"),
     changeFrequency: "weekly",
     priority: slug.length ? 0.75 : 1
   }));

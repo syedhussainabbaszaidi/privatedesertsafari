@@ -92,6 +92,15 @@ export function getPage(slug: string): PageData | null {
     html = html.replace('<main class="section" id="offers">', countdown + '<main class="section" id="offers">');
     html = html.replace('</div></main>\n<section class="section" style="padding-top:0">', '</div></main><div class="christmas-mid-marquee" aria-hidden="true">🎅 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR ✦ 🎁 MERRY CHRISTMAS ✦ 🎄 HAPPY NEW YEAR</div>\n<section class="section" style="padding-top:0">');
   }
+  // Use the direct WhatsApp destination consistently; avoid third-party short-link redirects.
+  html = html.replace(/https:\/\/wa\\.link\/8fte4f/gi, "https://wa.me/971504647655?text=Hello%20Smart%20Point%20Tourism%2C%20I%20would%20like%20to%20enquire%20about%20your%20UAE%20tours.");
+  // Remove unverified licence and guest-rating claims until the operator supplies verifiable details.
+  html = html.replace(/DTCM[- ](?:licensed|certified|certified drivers|licensed operator)/gi, "experienced local");
+  html = html.replace(/4\.9\s*\/\s*5|4\.9★\s*Rated/gi, "Guest-first service");
+  html = html.replace(/20,000\+\s*(?:happy guests|guests|international travelers)/gi, "guests from around the world");
+  // Keep copyright current for the current audit year.
+  html = html.replace(/©\\s*2025/gi, "© 2026");
+
   // Defer below-the-fold content imagery while keeping brand marks eager.
   // The hero visual is handled separately with a page-specific preload in the route.
   let firstHomeHeroImage = true;

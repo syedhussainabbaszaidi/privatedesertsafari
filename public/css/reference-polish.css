@@ -2214,3 +2214,15 @@ button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
 /* FINAL REQUESTED CLEANUP — remove top contact strip and trust-bar border sitewide. */
 .topbar { display:none !important; }
 .trust .tbar { border:0 !important; border-color:transparent !important; }
+
+
+/* Accessibility and mobile interaction audit — December 2026 */
+.seo-page-h1{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid #9a6428!important;outline-offset:3px!important}
+@media(max-width:767px){
+  .hc-filters button,.hc-arrow,.hc-tab,.drawer a,.drawer button,.btn-gold,.btn-outline-light-lux{min-height:44px}
+  .hc-filters{gap:8px}.hc-filters button{padding:10px 12px}
+  .qb-row-cta .d-flex{gap:10px!important}
+  .qb-row-cta .d-flex a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
+html,body{max-width:100%;overflow-x:clip}
