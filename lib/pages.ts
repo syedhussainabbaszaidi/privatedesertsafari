@@ -37,11 +37,11 @@ export function getPage(slug: string): PageData | null {
   let html = (headStyles ? headStyles + "\n" : "") + (bodyMatch ? bodyMatch[1] : source);
   // Keep About and Contact pages available, but remove them from desktop and mobile header navigation.
   const removeHeaderLinks = (markup: string) => markup.replace(
-    /<a\\b(?=[^>]*\\bhref=["'](?:about|contact)\\.html(?:[?#][^"']*)?["'])[^>]*>[\\s\\S]*?<\\/a>/gi,
+    /<a\b(?=[^>]*\bhref=["'](?:about|contact)\.html(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/gi,
     ""
   );
-  html = html.replace(/(<nav\\b[^>]*>)([\\s\\S]*?)(<\\/nav>)/gi, (_match, open, inner, close) => open + removeHeaderLinks(inner) + close);
-  html = html.replace(/(<aside\\b(?=[^>]*\\bid=["']mobileDrawer["'])[^>]*>)([\\s\\S]*?)(<\\/aside>)/gi, (_match, open, inner, close) => open + removeHeaderLinks(inner) + close);
+  html = html.replace(/(<nav\b[^>]*>)([\s\S]*?)(<\/nav>)/gi, (_match, open, inner, close) => open + removeHeaderLinks(inner) + close);
+  html = html.replace(/(<aside\b(?=[^>]*\bid=["']mobileDrawer["'])[^>]*>)([\s\S]*?)(<\/aside>)/gi, (_match, open, inner, close) => open + removeHeaderLinks(inner) + close);
   // Add a page-specific visual treatment to every redesigned experience page.
   // Photography is sourced from Unsplash images published under the Unsplash License.
   const visualSets: Record<string, { hero: string; images: { src: string; alt: string; caption: string }[] }> = {
