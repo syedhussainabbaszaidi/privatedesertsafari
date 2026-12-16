@@ -56,13 +56,12 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
   const heroImage = getHeroImage(page.html);
 
-  const tourSlugs = new Set([
-    "abu-dhabi-city-tour", "buggy-ride", "deira-cruise-dinner", "dubai-city-tour",
-    "evening-desert-safari", "hatta-dam-tour", "hummer-desert-safari",
-    "marina-cruise-dinner", "morning-desert-safari", "oman-musandam-tour",
-    "overnight-desert-safari", "quad-bike-ride", "tickets"
+  const nonTourSlugs = new Set([
+    "about", "blog", "book-now", "contact", "offers",
+    "privacy-policy", "terms-and-conditions", "cancellation-refund-policy",
+    "christmas-offers"
   ]);
-  const isTourPage = slug.length === 1 && tourSlugs.has(slug[0]);
+  const isTourPage = slug.length === 1 && !nonTourSlugs.has(slug[0]);
   const pageUrl = "https://syedhussainabbaszaidi.github.io/smartpointtourism" + (slug.length ? "/" + slug.join("/") + "/" : "/");
   const webPageData = {
     "@context": "https://schema.org",
@@ -101,6 +100,19 @@ export default async function Page({ params }: Props) {
       { "@type": "Country", "name": "United Arab Emirates" }
     ]
   } : null;
+  const cleanFaqText = (value: string) => value.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\\s+/g, " ").trim();
+  const faqEntities = Array.from(page.html.matchAll(/<div class=["']faq-item["']>[\\s\\S]*?<button[^>]*>\\s*<span>([\\s\\S]*?)<\\/span>[\\s\\S]*?<div class=["']faq-inner["']>([\\s\\S]*?)<\\/div>/gi))
+    .map(match => ({ question: cleanFaqText(match[1]), answer: cleanFaqText(match[2]) }))
+    .filter(item => item.question && item.answer);
+  const faqData = faqEntities.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqEntities.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  } : null;
   const breadcrumbData = slug.length ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -116,6 +128,7 @@ export default async function Page({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageData).replace(/</g, "\\u003c") }} />
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
       {breadcrumbData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData).replace(/</g, "\\u003c") }} />}
+      {faqData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData).replace(/</g, "\\u003c") }} />}
       {slug.length === 1 && slug[0] === "christmas-offers" ? (
         <ChristmasRoute html={page.html} scripts={page.scripts} />
       ) : (
