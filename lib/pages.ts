@@ -35,6 +35,64 @@ export function getPage(slug: string): PageData | null {
       ? Array.from(headMatch[1].matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/gi), match => match[0]).join("\n")
       : "";
   let html = (headStyles ? headStyles + "\n" : "") + (bodyMatch ? bodyMatch[1] : source);
+  // Add a page-specific visual treatment to every redesigned experience page.
+  // Photography is sourced from Unsplash images published under the Unsplash License.
+  const visualSets: Record<string, { hero: string; images: { src: string; alt: string; caption: string }[] }> = {
+    dining: {
+      hero: "https://images.unsplash.com/photo-1752857015560-d5c05b3f7ecb?auto=format&fit=crop&w=2200&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1781184307914-00ea8c9b3f6f?auto=format&fit=crop&w=1200&q=85", alt: "Elegant outdoor dining table styled with candles and flowers", caption: "Thoughtful table styling" },
+        { src: "https://images.unsplash.com/photo-1774509621816-8c097e4f2d88?auto=format&fit=crop&w=1200&q=85", alt: "Candlelit fine dining table setting for an evening celebration", caption: "Candlelit details" },
+        { src: "https://images.unsplash.com/photo-1763535375949-7055412bd678?auto=format&fit=crop&w=1200&q=85", alt: "Golden Dubai desert dunes at sunset", caption: "Golden-hour atmosphere" }
+      ]
+    },
+    romance: {
+      hero: "https://images.unsplash.com/photo-1767961054378-4092dbeb7c3b?auto=format&fit=crop&w=2200&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1774509621816-8c097e4f2d88?auto=format&fit=crop&w=1200&q=85", alt: "Intimate candlelit table setting", caption: "An intimate setting" },
+        { src: "https://images.unsplash.com/photo-1781184307914-00ea8c9b3f6f?auto=format&fit=crop&w=1200&q=85", alt: "Outdoor celebration table with floral details", caption: "Personal touches" },
+        { src: "https://images.unsplash.com/photo-1783579192602-7d8082f042a0?auto=format&fit=crop&w=1200&q=85", alt: "Soft pastel light across Dubai desert dunes", caption: "Desert at dusk" }
+      ]
+    },
+    camp: {
+      hero: "https://images.unsplash.com/photo-1763535375949-7055412bd678?auto=format&fit=crop&w=2200&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1648647954806-4cd47df0a3e5?auto=format&fit=crop&w=1200&q=85", alt: "Outdoor deck and dining furniture in Dubai desert reserve", caption: "Open-air dining" },
+        { src: "https://images.unsplash.com/photo-1767961054378-4092dbeb7c3b?auto=format&fit=crop&w=1200&q=85", alt: "Lantern-lit outdoor table setting", caption: "Warm evening light" },
+        { src: "https://images.unsplash.com/photo-1783579192602-7d8082f042a0?auto=format&fit=crop&w=1200&q=85", alt: "Expansive desert ridges at twilight", caption: "The desert beyond" }
+      ]
+    },
+    safari: {
+      hero: "https://images.unsplash.com/photo-1763535375949-7055412bd678?auto=format&fit=crop&w=2200&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1783579192602-7d8082f042a0?auto=format&fit=crop&w=1200&q=85", alt: "Layered sand dunes in the Dubai desert", caption: "The open dunes" },
+        { src: "https://images.unsplash.com/photo-1447601932606-2b63e2e64331?auto=format&fit=crop&w=1200&q=85", alt: "Golden desert light at sunset", caption: "Golden-hour drive" },
+        { src: "https://images.unsplash.com/photo-1648647954806-4cd47df0a3e5?auto=format&fit=crop&w=1200&q=85", alt: "Outdoor setting in Dubai Desert Conservation Reserve", caption: "A quiet desert pause" }
+      ]
+    },
+    balloon: {
+      hero: "https://images.unsplash.com/photo-1783579192602-7d8082f042a0?auto=format&fit=crop&w=2200&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1763535375949-7055412bd678?auto=format&fit=crop&w=1200&q=85", alt: "Sunrise tones across a desert horizon", caption: "First light" },
+        { src: "https://images.unsplash.com/photo-1447601932606-2b63e2e64331?auto=format&fit=crop&w=1200&q=85", alt: "Warm sun over desert sand", caption: "A wide-open horizon" },
+        { src: "https://images.unsplash.com/photo-1783579192602-7d8082f042a0?auto=format&fit=crop&w=1200&q=85", alt: "Pastel desert ridges at dawn", caption: "A new perspective" }
+      ]
+    }
+  };
+  const visualCategory = /proposal|romantic|birthday|anniversary|wedding|celebration|gala/i.test(slug) ? "romance"
+    : /dining|dinner|bbq/i.test(slug) ? "dining"
+    : /camp|stargazing|overnight/i.test(slug) ? "camp"
+    : /balloon|sunrise/i.test(slug) ? "balloon"
+    : /safari|camel|buggy|quad|dune|hummer|vip|family/i.test(slug) ? "safari"
+    : "";
+  const visualSet = visualCategory ? visualSets[visualCategory] : null;
+  if (visualSet && html.includes('class="experience-page"') && html.includes('class="ex-hero"')) {
+    const visualStyle = '<style id="pds-page-visuals">.experience-page .ex-hero:before{background-image:linear-gradient(90deg,rgba(12,9,7,.88),rgba(12,9,7,.48) 58%,rgba(12,9,7,.16)),url("' + visualSet.hero + '")!important;background-position:center 52%!important;background-size:cover!important}.pds-photo-gallery{padding:58px 0 20px;background:#f7f2e9}.pds-photo-gallery .pds-gallery-head{max-width:780px;margin:0 auto 24px;text-align:center}.pds-photo-gallery .pds-gallery-head span{font:800 10px Outfit,Arial,sans-serif;letter-spacing:.2em;color:#a47a42;text-transform:uppercase}.pds-photo-gallery .pds-gallery-head h2{font:400 clamp(30px,4vw,44px)/1.08 Georgia,serif;color:#241a12;margin:12px 0}.pds-photo-gallery .pds-gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}.pds-photo-gallery figure{position:relative;margin:0;min-height:245px;overflow:hidden;border-radius:5px;background:#21170f}.pds-photo-gallery figure:first-child{min-height:310px}.pds-photo-gallery img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;transition:transform .65s ease}.pds-photo-gallery figure:hover img{transform:scale(1.045)}.pds-photo-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;background:linear-gradient(transparent,#100d0be0);color:#fff8ed;font:400 18px Georgia,serif}@media(max-width:767px){.pds-photo-gallery{padding:36px 0 8px}.pds-photo-gallery .pds-gallery-grid{grid-template-columns:1fr 1fr;gap:9px}.pds-photo-gallery figure,.pds-photo-gallery figure:first-child{min-height:170px}.pds-photo-gallery figure:first-child{grid-column:1/-1;min-height:220px}.pds-photo-gallery figcaption{font-size:15px;padding:30px 11px 10px}}</style>';
+    const visualGallery = '<section class="pds-photo-gallery" aria-label="Experience photography"><div class="container"><div class="pds-gallery-head"><span>THE EXPERIENCE IN PICTURES</span><h2>See the details that make the evening.</h2></div><div class="pds-gallery-grid">' + visualSet.images.map(item => '<figure><img src="' + item.src + '" alt="' + item.alt + '" loading="lazy" decoding="async"><figcaption>' + item.caption + '</figcaption></figure>').join("") + '</div></div></section>';
+    html = html.replace(/<section class="ex-content">/i, visualGallery + '<section class="ex-content">');
+    html = html.replace(/<style id="pds-page-visuals">[\s\S]*?<\/style>/i, "");
+    html = visualStyle + html;
+  }
   const scripts: { src?: string; code?: string }[] = [];
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_all, attrs, code) => {
     const src = (attrs.match(/src=["']([^"']+)["']/i) || [])[1];
