@@ -277,3 +277,32 @@ body .redesign-home .adventure-card-meta {
     bottom: 17px !important;
   }
 }
+
+
+/* Site-wide heading palette: deep forest green with warm champagne-gold emphasis. */
+body :is(h1,h2,h3,h4,h5,h6,
+  .section-title,.page-title,.hero-title,.lux-title,
+  .redesign-heading,.inner-title,.heading-title) {
+  color: #20372f !important;
+}
+body :is(h1,h2,h3,h4,h5,h6,
+  .section-title,.page-title,.hero-title,.lux-title,
+  .redesign-heading,.inner-title,.heading-title) :is(em,strong,span),
+body :is(h1,h2,h3,h4,h5,h6,
+  .section-title,.page-title,.hero-title,.lux-title,
+  .redesign-heading,.inner-title,.heading-title) > em {
+  color: #c9a36b !important;
+}
+/* Keep text legible over photography and dark hero backgrounds. */
+body .dinner-hero-content :is(h1,h2,h3,h4,h5,h6) {
+  color: #fff !important;
+}
+body .dinner-hero-content :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
+  color: #c9a36b !important;
+}
+body :is(.dark-section,.dark-bg,.footer,.site-footer,.mega) :is(h1,h2,h3,h4,h5,h6) {
+  color: #fff !important;
+}
+body :is(.dark-section,.dark-bg,.footer,.site-footer,.mega) :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
+  color: #c9a36b !important;
+}
