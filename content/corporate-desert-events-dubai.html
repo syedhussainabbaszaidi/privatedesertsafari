@@ -92,6 +92,37 @@
 @media(max-width:900px){.corporate-page .corp-hero{min-height:690px}.corporate-page .corp-section-head{grid-template-columns:1fr;gap:22px}.corporate-page .corp-event-card,.corporate-page .corp-event-card:nth-child(n){grid-column:span 6;min-height:370px}.corporate-page .corp-editorial-grid{grid-template-columns:1fr}.corporate-page .corp-editorial-photo{min-height:400px}.corporate-page .corp-steps{grid-template-columns:repeat(2,1fr);row-gap:28px}.corporate-page .corp-step:nth-child(3){padding-left:0}.corporate-page .corp-faq-grid{grid-template-columns:1fr;gap:25px}}
 @media(max-width:600px){.corporate-page .corp-wrap{width:calc(100% - 34px)}.corporate-page .corp-hero{min-height:690px;padding:145px 0 62px;background-position:58% center}.corporate-page .corp-hero h1{font-size:clamp(48px,13vw,66px)}.corporate-page .corp-hero p{font-size:14px;line-height:1.8}.corporate-page .corp-actions{display:grid}.corporate-page .corp-btn{width:100%}.corporate-page .corp-proof-grid{grid-template-columns:1fr}.corporate-page .corp-proof-item{min-height:76px;padding:15px 5px;border-left:0!important;border-right:0;border-bottom:1px solid #ffffff25}.corporate-page .corp-proof-item b{width:40px;font-size:25px}.corporate-page .corp-section,.corporate-page .corp-planning,.corporate-page .corp-faq{padding:74px 0}.corporate-page .corp-section-head{margin-bottom:32px}.corporate-page .corp-event-grid{grid-template-columns:1fr;gap:12px}.corporate-page .corp-event-card,.corporate-page .corp-event-card:nth-child(n){grid-column:1/-1;min-height:340px}.corporate-page .corp-event-copy{inset:auto 22px 22px}.corporate-page .corp-event-copy h3{font-size:31px}.corporate-page .corp-editorial{padding-bottom:74px}.corporate-page .corp-editorial-photo{min-height:300px}.corporate-page .corp-editorial-copy{padding:38px 24px}.corporate-page .corp-editorial-copy h2{font-size:43px}.corporate-page .corp-list{grid-template-columns:1fr;gap:12px}.corporate-page .corp-steps{grid-template-columns:1fr 1fr;gap:22px 12px}.corporate-page .corp-step,.corporate-page .corp-step:not(:first-child){min-height:0;padding:18px 10px 10px 0;border-right:0;border-top:1px solid #c9cfc4}.corporate-page .corp-step h3{font-size:21px}.corporate-page .corp-step p{font-size:11px}.corporate-page .corp-final{padding:78px 0}.corporate-page .corp-final h2{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.corporate-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Contrast and theme-isolation QA: prevent inherited green heading panels. */
+.corporate-page h1,.corporate-page h2,.corporate-page h3{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none;
+}
+.corporate-page .corp-hero h1,
+.corporate-page .corp-hero h2,
+.corporate-page .corp-hero h3,
+.corporate-page .corp-proof h1,
+.corporate-page .corp-proof h2,
+.corporate-page .corp-proof h3,
+.corporate-page .corp-editorial-grid h1,
+.corporate-page .corp-editorial-grid h2,
+.corporate-page .corp-editorial-grid h3,
+.corporate-page .corp-final h1,
+.corporate-page .corp-final h2,
+.corporate-page .corp-final h3{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff;
+}
+.corporate-page .corp-hero h1 em{color:#d8bd94!important;-webkit-text-fill-color:#d8bd94}
+.corporate-page .corp-section-head h2,
+.corporate-page .corp-heading,
+.corporate-page .corp-faq h2{
+  color:var(--forest)!important;
+  -webkit-text-fill-color:var(--forest);
+}
+
 </style>
 </head>
 <body>
