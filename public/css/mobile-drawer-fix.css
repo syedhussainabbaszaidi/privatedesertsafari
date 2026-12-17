@@ -360,3 +360,51 @@ body :is(.dark-section,.dark-bg,.site-f,.cta-band,.ds-steps,.ds-step,.ds-bottom,
 body :is(.dark-section,.dark-bg,.site-f,.cta-band,.ds-steps,.ds-step,.ds-bottom,.qb-band,.qb-row,.qb-gal-sub,.fcta) :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
   color: #fff !important;
 }
+
+
+/* Final contrast pass: the premium-brand stylesheet was setting dark-section
+   paragraph copy to muted brown and the global heading palette to forest green.
+   Restore readable light text across dark sections on home and all inner pages. */
+body :is(
+  .sec.dark,
+  .sec.dark .container,
+  .cta-band,
+  .site-f,
+  .qb-band,
+  .ds-steps,
+  .ds-bottom,
+  .redesign-gallery,
+  .redesign-romance,
+  .redesign-adventure,
+  .lux-adventure,
+  .lux-final-cta,
+  .ex-related,
+  .pds-page-root .cta-band,
+  .pds-page-root .site-f,
+  .trust-slider-home
+) :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.hero-title,.lux-title,.redesign-heading,.inner-title,.heading-title) {
+  color: #fff !important;
+}
+body :is(
+  .sec.dark,
+  .cta-band,
+  .site-f,
+  .qb-band,
+  .ds-steps,
+  .ds-bottom,
+  .redesign-gallery,
+  .redesign-romance,
+  .redesign-adventure,
+  .lux-adventure,
+  .lux-final-cta,
+  .ex-related,
+  .pds-page-root .cta-band,
+  .pds-page-root .site-f,
+  .trust-slider-home
+) :is(p,li,.ds-step p,.qb-row p,.redesign-gallery-head > p,.redesign-heading-row > p,.redesign-events-head > p,.redesign-editorial-copy,.fmain p,.fbot) {
+  color: #f2eee8 !important;
+}
+body .sec.dark :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span),
+body :is(.cta-band,.site-f,.qb-band,.ds-steps,.ds-bottom,.redesign-gallery,.redesign-romance,.redesign-adventure,.lux-adventure,.lux-final-cta,.ex-related,.pds-page-root .cta-band,.pds-page-root .site-f) :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
+  color: #fff !important;
+}
