@@ -7,7 +7,7 @@
   var mobile=window.matchMedia('(max-width: 767px)').matches;
   if(typeof Swiper!=='undefined'){
    var dinnerHero=document.querySelector('.dinner-hero-swiper');
-   if(dinnerHero)new Swiper(dinnerHero,{loop:true,speed:1000,autoplay:{delay:5600,disableOnInteraction:false,pauseOnMouseEnter:true},effect:'fade',fadeEffect:{crossFade:true},keyboard:{enabled:true},pagination:{el:'.dinner-hero-pagination',clickable:true},navigation:{nextEl:'.dinner-hero-next',prevEl:'.dinner-hero-prev'}});
+   if(dinnerHero)new Swiper(dinnerHero,{loop:true,speed:1000,autoplay:{delay:5600,disableOnInteraction:false,pauseOnMouseEnter:true},effect:'fade',fadeEffect:{crossFade:true},keyboard:{enabled:true},navigation:{nextEl:'.dinner-hero-next',prevEl:'.dinner-hero-prev'}});
    var feature=document.querySelector('.lux-feature-swiper');
    if(feature)new Swiper(feature,{slidesPerView:1.08,spaceBetween:14,speed:850,grabCursor:true,watchOverflow:true,keyboard:{enabled:true},pagination:{el:'.lux-feature-pagination',clickable:true},navigation:{nextEl:'.lux-feature-swiper .lux-swiper-next',prevEl:'.lux-feature-swiper .lux-swiper-prev'},breakpoints:{576:{slidesPerView:2,spaceBetween:18},992:{slidesPerView:3,spaceBetween:22}}});
   }
