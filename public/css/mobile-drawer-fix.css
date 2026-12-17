@@ -30,3 +30,20 @@ body .site-h .brand img {
   body .site-h .dnav > a,
   body .site-h .mbtn { font-size: 13px !important; }
 }
+
+/* Final header refinements: hide the contact strip, keep nav labels white,
+   and remove the separate header backdrop/shadow when scrolling. */
+body .topbar { display: none !important; }
+body .site-h,
+body .site-h.scrolled {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+body .site-h .dnav > a,
+body .site-h .mbtn,
+body .site-h .dnav > a:hover,
+body .site-h .dnav > a.active,
+body .site-h .mbtn:hover {
+  color: #fff !important;
+}
