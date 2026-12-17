@@ -348,3 +348,15 @@ body .redesign-home .dinner-hero-controls button {
   width: 46px !important;
   height: 46px !important;
 }
+
+
+/* Contrast correction: all copy on dark/forest sections must stay white and readable. */
+body :is(.dark-section,.dark-bg,.site-f,.cta-band,.ds-steps,.ds-step,.ds-bottom,.qb-band,.qb-row,.qb-gal-sub,.fcta,.dcat-label,.dtour-card) :is(h1,h2,h3,h4,h5,h6,p,li,a,span,strong,em,small,label,div) {
+  color: #fff !important;
+}
+body :is(.dark-section,.dark-bg,.site-f,.cta-band,.ds-steps,.ds-step,.ds-bottom,.qb-band,.qb-row,.qb-gal-sub,.fcta) :is(h1,h2,h3,h4,h5,h6) {
+  color: #fff !important;
+}
+body :is(.dark-section,.dark-bg,.site-f,.cta-band,.ds-steps,.ds-step,.ds-bottom,.qb-band,.qb-row,.qb-gal-sub,.fcta) :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
+  color: #fff !important;
+}
