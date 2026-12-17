@@ -1,0 +1,19 @@
+/* Unified Private Desert Safari experience system */
+:root{--pds-ink:#17120d;--pds-espresso:#21180f;--pds-paper:#f7f3eb;--pds-sand:#eee4d4;--pds-gold:#c49a5a;--pds-champagne:#ead4aa;--pds-muted:#756957;--pds-line:#d9cbb5;--pds-ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:"Outfit",system-ui,sans-serif!important;color:var(--pds-ink);font-style:normal!important;overflow-x:clip}
+*,*::before,*::after{font-style:normal!important}
+img{max-width:100%;height:auto}
+:where(.site-h,.site-f,.experience-page,.redesign-home,.lux-hero,.lux-section) :where(h1,h2,h3,h4){letter-spacing:-.025em}
+:where(.experience-page,.redesign-home,.lux-section) :where(h1,h2){text-wrap:balance}
+:where(.experience-page,.redesign-home) :where(p,li){line-height:1.75}
+:where(.experience-page,.redesign-home) :where(a,button){transition:color .25s var(--pds-ease),background-color .25s var(--pds-ease),border-color .25s var(--pds-ease),transform .25s var(--pds-ease)}
+:where(.experience-page,.redesign-home) :where(.ex-actions a,.lux-btn,.btn-gold,.btn-ink,.btn-outline-light-lux){border-radius:3px!important;min-height:48px;letter-spacing:.045em}
+:where(.experience-page,.redesign-home) :where(.ex-related-card,.lux-feature,.redesign-event-card){border-radius:2px!important}
+:where(.experience-page,.redesign-home) :where(.ex-related-card img,.lux-feature img,.redesign-event-card img){will-change:transform}
+.site-h{z-index:1200!important}
+.site-h .dnav a:focus-visible,.site-h button:focus-visible,.drawer a:focus-visible,.drawer button:focus-visible{outline:2px solid var(--pds-champagne);outline-offset:4px}
+.drawer{overscroll-behavior:contain}
+.pds-motion-ready .pds-reveal{visibility:visible}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:767px){.experience-page .ex-hero{min-height:590px!important;padding:145px 0 55px!important}.experience-page .ex-hero h1{font-size:clamp(38px,11vw,56px)!important}.experience-page .ex-actions{display:flex;flex-wrap:wrap;gap:10px}.experience-page .ex-actions a{flex:1 1 180px;text-align:center}.experience-page .pds-photo-gallery .pds-gallery-grid{grid-template-columns:1fr 1fr!important}.experience-page .pds-photo-gallery figure:first-child{grid-column:1/-1;min-height:250px}.experience-page .pds-photo-gallery figure{min-height:170px}.lux-feature-grid,.lux-occasion-grid,.lux-steps{grid-template-columns:1fr!important}}

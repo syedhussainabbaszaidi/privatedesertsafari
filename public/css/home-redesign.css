@@ -1,0 +1,259 @@
+/* Homepage redesign — editorial luxury system. Scoped to homepage to protect inner pages. */
+.redesign-home{--rh-ink:#17110c;--rh-ink2:#24190f;--rh-gold:#c9a36b;--rh-champagne:#ead4aa;--rh-paper:#f7f2e9;--rh-cream:#eee5d7;--rh-muted:#716453;background:var(--rh-paper);color:var(--rh-ink);overflow:hidden}
+.redesign-home .section-pad{padding:clamp(72px,8vw,124px) 0!important}
+.redesign-home h2{font-family:Georgia,'Times New Roman',serif!important;font-weight:400!important;letter-spacing:-.045em!important;font-size:clamp(38px,5.2vw,68px)!important;line-height:1.02!important;color:inherit!important;margin:17px 0 20px!important}
+.redesign-home h2 em,.redesign-home .redesign-hero h1 em{font-style:italic;color:var(--rh-gold)!important}
+.redesign-home p{line-height:1.85}
+.redesign-home .lux-overline,.redesign-home .lux-eyebrow{font-size:10px!important;letter-spacing:.22em!important;font-weight:750!important}
+.redesign-home .lux-overline{color:#9a7441!important}
+.redesign-hero{min-height:min(920px,100svh)!important;min-height:max(760px,100svh)!important;padding:190px 0 44px!important;align-items:center!important;background:#140f0b!important}
+.redesign-hero .lux-hero-bg{background-image:linear-gradient(90deg,rgba(15,11,8,.91) 0%,rgba(15,11,8,.68) 48%,rgba(15,11,8,.16) 100%),linear-gradient(0deg,rgba(15,11,8,.66),transparent 42%),url('/privatedesertsafari/assets/images/tours/vip-desert-safari.webp')!important;background-position:center 48%!important;background-size:cover!important;transform:scale(1.01)}
+.redesign-hero:after{display:none!important}
+.redesign-hero .lux-hero-inner{max-width:1320px}
+.redesign-hero .lux-eyebrow{color:#ead4aa!important;margin-bottom:32px}
+.redesign-hero .lux-eyebrow span{background:#d7b77f!important}
+.redesign-hero-copy{max-width:920px}
+.redesign-hero h1{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(54px,7.6vw,104px)!important;font-weight:400!important;line-height:.98!important;letter-spacing:-.055em!important;max-width:950px!important;color:#fff9ef!important;margin:0 0 26px!important}
+.redesign-hero h1 em{color:#e8c98f!important}
+.redesign-hero .lux-lead{font-size:clamp(15px,1.45vw,19px)!important;line-height:1.8!important;max-width:650px!important;color:#e6dac8!important}
+.redesign-hero .lux-actions{margin-top:32px!important;gap:14px!important}
+.redesign-home .lux-btn{min-height:52px;padding:15px 23px!important;border-radius:2px!important;font-size:10px!important;letter-spacing:.12em!important;font-weight:750!important}
+.redesign-home .lux-btn-gold{background:#d4b27b!important;border:1px solid #e7d0a4!important;color:#21170e!important;box-shadow:none!important}
+.redesign-home .lux-btn-gold:hover{background:#ead4aa!important;color:#21170e!important}
+.redesign-home .lux-btn-outline{border:1px solid #e9d7b5!important;background:#ffffff0a!important;color:#fff8ed!important}
+.redesign-home .lux-btn-dark{background:#21170f!important;color:#fff7e9!important;border:1px solid #21170f!important}
+.redesign-home .lux-btn-dark:hover{background:#3a291a!important;color:#fff!important}
+.redesign-hero .redesign-hero-caption{display:flex;flex-wrap:wrap;gap:32px;margin-top:clamp(70px,11vh,128px);padding-top:20px;border-top:1px solid #ead4aa50;color:#e8d9c3;font-size:9px;letter-spacing:.17em}
+.redesign-scroll{position:absolute;right:22px;bottom:48px;display:flex;align-items:center;gap:12px;color:#e7d6bb!important;text-decoration:none;font-size:8px;letter-spacing:.2em;writing-mode:vertical-rl}
+.redesign-scroll span{display:block;width:1px;height:54px;background:#d4b27b}
+.redesign-intro{background:#f7f2e9!important}
+.redesign-heading-row,.redesign-events-head,.redesign-gallery-head{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:clamp(30px,7vw,100px);margin-bottom:50px}
+.redesign-heading-row h2,.redesign-events-head h2,.redesign-gallery-head h2{margin-bottom:0!important}
+.redesign-heading-row>p,.redesign-events-head>p,.redesign-gallery-head>p{max-width:460px;color:#766958!important;font-size:15px;margin:0 0 5px}
+.redesign-experiences{overflow:visible!important}
+.redesign-experiences .swiper-wrapper{align-items:stretch}
+.redesign-experiences .swiper-slide{height:auto}
+.redesign-home .lux-feature{min-height:510px!important;height:100%;padding:30px!important;border-radius:0!important;box-shadow:none!important}
+.redesign-home .lux-feature:before{background:linear-gradient(0deg,rgba(15,10,7,.94),rgba(15,10,7,.18) 66%,rgba(15,10,7,.04))!important}
+.redesign-home .lux-feature img{filter:saturate(.82);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .7s}
+.redesign-home .lux-feature:hover img{transform:scale(1.06);filter:saturate(1)}
+.redesign-home .lux-feature>span{font-size:9px!important;letter-spacing:.18em!important;color:#e9ce9b!important}
+.redesign-home .lux-feature strong{font:400 31px/1.12 Georgia,serif!important;letter-spacing:-.03em!important}
+.redesign-home .lux-feature small{font-size:12px!important;line-height:1.7!important;color:#eee3d3!important}
+.redesign-home .lux-feature>b{font-size:9px!important;letter-spacing:.14em!important}
+.redesign-home .lux-swiper-controls{display:flex;align-items:center;justify-content:space-between;margin-top:25px}
+.redesign-home .lux-swiper-controls .swiper-pagination{position:static;width:auto;text-align:left}
+.redesign-home .lux-swiper-controls .swiper-pagination-bullet{width:24px;height:2px;border-radius:0;background:#bba98d;opacity:.55}
+.redesign-home .lux-swiper-controls .swiper-pagination-bullet-active{background:#8b6537;opacity:1}
+.redesign-home .lux-swiper-arrows{display:flex;gap:9px}
+.redesign-home .lux-swiper-arrows button{width:46px;height:46px;border:1px solid #cdbb9e;background:transparent;color:#5b4932;border-radius:50%;transition:all .25s}
+.redesign-home .lux-swiper-arrows button:hover{background:#21170f;color:#fff;border-color:#21170f}
+.redesign-dining{background:#eee5d7!important}
+.redesign-editorial{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(45px,8vw,120px)}
+.redesign-editorial-image{position:relative;min-height:630px;overflow:hidden}
+.redesign-editorial-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.redesign-editorial-image:after{content:"";position:absolute;inset:18px;border:1px solid #fff9e080;pointer-events:none}
+.redesign-editorial-image>span{position:absolute;left:32px;bottom:32px;color:#fff6e6;font-size:9px;letter-spacing:.2em;z-index:1}
+.redesign-editorial-copy{max-width:560px}
+.redesign-editorial-copy h2{margin:18px 0 24px!important}
+.redesign-editorial-copy h2 em{color:#9d7543!important}
+.redesign-editorial-copy>p{font-size:15px;color:#6e6253;margin-bottom:24px}
+.redesign-editorial-copy ul{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+.redesign-editorial-copy li{font-size:12px;color:#4c4031;padding-left:18px;position:relative}
+.redesign-editorial-copy li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:#a77d45}
+.redesign-editorial-copy .lux-btn-dark{display:inline-flex}
+.redesign-romance{background:#18120d!important;color:#fff7e9!important}
+.redesign-romance-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(45px,8vw,120px);align-items:center}
+.redesign-romance-copy h2{color:#fff8ed!important}
+.redesign-romance-copy h2 em{color:#d6b57e!important}
+.redesign-romance-copy>p{color:#d1c3b0!important;max-width:510px}
+.redesign-romance-links{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:30px 0}
+.redesign-romance-links a{padding:14px 0;border-top:1px solid #ffffff28;color:#f0e4d1!important;text-decoration:none;font-size:12px}
+.redesign-romance-links a i{float:right;color:#d4b27b}
+.redesign-romance-visual{position:relative;min-height:640px}
+.redesign-romance-visual img{position:absolute;object-fit:cover}
+.redesign-romance-visual .romance-main{inset:0 9% 8% 0;width:82%;height:88%}
+.redesign-romance-visual .romance-detail{right:0;bottom:0;width:43%;height:42%;border:9px solid #18120d}
+.romance-stamp{position:absolute;right:0;top:9%;width:116px;height:116px;border:1px solid #d6b57e;border-radius:50%;display:grid;place-content:center;text-align:center;color:#ead4aa;font:italic 17px/1.2 Georgia,serif;transform:rotate(10deg)}
+.redesign-events{background:#f7f2e9!important}
+.redesign-events-head{margin-bottom:42px}
+.redesign-event-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+.redesign-event-card{position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:27px;text-decoration:none!important;color:#fff!important;background:#21170f}
+.redesign-event-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100b08e8 0%,#100b0830 65%,#100b0810);z-index:1}
+.redesign-event-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.redesign-event-card:hover img{transform:scale(1.06)}
+.redesign-event-card>span,.redesign-event-card>strong,.redesign-event-card>i{position:relative;z-index:2}
+.redesign-event-card>span{font-size:9px;letter-spacing:.18em;color:#e7c98f}
+.redesign-event-card>strong{font:400 27px/1.1 Georgia,serif;margin-top:10px;max-width:260px}
+.redesign-event-card>i{position:absolute;right:24px;bottom:28px;color:#ead4aa}
+.redesign-event-footer{display:flex;justify-content:space-between;align-items:center;padding-top:22px;color:#796b59;font-size:11px}
+.redesign-event-footer a{color:#8b6636;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.redesign-difference{background:#eee5d7!important}
+.redesign-benefits{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #cbb99d;border-bottom:1px solid #cbb99d}
+.redesign-benefits article{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:28px 20px 28px 0;border-right:1px solid #cbb99d}
+.redesign-benefits article+article{padding-left:20px}
+.redesign-benefits article:last-child{border-right:0}
+.redesign-benefits article>span{font-size:9px;color:#9a7441;letter-spacing:.1em}
+.redesign-benefits article i{font-size:18px;color:#9a7441;margin-bottom:17px}
+.redesign-benefits h3{font:400 22px/1.2 Georgia,serif!important;color:#2b2117!important;margin:0 0 10px}
+.redesign-benefits p{font-size:12px;color:#776a58;margin:0}
+.redesign-gallery{background:#17110c!important;color:#fff7e9!important}
+.redesign-gallery-head h2{color:#fff7e9!important}
+.redesign-gallery-head h2 em{color:#d7b77f!important}
+.redesign-gallery-head>p{color:#d3c4b0!important}
+.redesign-gallery-head .lux-overline{color:#d7b77f!important}
+.redesign-gallery-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:230px 230px;gap:12px}
+.redesign-gallery-grid figure{position:relative;margin:0;overflow:hidden;background:#2b2118}
+.redesign-gallery-grid .gallery-tall{grid-row:span 2}
+.redesign-gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.redesign-gallery-grid figure:hover img{transform:scale(1.05)}
+.redesign-gallery-grid figure:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#100b08a8)}
+.redesign-gallery-grid figcaption{position:absolute;z-index:1;bottom:18px;left:20px;color:#fff4e2;font:italic 19px Georgia,serif}
+.redesign-process{background:#f7f2e9!important}
+.redesign-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #cdbb9e}
+.redesign-steps article{padding:26px 24px 24px 0;border-right:1px solid #cdbb9e}
+.redesign-steps article+article{padding-left:24px}
+.redesign-steps article:last-child{border-right:0}
+.redesign-steps article>span{font-size:10px;letter-spacing:.16em;color:#a17a45}
+.redesign-steps h3{font:400 24px/1.15 Georgia,serif!important;color:#2b2117!important;margin:26px 0 12px}
+.redesign-steps p{font-size:12px;color:#746756;margin:0}
+.redesign-process-cta{margin-top:30px}
+.redesign-adventure{background:#17110c!important}
+.redesign-adventure .lux-adventure-copy h2 em{color:#d7b77f!important}
+.redesign-faq{background:#eee5d7!important}
+.redesign-faq .lux-faq-list{max-width:920px;margin:0 auto;border-top:1px solid #c9b89d}
+.redesign-faq details{border-bottom:1px solid #c9b89d;padding:0!important;background:transparent!important}
+.redesign-faq summary{padding:22px 42px 22px 0!important;font:400 21px/1.3 Georgia,serif!important;color:#2a2016!important;cursor:pointer;list-style:none;position:relative}
+.redesign-faq summary::-webkit-details-marker{display:none}
+.redesign-faq summary:after{content:"+";position:absolute;right:4px;top:18px;color:#9b7541;font:300 25px Georgia,serif}
+.redesign-faq details[open] summary:after{content:"−"}
+.redesign-faq details p{padding:0 50px 22px 0;margin:0;color:#6e6253!important;font-size:13px}
+.redesign-final{background:linear-gradient(90deg,#17110cf2,#17110cbd),url('/privatedesertsafari/assets/images/tours/overnight-desert-safari.webp') center 45%/cover!important;padding:clamp(78px,9vw,130px) 0!important;text-align:center}
+.redesign-final .container{max-width:950px}
+.redesign-final h2{color:#fff8ed!important;font-size:clamp(42px,6vw,76px)!important}
+.redesign-final h2 em{color:#e4c58e!important}
+.redesign-final p{color:#e0d2be!important;max-width:620px;margin:0 auto}
+.redesign-final .lux-actions{justify-content:center;margin-top:28px}
+@media(max-width:991px){
+ .redesign-hero{min-height:850px!important;padding:170px 0 50px!important}
+ .redesign-hero .lux-hero-bg{background-position:60% center!important}
+ .redesign-heading-row,.redesign-events-head,.redesign-gallery-head{grid-template-columns:1fr;gap:18px;margin-bottom:34px}
+ .redesign-editorial,.redesign-romance-grid{grid-template-columns:1fr;gap:42px}
+ .redesign-editorial-image{min-height:520px}
+ .redesign-romance-visual{min-height:580px}
+ .redesign-event-grid{grid-template-columns:1fr 1fr}
+ .redesign-event-card.event-large{grid-column:span 2;min-height:460px}
+ .redesign-benefits{grid-template-columns:1fr 1fr}
+ .redesign-benefits article:nth-child(2){border-right:0}
+ .redesign-benefits article:nth-child(3){border-top:1px solid #cbb99d}
+ .redesign-benefits article:nth-child(4){border-top:1px solid #cbb99d}
+ .redesign-steps{grid-template-columns:1fr 1fr}
+ .redesign-steps article:nth-child(2){border-right:0}
+ .redesign-steps article:nth-child(3){border-top:1px solid #cdbb9e}
+ .redesign-steps article:nth-child(4){border-top:1px solid #cdbb9e}
+}
+@media(max-width:575px){
+ .redesign-home .section-pad{padding:64px 0!important}
+ .redesign-hero{min-height:850px!important;padding:145px 0 42px!important}
+ .redesign-hero .lux-hero-bg{background-image:linear-gradient(90deg,#100b08df,#100b087a 100%),linear-gradient(0deg,#100b08aa,transparent 55%),url('/privatedesertsafari/assets/images/tours/vip-desert-safari.webp')!important;background-position:62% center!important}
+ .redesign-hero .lux-eyebrow{font-size:8px!important;letter-spacing:.15em!important;margin-bottom:24px}
+ .redesign-hero h1{font-size:clamp(45px,12vw,62px)!important;line-height:1.01!important}
+ .redesign-hero .lux-lead{font-size:14px!important}
+ .redesign-hero .lux-actions{display:grid;grid-template-columns:1fr;max-width:330px}
+ .redesign-hero .lux-btn{justify-content:center}
+ .redesign-hero-caption{gap:10px 16px!important;font-size:7px!important;margin-top:64px!important}
+ .redesign-scroll{display:none}
+ .redesign-home h2{font-size:42px!important}
+ .redesign-heading-row,.redesign-events-head,.redesign-gallery-head{margin-bottom:28px}
+ .redesign-home .lux-feature{min-height:440px!important}
+ .redesign-editorial-image{min-height:420px}
+ .redesign-editorial-copy ul{grid-template-columns:1fr}
+ .redesign-romance-visual{min-height:430px}
+ .redesign-romance-links{grid-template-columns:1fr}
+ .redesign-romance-copy .lux-btn{width:100%;justify-content:center}
+ .redesign-event-grid{grid-template-columns:1fr}
+ .redesign-event-card,.redesign-event-card.event-large{grid-column:auto;min-height:380px}
+ .redesign-event-footer{align-items:flex-start;gap:16px;flex-direction:column}
+ .redesign-benefits{grid-template-columns:1fr}
+ .redesign-benefits article,.redesign-benefits article+article{padding:22px 0;border-right:0;border-top:1px solid #cbb99d}
+ .redesign-benefits article:first-child{border-top:0}
+ .redesign-gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 160px 160px}
+ .redesign-gallery-grid .gallery-tall{grid-row:span 2}
+ .redesign-gallery-grid figure:last-child{grid-column:span 2}
+ .redesign-steps{grid-template-columns:1fr}
+ .redesign-steps article,.redesign-steps article+article{padding:22px 0;border-right:0;border-top:1px solid #cdbb9e}
+ .redesign-steps article:first-child{border-top:0}
+ .redesign-final .lux-actions{display:grid;grid-template-columns:1fr}
+ .redesign-final .lux-btn{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.redesign-home *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Adventure section — a distinct, high-energy editorial chapter on the homepage. */
+.redesign-adventure-section{--ra-ink:#17110c;--ra-gold:#d7b77f;--ra-paper:#f7f2e9;background:var(--ra-ink);color:#fff8ed;overflow:hidden;padding:0 0 clamp(68px,8vw,112px)}
+.redesign-adventure-top{position:relative;padding:clamp(74px,8vw,118px) 0 70px;background:radial-gradient(ellipse at 82% 42%,#5a4028 0%,#2a1e14 31%,#17110c 72%)}
+.redesign-adventure-intro{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(42px,7vw,100px);align-items:center}
+.redesign-adventure-copy{position:relative;z-index:2;padding:12px 0}
+.redesign-adventure-kicker{display:flex;align-items:center;gap:11px;color:#d9c5a4;font-size:9px;font-weight:750;letter-spacing:.2em}
+.redesign-adventure-kicker i{width:25px;height:1px;background:var(--ra-gold)}
+.redesign-adventure-copy h2{font:400 clamp(48px,5.5vw,76px)/.99 Georgia,'Times New Roman',serif!important;letter-spacing:-.055em!important;color:#fff8ed!important;margin:28px 0 22px!important}
+.redesign-adventure-copy h2 em{font-style:italic;color:var(--ra-gold)!important}
+.redesign-adventure-copy>p{max-width:410px;color:#cfc0ad;font-size:14px;line-height:1.9;margin:0 0 29px}
+.redesign-adventure-cta{display:inline-flex;align-items:center;gap:22px;padding:16px 20px;border:1px solid #d7b77f;color:#f2dfbd!important;text-decoration:none!important;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:background .25s,color .25s}
+.redesign-adventure-cta:hover{background:#d7b77f;color:#1b140e!important}
+.redesign-adventure-cta i{font-size:12px}
+.redesign-adventure-note{display:flex;align-items:center;gap:12px;margin-top:clamp(50px,7vw,86px);font-size:8px;letter-spacing:.17em;color:#9e907e}
+.redesign-adventure-note>span:first-child{color:#d7b77f}
+.redesign-adventure-note .note-line{height:1px;width:34px;background:#77634a}
+.redesign-adventure-feature{position:relative;display:block;min-height:clamp(480px,48vw,650px);overflow:hidden;color:#fff!important;text-decoration:none!important;background:#302216}
+.redesign-adventure-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.redesign-adventure-feature:hover>img{transform:scale(1.055)}
+.redesign-feature-shade{position:absolute;inset:0;background:linear-gradient(0deg,#100b08d9 0%,#100b0820 48%,#100b0830 100%),linear-gradient(90deg,#100b0830,transparent 55%)}
+.redesign-feature-label{position:absolute;top:28px;left:30px;padding:10px 13px;border:1px solid #fff8ed80;background:#17110c55;color:#fff5e4;font-size:8px;letter-spacing:.18em}
+.redesign-feature-title{position:absolute;left:34px;bottom:92px;font:italic clamp(42px,5vw,66px)/1 Georgia,serif;letter-spacing:-.04em}
+.redesign-feature-link{position:absolute;left:36px;bottom:43px;color:#f0d7a9;font-size:8px;font-weight:800;letter-spacing:.16em}
+.redesign-feature-link i{margin-left:10px}
+.redesign-feature-index{position:absolute;right:27px;bottom:43px;display:flex;align-items:center;gap:9px;color:#e5d4bd;font-size:9px;letter-spacing:.15em}
+.redesign-feature-index i{width:36px;height:1px;background:#d7b77f}
+.redesign-adventure-bottom{padding-top:0}
+.redesign-adventure-bottom-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 18px;border-bottom:1px solid #ffffff30}
+.redesign-adventure-bottom-heading>span{color:#d7b77f;font-size:9px;font-weight:800;letter-spacing:.19em}
+.redesign-adventure-bottom-heading>p{margin:0;color:#c6b7a3;font:italic 17px Georgia,serif}
+.redesign-adventure-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:22px}
+.redesign-adventure-card{position:relative;display:grid;grid-template-columns:112px 1fr 28px;grid-template-rows:auto auto;column-gap:17px;align-items:center;min-height:112px;padding:12px;border:1px solid #ffffff25;color:#fff8ed!important;text-decoration:none!important;transition:border-color .3s,background .3s}
+.redesign-adventure-card:hover{border-color:#d7b77f;background:#ffffff08}
+.adventure-card-image{grid-row:1/3;display:block;width:112px;height:86px;overflow:hidden}
+.adventure-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.redesign-adventure-card:hover img{transform:scale(1.08)}
+.adventure-card-meta{align-self:end;color:#c7a878;font-size:8px;letter-spacing:.15em}
+.redesign-adventure-card strong{align-self:start;margin-top:6px;font:400 19px/1.15 Georgia,serif}
+.adventure-card-arrow{grid-column:3;grid-row:1/3;justify-self:end;color:#d7b77f;font-size:12px}
+@media(max-width:991px){
+ .redesign-adventure-intro{grid-template-columns:1fr;gap:35px}
+ .redesign-adventure-copy{max-width:650px}
+ .redesign-adventure-copy h2 br{display:none}
+ .redesign-adventure-note{margin-top:34px}
+ .redesign-adventure-feature{min-height:540px}
+ .redesign-adventure-cards{grid-template-columns:1fr}
+ .redesign-adventure-card{grid-template-columns:130px 1fr 28px;min-height:126px}
+ .adventure-card-image{width:130px;height:100px}
+}
+@media(max-width:575px){
+ .redesign-adventure-section{padding-bottom:65px}
+ .redesign-adventure-top{padding:68px 0 48px}
+ .redesign-adventure-intro{gap:28px}
+ .redesign-adventure-copy h2{font-size:48px!important;margin:22px 0 18px!important}
+ .redesign-adventure-copy>p{font-size:13px}
+ .redesign-adventure-note{font-size:7px;gap:8px;margin-top:28px}
+ .redesign-adventure-feature{min-height:420px}
+ .redesign-feature-label{top:17px;left:17px;font-size:7px}
+ .redesign-feature-title{left:20px;bottom:77px;font-size:43px}
+ .redesign-feature-link{left:21px;bottom:35px;font-size:7px}
+ .redesign-feature-index{right:16px;bottom:35px;font-size:8px}
+ .redesign-adventure-bottom-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .redesign-adventure-bottom-heading>p{font-size:15px}
+ .redesign-adventure-cards{gap:10px;padding-top:15px}
+ .redesign-adventure-card{grid-template-columns:96px 1fr 20px;min-height:100px;column-gap:12px;padding:9px}
+ .adventure-card-image{width:96px;height:78px}
+ .redesign-adventure-card strong{font-size:17px}
+ .adventure-card-meta{font-size:7px}
+}
