@@ -308,18 +308,41 @@ body :is(.dark-section,.dark-bg,.footer,.site-footer,.mega) :is(h1,h2,h3,h4,h5,h
 }
 
 
-/* Homepage hero: refreshed desert photography and clean arrow-only navigation. */
-body .redesign-home .dinner-hero-pagination,
-body .redesign-home .dinner-hero-pagination .swiper-pagination-bullet {
-  display: none !important;
-}
+/* Homepage hero: clickable pagination bullets with arrow navigation. */
 body .redesign-home .dinner-hero-controls {
   display: flex !important;
   align-items: center !important;
-  justify-content: flex-end !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
 }
-body .redesign-home .dinner-hero-controls > div:first-child {
-  display: none !important;
+body .redesign-home .dinner-hero-pagination {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  width: auto !important;
+}
+body .redesign-home .dinner-hero-pagination .swiper-pagination-bullet {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,.48) !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  transition: width .25s ease, background .25s ease !important;
+}
+body .redesign-home .dinner-hero-pagination .swiper-pagination-bullet-active {
+  width: 25px !important;
+  border-radius: 8px !important;
+  background: #c9a36b !important;
+}
+body .redesign-home .dinner-hero-arrows {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
 }
 body .redesign-home .dinner-hero-controls button {
   width: 46px !important;
