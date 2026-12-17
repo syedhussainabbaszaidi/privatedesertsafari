@@ -130,3 +130,150 @@ body .site-h .mbtn:hover {
     padding-left: .8rem !important;
   }
 }
+
+
+/* Homepage hero refresh: cinematic framed copy panel and consistent body typography. */
+body .redesign-home .dinner-hero {
+  height: min(790px, 100svh) !important;
+  min-height: 680px !important;
+  background: #17110c !important;
+}
+body .redesign-home .dinner-hero-slide {
+  align-items: center !important;
+}
+body .redesign-home .dinner-hero-slide > img {
+  object-position: center 52% !important;
+  filter: saturate(.88) contrast(1.04);
+  animation: pdsHeroDrift 16s ease-in-out infinite alternate !important;
+}
+body .redesign-home .dinner-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(12,9,6,.82) 0%, rgba(12,9,6,.46) 48%, rgba(12,9,6,.04) 100%),
+    linear-gradient(0deg, rgba(12,9,6,.55), transparent 45%) !important;
+}
+body .redesign-home .dinner-hero-content {
+  width: min(1320px, 100%);
+  padding: 54px 54px 58px !important;
+  margin-top: 52px;
+  isolation: isolate;
+}
+body .redesign-home .dinner-hero-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12px;
+  top: 10px;
+  bottom: 10px;
+  width: min(690px, 67vw);
+  border-left: 2px solid #d8b477;
+  background: linear-gradient(105deg, rgba(20,15,10,.82), rgba(20,15,10,.48) 76%, rgba(20,15,10,0));
+  box-shadow: 24px 18px 70px rgba(0,0,0,.12);
+  backdrop-filter: blur(3px);
+}
+body .redesign-home .dinner-hero-content .lux-eyebrow {
+  color: #f0d6a7 !important;
+  font-size: 10px !important;
+  letter-spacing: .2em !important;
+  margin-bottom: 24px !important;
+}
+body .redesign-home .dinner-hero-content h1,
+body .redesign-home .dinner-hero-content h2 {
+  max-width: 690px !important;
+  font-size: clamp(54px, 6.5vw, 88px) !important;
+  line-height: .99 !important;
+  letter-spacing: -.045em !important;
+  margin-bottom: 22px !important;
+}
+body .redesign-home .dinner-hero-content > p {
+  max-width: 530px !important;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: #eee2d1 !important;
+}
+body .redesign-home .dinner-hero-content .lux-actions {
+  margin-top: 26px !important;
+}
+body .redesign-home .dinner-hero-controls {
+  left: auto !important;
+  right: max(5%, calc((100% - 1320px)/2)) !important;
+  bottom: 32px !important;
+}
+body .redesign-home .dinner-hero-caption {
+  right: auto !important;
+  left: max(5%, calc((100% - 1320px)/2)) !important;
+  bottom: 42px !important;
+  letter-spacing: .2em !important;
+}
+@keyframes pdsHeroDrift {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.075); }
+}
+
+/* Normalize regular copy across homepage sections; preserve heading hierarchy. */
+body .redesign-home p,
+body .redesign-home .lux-feature small,
+body .redesign-home .redesign-editorial-copy li,
+body .redesign-home .redesign-romance-links a,
+body .redesign-home .redesign-benefits p,
+body .redesign-home .redesign-steps p,
+body .redesign-home .redesign-faq details p,
+body .redesign-home .redesign-heading-row > p,
+body .redesign-home .redesign-events-head > p,
+body .redesign-home .redesign-gallery-head > p,
+body .redesign-home .redesign-event-footer,
+body .redesign-home .redesign-adventure-copy > p {
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+}
+body .redesign-home .lux-overline,
+body .redesign-home .lux-eyebrow,
+body .redesign-home .redesign-adventure-kicker,
+body .redesign-home .redesign-event-card > span,
+body .redesign-home .redesign-feature-label,
+body .redesign-home .redesign-feature-link,
+body .redesign-home .redesign-adventure-note,
+body .redesign-home .adventure-card-meta {
+  font-size: 10px !important;
+}
+@media (max-width: 991px) {
+  body .redesign-home .dinner-hero-content {
+    padding: 42px 34px 52px !important;
+  }
+  body .redesign-home .dinner-hero-content::before {
+    width: min(680px, 88vw);
+  }
+}
+@media (max-width: 575px) {
+  body .redesign-home .dinner-hero {
+    height: 690px !important;
+    min-height: 640px !important;
+    max-height: 92svh !important;
+  }
+  body .redesign-home .dinner-hero-content {
+    padding: 36px 22px 42px !important;
+    margin-top: 54px;
+  }
+  body .redesign-home .dinner-hero-content::before {
+    left: 5px;
+    right: 5px;
+    width: auto;
+    background: linear-gradient(100deg, rgba(16,11,7,.88), rgba(16,11,7,.58));
+  }
+  body .redesign-home .dinner-hero-content h1,
+  body .redesign-home .dinner-hero-content h2 {
+    font-size: clamp(43px, 11.8vw, 58px) !important;
+  }
+  body .redesign-home .dinner-hero-content > p {
+    font-size: 15px !important;
+    max-width: 340px !important;
+  }
+  body .redesign-home .dinner-hero-caption {
+    left: 22px !important;
+    bottom: 25px !important;
+    font-size: 8px !important;
+  }
+  body .redesign-home .dinner-hero-controls {
+    right: 18px !important;
+    bottom: 17px !important;
+  }
+}
