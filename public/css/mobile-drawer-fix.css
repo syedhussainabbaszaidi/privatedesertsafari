@@ -67,3 +67,66 @@ body .site-h .mbtn:hover {
     pointer-events: auto !important;
   }
 }
+
+/* Refined navigation hover indicator and warm ivory mega-menu palette. */
+@media (min-width: 992px) {
+  body .site-h .dnav > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    transition: color .22s ease, transform .22s ease !important;
+  }
+  body .site-h .dnav > a::after {
+    content: "→";
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    color: #d2a765;
+    font-size: 15px;
+    transform: translateX(-5px);
+    transition: width .22s ease, opacity .22s ease, transform .22s ease;
+  }
+  body .site-h .dnav > a:hover::after,
+  body .site-h .dnav > a:focus-visible::after {
+    width: 14px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  body .site-h .mega {
+    padding-top: 14px !important;
+  }
+  body .site-h .mega .mpanel {
+    background: #fbf7ef !important;
+    color: #30271e !important;
+    border: 1px solid #e8dcc9 !important;
+    border-top: 3px solid #c79b5b !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 60px rgba(24,18,12,.22) !important;
+  }
+  body .site-h .mega .mcols,
+  body .site-h .mega .mg {
+    background: #fbf7ef !important;
+    color: #30271e !important;
+  }
+  body .site-h .mega .mg + .mg {
+    border-left: 1px solid #e9dfd0 !important;
+  }
+  body .site-h .mega .mg h4 {
+    color: #956a34 !important;
+  }
+  body .site-h .mega .mg li a,
+  body .site-h .mega .mg li a:visited {
+    color: #514536 !important;
+    background: transparent !important;
+    border-radius: 6px !important;
+    transition: background .2s ease, color .2s ease, padding .2s ease !important;
+  }
+  body .site-h .mega .mg li a:hover,
+  body .site-h .mega .mg li a:focus-visible {
+    color: #815522 !important;
+    background: #f0e6d7 !important;
+    padding-left: .8rem !important;
+  }
+}
