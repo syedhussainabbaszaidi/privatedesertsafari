@@ -408,3 +408,62 @@ body .sec.dark :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span),
 body :is(.cta-band,.site-f,.qb-band,.ds-steps,.ds-bottom,.redesign-gallery,.redesign-romance,.redesign-adventure,.lux-adventure,.lux-final-cta,.ex-related,.pds-page-root .cta-band,.pds-page-root .site-f) :is(h1,h2,h3,h4,h5,h6) :is(em,strong,span) {
   color: #fff !important;
 }
+
+
+/* SITE-WIDE FINAL HEADING + CONTRAST AUDIT
+   Section-aware colors: light surfaces use forest headings; dark/image surfaces
+   use ivory headings. Nested light cards inside dark sections are restored. */
+body :is(
+  .sec:not(.dark), .sec.alt, .lux-intro, .lux-process, .lux-faq,
+  .lux-event-band, .ex-content, .ex-quote, .ld-intro, .ld-editorial,
+  .ld-process, .ld-faq, .faq-section, .contact-section, .about-section,
+  .booking-section, .form-section, .light-section, .bg-light
+) :is(h1,h2,h3,h4,h5,h6) {
+  color: #20372f !important;
+}
+body :is(
+  .sec.dark, .dark-section, .dark-bg, .lux-dark-section, .lux-adventure,
+  .lux-final-cta, .site-f, .cta-band, .hero-bento, .lux-hero, .ex-hero,
+  .dinner-hero, .ds-steps, .ds-bottom, .qb-band, .qb-gal-sub,
+  .redesign-gallery, .redesign-romance, .redesign-adventure, .ex-related,
+  .trust-slider-home, .ld-hero, .ld-experiences, .ld-related, .ld-final,
+  .ld-dark, .pds-dark
+) :is(h1,h2,h3,h4,h5,h6) {
+  color: #F5F1E8 !important;
+}
+body :is(
+  .sec.dark, .dark-section, .dark-bg, .lux-dark-section, .lux-adventure,
+  .lux-final-cta, .site-f, .cta-band, .hero-bento, .lux-hero, .ex-hero,
+  .dinner-hero, .ds-steps, .ds-bottom, .qb-band, .qb-gal-sub,
+  .redesign-gallery, .redesign-romance, .redesign-adventure, .ex-related,
+  .trust-slider-home, .ld-hero, .ld-experiences, .ld-related, .ld-final,
+  .ld-dark, .pds-dark
+) :is(p,li,dd,dt,blockquote,.lead,.section-description) {
+  color: #E5DED2 !important;
+}
+/* Gold remains an intentional accent inside headings, not the base heading color. */
+body :is(.sec.dark,.dark-section,.dark-bg,.lux-dark-section,.lux-adventure,
+  .lux-final-cta,.site-f,.cta-band,.hero-bento,.lux-hero,.ex-hero,.dinner-hero,
+  .ds-steps,.ds-bottom,.qb-band,.qb-gal-sub,.redesign-gallery,.redesign-romance,
+  .redesign-adventure,.ex-related,.trust-slider-home,.ld-hero,.ld-experiences,
+  .ld-related,.ld-final,.ld-dark,.pds-dark) :is(h1,h2,h3,h4,h5,h6) :is(em,.accent,.gold) {
+  color: #C9A36B !important;
+}
+/* Light cards nested inside dark sections keep dark, readable typography. */
+body :is(.sec.dark,.ds-steps,.ds-bottom,.qb-band,.qb-gal-sub) :is(
+  .why,.ds-step,.rvc,.step,.seo-guide,.qb-row,.qb-gal-card,.light-card,
+  .lux-steps article,.ld-step,.ld-card-light
+) :is(h1,h2,h3,h4,h5,h6) {
+  color: #20372f !important;
+}
+body :is(.sec.dark,.ds-steps,.ds-bottom,.qb-band,.qb-gal-sub) :is(
+  .why,.ds-step,.rvc,.step,.seo-guide,.qb-row,.qb-gal-card,.light-card,
+  .lux-steps article,.ld-step,.ld-card-light
+) :is(p,li,span,small) {
+  color: #514D45 !important;
+}
+/* Keep existing dark/light page-specific headings from being recolored by
+   generic text rules, and ensure inline child spans inherit the heading color. */
+body :is(.sec:not(.dark),.sec.alt,.lux-intro,.lux-process,.lux-faq,
+  .lux-event-band,.ex-content,.ex-quote,.ld-intro,.ld-editorial,.ld-process,.ld-faq)
+  :is(h1,h2,h3,h4,h5,h6) :is(span,strong) { color: inherit !important; }
