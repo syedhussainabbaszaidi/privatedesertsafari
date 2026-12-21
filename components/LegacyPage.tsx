@@ -95,5 +95,5 @@ export default function LegacyPage({ html, scripts }: { html: string; scripts: S
     };
   }, [scripts]);
 
-  return <div ref={root} className="pds-page-root" onClick={handleInternalNavigation} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={root} className={`pds-page-root ${/^\/(evening-desert-safari|buggy-ride|quad-bike-ride|marina-cruise-dinner|tickets)\/?$/.test(pathname) ? "pds-activity-redesign pds-activity-" + pathname.split("/").filter(Boolean)[0] : ""}` } onClick={handleInternalNavigation} dangerouslySetInnerHTML={{ __html: html }} />;
 }
