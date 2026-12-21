@@ -4,7 +4,6 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconWhatsApp } from "@/components/ui/Icon";
 
 export function CategorySelectorSection() {
   return (
@@ -55,7 +54,6 @@ export function CategorySelectorSection() {
             size="md"
             className="min-h-[44px] w-full sm:w-auto"
           >
-            <IconWhatsApp size={16} />
             <span>Ask on WhatsApp</span>
           </Button>
         </Reveal>

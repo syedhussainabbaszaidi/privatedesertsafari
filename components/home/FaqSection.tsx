@@ -3,7 +3,6 @@ import { buildWhatsAppUrl } from "@/lib/site-config";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { IconWhatsApp } from "@/components/ui/Icon";
 
 export function FaqSection() {
   return (
@@ -34,7 +33,6 @@ export function FaqSection() {
                 variant="whatsapp"
                 size="md"
               >
-                <IconWhatsApp size={16} />
                 <span>Ask on WhatsApp</span>
               </Button>
             </div>

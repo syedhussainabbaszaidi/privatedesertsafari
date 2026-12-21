@@ -109,8 +109,9 @@ export function InnerBanner({
               className="object-cover object-center"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-night-950/92 via-night-950/68 to-night-950/32" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night-950/92 via-night-950/25 to-night-950/45" />
+          {/* Lightened overlay so the full HD banner photo stays bright and crisp */}
+          <div className="absolute inset-0 bg-night-950/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night-950/75 via-transparent to-night-950/30" />
         </div>
 
         {/* Foreground banner content */}

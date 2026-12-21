@@ -6,7 +6,7 @@ import { SITE_CONFIG, buildWhatsAppUrl, canonicalUrl } from "@/lib/site-config";
 import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
 import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export const dynamicParams = false;
 
@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
               </section>
             ))}
 
-            <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-sand-100 p-7 sm:p-8">
+            <div className="rounded-none border border-[var(--border)] bg-sand-100 p-7 sm:p-8">
               <p className="type-eyebrow text-[var(--accent)]">
                 Ready to Plan?
               </p>
@@ -111,7 +111,6 @@ export default async function BlogPostPage({ params }: Props) {
                   variant="whatsapp"
                   size="md"
                 >
-                  <IconWhatsApp size={16} />
                   <span>Ask on WhatsApp</span>
                 </Button>
               </div>

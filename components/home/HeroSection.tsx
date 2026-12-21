@@ -20,7 +20,7 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
-import { IconArrowRight, IconChevronDown, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight, IconChevronDown } from "@/components/ui/Icon";
 
 const AUTOPLAY_SECONDS = 6.5;
 
@@ -209,9 +209,9 @@ export function HeroSection() {
             </div>
           );
         })}
-        {/* Warm cinematic multi-stop gradient scrim */}
-        <div className="absolute inset-0 bg-gradient-to-b from-night-950/75 via-night-950/40 to-night-950/95" />
-        <div className="absolute inset-0 bg-gradient-to-r from-night-950/85 via-night-950/45 to-transparent" />
+        {/* Lightened subtle scrim so full-bleed HD photography shines clearly */}
+        <div className="absolute inset-0 bg-night-950/32" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950/78 via-transparent to-night-950/35" />
       </div>
 
       {/* Main Above-the-Fold Hero Copy & Primary CTAs */}
@@ -245,7 +245,6 @@ export function HeroSection() {
               size="lg"
               className="min-h-[48px] w-full sm:w-auto"
             >
-              <IconWhatsApp size={18} />
               <span>Plan on WhatsApp</span>
             </Button>
             <Button
@@ -283,7 +282,7 @@ export function HeroSection() {
                   <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] sm:text-xs">
                     {item.label}
                   </span>
-                  <span className="relative mt-1.5 block h-[2px] w-14 overflow-hidden rounded-full bg-ivory/20 sm:w-20">
+                  <span className="relative mt-1.5 block h-[2px] w-14 overflow-hidden rounded-none bg-ivory/20 sm:w-20">
                     {selected && (
                       <span
                         ref={progressRef}
@@ -387,7 +386,6 @@ export function HeroSection() {
                 type="submit"
                 className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B1220] transition-colors hover:bg-[#E6C98A] hover:border-[#E6C98A]"
               >
-                <IconWhatsApp size={15} />
                 <span>Get My Proposal</span>
               </button>
             </div>

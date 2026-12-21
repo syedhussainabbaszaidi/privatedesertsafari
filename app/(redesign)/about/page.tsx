@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { InnerBanner } from "@/components/ui/InnerBanner";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Button } from "@/components/ui/Button";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/about/",
@@ -60,7 +60,6 @@ export default function AboutPage() {
                 <IconArrowRight size={15} />
               </Button>
               <Button href={buildWhatsAppUrl()} variant="whatsapp" size="md">
-                <IconWhatsApp size={16} />
                 <span>Chat on WhatsApp</span>
               </Button>
             </div>

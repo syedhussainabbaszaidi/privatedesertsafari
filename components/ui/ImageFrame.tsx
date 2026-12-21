@@ -31,20 +31,20 @@ export function ImageFrame({
   imgClassName = "",
 }: ImageFrameProps) {
   return (
-    <figure
-      className={`group relative overflow-hidden rounded-[var(--radius-sm)] bg-night-800 ${ASPECT_MAP[aspect]} ${className}`.trim()}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        className={`object-cover transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${imgClassName}`.trim()}
-      />
+    <figure className={`group flex flex-col overflow-hidden rounded-none bg-night-900 ${className}`.trim()}>
+      <div className={`relative w-full overflow-hidden bg-night-900 ${ASPECT_MAP[aspect]}`}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={`object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${imgClassName}`.trim()}
+        />
+      </div>
       {caption && (
-        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950/85 via-night-950/35 to-transparent px-5 pb-4 pt-12 text-ivory">
-          <span className="font-display text-lg tracking-wide">{caption}</span>
+        <figcaption className="border-t border-[#C9A15B]/25 bg-[#0B1220] px-5 py-3.5 text-ivory">
+          <span className="font-display text-base tracking-wide">{caption}</span>
         </figcaption>
       )}
     </figure>

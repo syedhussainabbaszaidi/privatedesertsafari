@@ -20,7 +20,6 @@ import {
   IconClose,
   IconMail,
   IconPhone,
-  IconWhatsApp,
 } from "@/components/ui/Icon";
 
 export function Navbar() {
@@ -355,7 +354,7 @@ export function Navbar() {
       {/* Skip link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[var(--radius-sm)] focus:bg-gold-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-night-900"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-none focus:bg-gold-300 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-night-900"
       >
         Skip to main content
       </a>
@@ -391,7 +390,6 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-gold-300 transition-colors hover:text-ivory"
             >
-              <IconWhatsApp size={13} />
               <span>Direct WhatsApp Concierge</span>
             </a>
           </div>
@@ -449,7 +447,7 @@ export function Navbar() {
                     onClick={() =>
                       setOpenPillarId(isOpen ? null : pillar.id)
                     }
-                    className={`inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.03em] transition-colors cursor-pointer ${
+                    className={`inline-flex h-11 items-center gap-1.5 rounded-none px-4 text-[0.875rem] font-medium tracking-[0.03em] transition-colors cursor-pointer ${
                       isOpen
                         ? "text-gold-300"
                         : "text-ivory/90 hover:text-gold-300"
@@ -469,7 +467,7 @@ export function Navbar() {
 
             <Link
               href="/blog/"
-              className="inline-flex h-11 items-center rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.03em] text-ivory/90 transition-colors hover:text-gold-300"
+              className="inline-flex h-11 items-center rounded-none px-4 text-[0.875rem] font-medium tracking-[0.03em] text-ivory/90 transition-colors hover:text-gold-300"
             >
               Journal
             </Link>
@@ -483,7 +481,6 @@ export function Navbar() {
               size="sm"
               ariaLabel="Enquire on WhatsApp"
             >
-              <IconWhatsApp size={15} />
               <span>WhatsApp</span>
             </Button>
             <Button href="/book-now/" variant="gold" size="sm">
@@ -499,9 +496,9 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-whatsapp text-white"
+              className="inline-flex h-10 items-center justify-center rounded-none bg-whatsapp px-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white"
             >
-              <IconWhatsApp size={18} />
+              WhatsApp
             </a>
             <button
               ref={menuTriggerRef}
@@ -563,7 +560,7 @@ export function Navbar() {
                           <Link
                             href={item.href}
                             onClick={() => setOpenPillarId(null)}
-                            className="group flex items-baseline justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2 transition-colors hover:bg-night-800"
+                            className="group flex items-baseline justify-between gap-3 rounded-none px-3 py-2 transition-colors hover:bg-night-800"
                           >
                             <div>
                               <span className="block text-[0.9375rem] font-medium text-ivory transition-colors group-hover:text-gold-300">
@@ -655,7 +652,7 @@ export function Navbar() {
                       {pillar.tagline}
                     </span>
                   </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ivory/15 text-gold-300">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-ivory/15 text-gold-300">
                     <IconArrowRight size={15} />
                   </span>
                 </button>
@@ -670,28 +667,28 @@ export function Navbar() {
             <Link
               href="/blog/"
               onClick={closeAllMobile}
-              className="rounded-[var(--radius-sm)] border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
+              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
             >
               Travel Journal
             </Link>
             <Link
               href="/tickets/"
               onClick={closeAllMobile}
-              className="rounded-[var(--radius-sm)] border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
+              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
             >
               Tickets &amp; Parks
             </Link>
             <Link
               href="/about/"
               onClick={closeAllMobile}
-              className="rounded-[var(--radius-sm)] border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
+              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
             >
               About Us
             </Link>
             <Link
               href="/contact/"
               onClick={closeAllMobile}
-              className="rounded-[var(--radius-sm)] border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
+              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
             >
               Contact Office
             </Link>
@@ -707,7 +704,6 @@ export function Navbar() {
               size="md"
               className="w-full"
             >
-              <IconWhatsApp size={16} />
               <span>WhatsApp Our Team</span>
             </Button>
             <Button

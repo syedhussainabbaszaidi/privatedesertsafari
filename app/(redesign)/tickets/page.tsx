@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/tickets/",
@@ -48,7 +48,6 @@ export default function TicketsPage() {
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Book Tickets on WhatsApp</span>
             </Button>
             <Button href="#attractions-list" variant="gold" size="lg">

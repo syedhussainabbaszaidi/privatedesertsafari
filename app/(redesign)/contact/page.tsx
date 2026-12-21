@@ -8,7 +8,6 @@ import {
   IconMail,
   IconMapPin,
   IconPhone,
-  IconWhatsApp,
 } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -35,7 +34,6 @@ export default function ContactPage() {
         imageAlt="Private Desert Safari Dubai evening camp hospitality"
         actions={
           <Button href={buildWhatsAppUrl()} variant="whatsapp" size="lg">
-            <IconWhatsApp size={17} />
             <span>Chat on WhatsApp</span>
           </Button>
         }
@@ -47,7 +45,7 @@ export default function ContactPage() {
       >
         <div className="container-editorial grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]">
+            <div className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]">
               <p className="type-eyebrow text-[var(--accent)]">Direct Channels</p>
               <ul className="mt-5 space-y-4 text-sm text-ink">
                 <li className="flex items-start gap-3">
@@ -66,9 +64,9 @@ export default function ContactPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <IconWhatsApp
+                  <IconArrowRight
                     size={17}
-                    className="mt-0.5 shrink-0 text-whatsapp"
+                    className="mt-0.5 shrink-0 text-[var(--accent)]"
                   />
                   <div>
                     <p className="font-semibold">WhatsApp Concierge</p>
@@ -113,7 +111,6 @@ export default function ContactPage() {
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button href={buildWhatsAppUrl()} variant="whatsapp" size="md">
-                  <IconWhatsApp size={16} />
                   <span>WhatsApp Us</span>
                 </Button>
                 <Button href="/book-now/" variant="primary" size="md">
@@ -125,7 +122,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)] bg-sand-100 shadow-[var(--shadow-soft)]">
+            <div className="overflow-hidden rounded-none border border-[var(--border)] bg-sand-100 shadow-[var(--shadow-soft)]">
               <iframe
                 title="Private Desert Safari Dubai Office Map"
                 src="https://www.google.com/maps?q=Al+Zarooni+Building,+Office+02,+34A+St,+Hor+Al+Anz,+Dubai&output=embed"

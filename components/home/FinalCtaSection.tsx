@@ -3,7 +3,7 @@ import { HOME_FINAL_CTA } from "@/data/home";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconPhone, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight, IconPhone } from "@/components/ui/Icon";
 
 export function FinalCtaSection() {
   return (
@@ -21,8 +21,8 @@ export function FinalCtaSection() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-night-950/78" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/45 to-night-950/75" />
+        <div className="absolute inset-0 bg-night-950/42" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950/75 via-transparent to-night-950/45" />
       </div>
 
       <div className="container-editorial relative z-10 text-center">
@@ -45,7 +45,6 @@ export function FinalCtaSection() {
               size="lg"
               className="min-h-[48px]"
             >
-              <IconWhatsApp size={18} />
               <span>Chat on WhatsApp</span>
             </Button>
             <Button

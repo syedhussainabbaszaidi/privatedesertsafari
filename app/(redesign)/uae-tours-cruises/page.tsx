@@ -11,7 +11,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/uae-tours-cruises/",
@@ -51,7 +51,6 @@ export default function UaeToursCruisesHubPage() {
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Plan on WhatsApp</span>
             </Button>
             <Button href="#tours-grid" variant="gold" size="lg">

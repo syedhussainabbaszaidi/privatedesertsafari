@@ -92,7 +92,7 @@ export function AdventuresSection() {
         {/* Scroll progress bar */}
         <div
           aria-hidden="true"
-          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-ivory/15"
+          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-none bg-ivory/15"
         >
           <div
             className="h-full bg-[#E6C98A] transition-all duration-300"

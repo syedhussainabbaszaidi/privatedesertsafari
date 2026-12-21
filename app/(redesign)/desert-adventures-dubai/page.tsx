@@ -11,7 +11,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/desert-adventures-dubai/",
@@ -51,7 +51,6 @@ export default function DesertAdventuresHubPage() {
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Book on WhatsApp</span>
             </Button>
             <Button href="#adventures-grid" variant="gold" size="lg">
@@ -147,7 +146,6 @@ export default function DesertAdventuresHubPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
                 <span>WhatsApp Our Team</span>
               </Button>
               <Button href="/book-now/" variant="gold" size="lg">

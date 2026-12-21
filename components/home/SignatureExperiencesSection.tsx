@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 export function SignatureExperiencesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -95,7 +95,7 @@ export function SignatureExperiencesSection() {
         {/* Scroll progress bar */}
         <div
           aria-hidden="true"
-          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-ink/15"
+          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-none bg-ink/15"
         >
           <div
             className="h-full bg-[#C9A15B] transition-all duration-300"
@@ -120,7 +120,6 @@ export function SignatureExperiencesSection() {
               size="md"
               className="min-h-[44px]"
             >
-              <IconWhatsApp size={16} />
               <span>Enquire on WhatsApp</span>
             </Button>
             <Button

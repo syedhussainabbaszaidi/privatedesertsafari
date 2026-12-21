@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconCheck, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight, IconCheck } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/desert-events-dubai/",
@@ -49,7 +49,6 @@ export default function DesertEventsHubPage() {
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Discuss Your Brief</span>
             </Button>
             <Button href="#event-formats" variant="gold" size="lg">
@@ -199,7 +198,6 @@ export default function DesertEventsHubPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
                 <span>WhatsApp Our Planners</span>
               </Button>
               <Button href="/book-now/" variant="gold" size="lg">

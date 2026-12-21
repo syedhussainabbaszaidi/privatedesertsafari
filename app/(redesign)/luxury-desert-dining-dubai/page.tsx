@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconCheck, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight, IconCheck } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/luxury-desert-dining-dubai/",
@@ -49,7 +49,6 @@ export default function LuxuryDesertDiningPage() {
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Plan on WhatsApp</span>
             </Button>
             <Button href="#dining-experiences" variant="gold" size="lg">
@@ -132,7 +131,6 @@ export default function LuxuryDesertDiningPage() {
             </ul>
             <div className="mt-7">
               <Button href={whatsappHref} variant="primary" size="md">
-                <IconWhatsApp size={16} />
                 <span>Discuss Your Plans</span>
               </Button>
             </div>
@@ -233,7 +231,6 @@ export default function LuxuryDesertDiningPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
                 <span>WhatsApp Our Team</span>
               </Button>
               <Button href="/book-now/" variant="gold" size="lg">

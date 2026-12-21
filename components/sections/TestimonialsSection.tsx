@@ -51,7 +51,7 @@ export function TestimonialsSection({
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {TRUST_DATA.testimonials.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.06}>
-              <figure className="flex h-full flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7">
+              <figure className="flex h-full flex-col justify-between rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7">
                 <blockquote className="type-body text-[0.96875rem] text-[var(--text)]">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>

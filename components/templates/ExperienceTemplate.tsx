@@ -16,7 +16,6 @@ import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import {
   IconArrowRight,
   IconCheck,
-  IconWhatsApp,
 } from "@/components/ui/Icon";
 
 export interface RelatedCardSummary {
@@ -124,7 +123,6 @@ export function ExperienceTemplate({
         actions={
           <>
             <Button href={whatsappHref} variant="whatsapp" size="lg">
-              <IconWhatsApp size={17} />
               <span>Enquire on WhatsApp</span>
             </Button>
             <Button href="/book-now/" variant="gold" size="lg">
@@ -168,7 +166,7 @@ export function ExperienceTemplate({
                 <div
                   key={pillar.title}
                   data-stagger-item
-                  className="flex h-full flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-soft)]"
+                  className="flex h-full flex-col rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-soft)]"
                 >
                   <span
                     aria-hidden="true"
@@ -211,14 +209,14 @@ export function ExperienceTemplate({
                   key={pkg.id}
                   id={pkg.id}
                   data-stagger-item
-                  className="flex h-full scroll-mt-28 flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]"
+                  className="flex h-full scroll-mt-28 flex-col rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]"
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-[1.45rem] font-medium leading-snug text-[var(--text)]">
                       {pkg.name}
                     </h3>
                     {pkg.badge && (
-                      <span className="shrink-0 rounded-[var(--radius-xs)] bg-sand-200 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
+                      <span className="shrink-0 rounded-none bg-sand-200 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
                         {pkg.badge}
                       </span>
                     )}
@@ -255,7 +253,6 @@ export function ExperienceTemplate({
                       size="sm"
                       className="w-full"
                     >
-                      <IconWhatsApp size={15} />
                       <span>Enquire for This Option</span>
                     </Button>
                   </div>
@@ -283,7 +280,7 @@ export function ExperienceTemplate({
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <Reveal className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8">
+            <Reveal className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8">
               <h3 className="type-eyebrow text-[var(--accent)]">
                 Typically Included / Available
               </h3>
@@ -305,7 +302,7 @@ export function ExperienceTemplate({
 
             <Reveal
               delay={0.08}
-              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8"
+              className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8"
             >
               <h3 className="type-eyebrow text-stone">
                 Optional / Excluded Unless Confirmed
@@ -338,7 +335,7 @@ export function ExperienceTemplate({
 
           {/* Practical UAE Visitor Guidance (Best season, What to bring, Pickup areas) */}
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <Reveal className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
+            <Reveal className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
               <h3 className="font-display text-lg font-medium text-[var(--text)]">
                 Best Season in Dubai &amp; UAE
               </h3>
@@ -348,7 +345,7 @@ export function ExperienceTemplate({
             </Reveal>
             <Reveal
               delay={0.06}
-              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+              className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
             >
               <h3 className="font-display text-lg font-medium text-[var(--text)]">
                 What to Wear &amp; Bring
@@ -359,7 +356,7 @@ export function ExperienceTemplate({
             </Reveal>
             <Reveal
               delay={0.12}
-              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+              className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
             >
               <h3 className="font-display text-lg font-medium text-[var(--text)]">
                 Dubai &amp; UAE Pickup Areas
@@ -465,7 +462,6 @@ export function ExperienceTemplate({
               </p>
               <div className="mt-7">
                 <Button href={whatsappHref} variant="whatsapp" size="md">
-                  <IconWhatsApp size={16} />
                   <span>Ask on WhatsApp</span>
                 </Button>
               </div>
@@ -535,7 +531,6 @@ export function ExperienceTemplate({
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
                 <span>WhatsApp Our Team</span>
               </Button>
               <Button href="/book-now/" variant="gold" size="lg">

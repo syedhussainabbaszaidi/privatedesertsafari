@@ -9,7 +9,6 @@ import {
   gsap,
   useGSAP,
 } from "@/lib/gsap";
-import { IconWhatsApp } from "@/components/ui/Icon";
 
 export function WhatsAppFloat({ message }: { message?: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -73,7 +72,6 @@ export function WhatsAppFloat({ message }: { message?: string }) {
       aria-label="Chat with Private Desert Safari on WhatsApp"
       className="fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-none border border-[#E6C98A]/35 bg-whatsapp px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[var(--shadow-lift)] transition-colors duration-300 hover:bg-whatsapp-hover lg:inline-flex"
     >
-      <IconWhatsApp size={18} />
       <span>WhatsApp Concierge</span>
     </a>
   );

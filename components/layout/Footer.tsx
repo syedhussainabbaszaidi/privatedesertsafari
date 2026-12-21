@@ -5,7 +5,6 @@ import {
   IconMail,
   IconMapPin,
   IconPhone,
-  IconWhatsApp,
 } from "@/components/ui/Icon";
 
 export function Footer() {
@@ -62,7 +61,6 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-gold-300 transition-colors hover:text-ivory"
                 >
-                  <IconWhatsApp size={15} className="shrink-0" />
                   <span>WhatsApp Concierge · {SITE_CONFIG.contact.hours}</span>
                 </a>
               </li>

@@ -46,7 +46,7 @@ export function TrustStripSection() {
               </>
             );
             const cls =
-              "inline-flex shrink-0 snap-start items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2";
+              "inline-flex shrink-0 snap-start items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2";
             return chip.href ? (
               <a
                 key={chip.label}

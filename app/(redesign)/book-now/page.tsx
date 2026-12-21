@@ -39,7 +39,7 @@ export default function BookNowPage() {
         className="section-md bg-[var(--surface)] text-[var(--text)]"
       >
         <div className="container-editorial grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7">
+          <div className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-7">
             <h2 className="font-display text-[1.75rem] font-medium text-ink">
               Enquiry Details
             </h2>
@@ -53,7 +53,7 @@ export default function BookNowPage() {
           </div>
 
           <aside className="space-y-8 lg:col-span-5">
-            <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-sand-100 p-7">
+            <div className="rounded-none border border-[var(--border)] bg-sand-100 p-7">
               <p className="type-eyebrow text-[var(--accent)]">
                 What Happens Next
               </p>
@@ -88,7 +88,7 @@ export default function BookNowPage() {
               </ul>
             </div>
 
-            <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]">
+            <div className="rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]">
               <p className="type-eyebrow text-[var(--accent)]">
                 Direct Dubai Office
               </p>

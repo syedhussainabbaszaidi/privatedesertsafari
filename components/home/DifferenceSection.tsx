@@ -6,11 +6,11 @@ import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import {
   IconCheck,
   IconMapPin,
-  IconWhatsApp,
+  IconPhone,
 } from "@/components/ui/Icon";
 
 function PillarIcon({ kind }: { kind: "shield" | "sparkles" | "whatsapp" | "map" }) {
-  if (kind === "whatsapp") return <IconWhatsApp size={20} />;
+  if (kind === "whatsapp") return <IconPhone size={20} />;
   if (kind === "map") return <IconMapPin size={20} />;
   if (kind === "shield") return <IconCheck size={20} />;
   return (
@@ -52,9 +52,9 @@ export function DifferenceSection() {
             <div
               key={pillar.title}
               data-stagger-item
-              className="flex h-full flex-col rounded-[var(--radius-sm)] border border-ivory/12 bg-night-800/80 p-6"
+              className="flex h-full flex-col rounded-none border border-ivory/12 bg-night-800/80 p-6"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/35 bg-gold-300/10 text-gold-300">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-gold-300/35 bg-gold-300/10 text-gold-300">
                 <PillarIcon kind={pillar.icon} />
               </span>
               <h3 className="mt-5 font-display text-[1.3rem] font-medium leading-snug text-ivory">
@@ -76,7 +76,6 @@ export function DifferenceSection() {
             size="md"
             className="min-h-[44px]"
           >
-            <IconWhatsApp size={16} />
             <span>Speak With a Dubai Planner</span>
           </Button>
           <Button

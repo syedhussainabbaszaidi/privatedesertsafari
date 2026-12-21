@@ -157,17 +157,19 @@ export function GallerySection() {
                   setLightboxIndex(idx);
                 }}
                 aria-label={`Open full view: ${item.caption}`}
-                className={`group relative w-[78vw] shrink-0 snap-start cursor-pointer overflow-hidden rounded-[var(--radius-sm)] bg-night-900 text-left md:w-auto ${spanClass} ${aspectClass}`}
+                className={`group flex w-[78vw] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-none border border-[#0B1220]/15 bg-[#0B1220] text-left md:w-auto ${spanClass}`}
               >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 78vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950/85 via-night-950/25 to-transparent px-4 pb-3.5 pt-10 text-ivory">
-                  <span className="font-display text-base font-medium tracking-wide">
+                <div className={`relative w-full overflow-hidden bg-night-900 ${aspectClass}`}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 78vw, 50vw"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="border-t border-[#C9A15B]/25 bg-[#0B1220] px-4 py-3 text-ivory">
+                  <span className="font-display text-sm font-medium tracking-wide sm:text-base">
                     {item.caption}
                   </span>
                 </div>
@@ -208,7 +210,7 @@ export function GallerySection() {
 
           <div
             data-lb-frame
-            className="relative aspect-[16/10] w-full max-w-5xl overflow-hidden rounded-[var(--radius-sm)] bg-night-900"
+            className="relative aspect-[16/10] w-full max-w-5xl overflow-hidden rounded-none bg-night-900"
           >
             <Image
               src={activeItem.src}

@@ -13,7 +13,7 @@ import {
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight } from "@/components/ui/Icon";
 
 /**
  * 4-step How It Works vertical animated timeline on mobile (ScrollTrigger
@@ -108,9 +108,9 @@ export function ProcessSection() {
                 {/* Step dot on mobile rail */}
                 <span
                   aria-hidden="true"
-                  className="absolute left-[7px] top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[var(--accent)] bg-ivory lg:hidden"
+                  className="absolute left-[7px] top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-none border-2 border-[var(--accent)] bg-ivory lg:hidden"
                 >
-                  <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                  <span className="h-2 w-2 rounded-none bg-[var(--accent)]" />
                 </span>
 
                 <span className="type-eyebrow text-[var(--accent)]">
@@ -145,7 +145,6 @@ export function ProcessSection() {
             size="lg"
             className="min-h-[48px] w-full sm:w-auto"
           >
-            <IconWhatsApp size={17} />
             <span>Plan on WhatsApp</span>
           </Button>
         </Reveal>

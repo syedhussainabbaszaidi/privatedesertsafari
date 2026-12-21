@@ -3,7 +3,7 @@
 import { type FormEvent, useState } from "react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import { Button } from "@/components/ui/Button";
-import { IconMail, IconWhatsApp } from "@/components/ui/Icon";
+import { IconMail } from "@/components/ui/Icon";
 
 const EXPERIENCE_OPTIONS = [
   "Private Desert Dinner (Tailored Quote)",
@@ -210,7 +210,6 @@ export function BookingForm() {
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <Button type="submit" variant="whatsapp" size="lg" className="flex-1">
-          <IconWhatsApp size={17} />
           <span>Send Enquiry on WhatsApp</span>
         </Button>
         <Button href={mailtoHref} variant="secondary" size="lg">
@@ -222,7 +221,7 @@ export function BookingForm() {
       {submitted && (
         <p
           role="status"
-          className="rounded-[var(--radius-sm)] border border-whatsapp/30 bg-whatsapp/10 px-4 py-3 text-sm text-ink"
+          className="rounded-none border border-whatsapp/30 bg-whatsapp/10 px-4 py-3 text-sm text-ink"
         >
           WhatsApp opened with your enquiry details. If it did not launch
           automatically, use the Email button or message us directly on{" "}

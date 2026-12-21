@@ -7,7 +7,6 @@ import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import {
   IconArrowRight,
   IconPhone,
-  IconWhatsApp,
 } from "@/components/ui/Icon";
 
 /**
@@ -94,7 +93,6 @@ export function StickyCTA({ whatsappMessage }: { whatsappMessage?: string }) {
           tabIndex={visible ? 0 : -1}
           className="col-span-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-none border border-whatsapp bg-whatsapp px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-hover"
         >
-          <IconWhatsApp size={15} />
           <span>WhatsApp</span>
         </a>
         <a
