@@ -37,13 +37,12 @@ export interface CardProps {
 }
 
 /**
- * Unobstructed HD Architectural Luxury Card System.
- * - Sharp 0px corners everywhere (zero border-radius)
- * - ZERO dark gradient wash or grain covering the photograph: every HD photo
- *   is displayed bright, crisp, properly centered in landscape aspect ratio
- *   so nothing is darkened or cropped awkwardly
- * - Refined luxury editorial panel below (or beside for horizontal) with
- *   prominent structured pricing (`STARTING FROM AED X` or `Tailored Quote`)
+ * Architectural Luxury Editorial Card System (Aman / Six Senses aesthetic).
+ * - Sharp 0px architectural corners everywhere
+ * - Pure, bright, unobstructed HD photography (ZERO dark wash or grain on photos)
+ * - Subtle 2px champagne-gold top signature rule, refined white/obsidian surface
+ *   contrast, generous editorial spacing, structured pricing, and understated
+ *   luxury "Explore →" micro-interaction.
  */
 export function Card({
   variant = "default",
@@ -75,11 +74,12 @@ export function Card({
   const objectPosition = image.focalPoint || "center center";
 
   const isLight = tone === "light";
-  const panelBg = isLight
-    ? "bg-[#FAF6EE] text-[#1C1915] border-[#1C1915]/14"
-    : "bg-[#0E151D] text-[#FAF6EE] border-[#C9A15B]/22";
-  const mutedText = isLight ? "text-[#5C5247]" : "text-[#FAF6EE]/75";
-  const accentText = isLight ? "text-[#8A6424]" : "text-[#E6C98A]";
+  const surfaceClass = isLight
+    ? "bg-white text-[#15120F] border-[#15120F]/10 shadow-[0_14px_38px_-20px_rgba(11,18,32,0.18)]"
+    : "bg-[#0D1522] text-[#FAF6EE] border-[#C9A15B]/20 shadow-[0_18px_46px_-22px_rgba(0,0,0,0.65)]";
+  const mutedText = isLight ? "text-[#5D5348]" : "text-[#EAE2D3]/72";
+  const accentText = isLight ? "text-[#946B25]" : "text-[#DFC180]";
+  const dividerClass = isLight ? "border-[#15120F]/10" : "border-[#FAF6EE]/10";
 
   const LinkWrapper = ({
     children,
@@ -104,24 +104,21 @@ export function Card({
       </Link>
     );
 
-  const renderPriceBlock = (lightPanel: boolean) => {
-    const labelColor = lightPanel ? "text-[#8A6424]" : "text-[#E6C98A]";
-    const valueColor = lightPanel ? "text-[#1C1915]" : "text-[#FAF6EE]";
-
+  const renderPrice = () => {
     if (priceAED !== undefined) {
       return (
         <div className="min-w-0" title={priceBasis}>
           <span
-            className={`block text-[0.625rem] font-semibold uppercase tracking-[0.2em] ${labelColor}`}
+            className={`block text-[0.58rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
           >
-            Starting From
+            From
           </span>
-          <p className={`mt-0.5 flex items-baseline gap-1 ${valueColor}`}>
-            <span className="text-xs font-medium tracking-wider opacity-80">
+          <p className="mt-0.5 flex items-baseline gap-1">
+            <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] opacity-70">
               AED
             </span>
-            <strong className="font-display text-[1.45rem] font-medium leading-none tracking-tight">
-              {priceAED}
+            <strong className="font-display text-[1.25rem] font-medium leading-none tracking-tight sm:text-[1.4rem]">
+              {priceAED.toLocaleString("en-US")}
             </strong>
           </p>
         </div>
@@ -131,20 +128,18 @@ export function Card({
     return (
       <div className="min-w-0">
         <span
-          className={`block text-[0.625rem] font-semibold uppercase tracking-[0.2em] ${labelColor}`}
+          className={`block text-[0.58rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
         >
           Pricing
         </span>
-        <p
-          className={`mt-0.5 font-display text-[1.0625rem] font-medium leading-tight ${valueColor}`}
-        >
+        <p className="mt-0.5 font-display text-[0.95rem] font-medium leading-tight sm:text-[1.05rem]">
           {priceLabel || "Tailored Quote"}
         </p>
       </div>
     );
   };
 
-  /* 1. COMPACT VARIANT — Clean unobstructed HD image on top + crisp dark panel below */
+  /* 1. COMPACT VARIANT — Category tiles & mobile drawer 2-column grid */
   if (variant === "compact") {
     return (
       <article
@@ -152,9 +147,12 @@ export function Card({
         id={id}
         data-stagger-item
         data-tone={tone}
-        className={`luxury-card group flex h-full flex-col overflow-hidden border will-change-transform ${panelBg} ${className}`.trim()}
+        className={`luxury-card group relative flex h-full flex-col overflow-hidden rounded-none border will-change-transform ${surfaceClass} ${className}`.trim()}
       >
-        <span data-card-border className="luxury-card-border" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-full bg-[#C9A15B]/35 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+        />
         <LinkWrapper linkClass="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220]">
             <div data-card-img className="relative h-full w-full will-change-transform">
@@ -170,34 +168,29 @@ export function Card({
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+          <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
             <div>
-              <span
-                data-card-line
-                aria-hidden="true"
-                className="mb-1.5 block h-[1px] w-7 origin-left scale-x-0 bg-[#C9A15B] opacity-0"
-              />
               <h3
                 data-card-title
-                className="font-display text-[0.96875rem] font-medium leading-snug line-clamp-1 sm:text-[1.05rem]"
+                className="font-display text-[0.9375rem] font-medium leading-snug line-clamp-1 sm:text-[1.05rem]"
               >
                 {title}
               </h3>
               {description && (
                 <p
                   data-card-desc
-                  className={`mt-0.5 text-[0.75rem] font-light line-clamp-1 ${mutedText}`}
+                  className={`mt-1 text-[0.75rem] font-light leading-snug line-clamp-1 ${mutedText}`}
                 >
                   {description}
                 </p>
               )}
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-current/12 pt-2.5">
+            <div className={`mt-3 flex items-center justify-between gap-2 border-t pt-2.5 ${dividerClass}`}>
               <span
-                className={`text-[0.6875rem] font-semibold uppercase tracking-[0.14em] ${accentText}`}
+                className={`text-[0.65rem] font-medium uppercase tracking-[0.16em] ${accentText}`}
               >
-                {priceAED !== undefined ? `From AED ${priceAED}` : "Tailored Quote"}
+                {priceAED !== undefined ? `AED ${priceAED.toLocaleString("en-US")}` : "Bespoke"}
               </span>
               <span
                 data-card-arrow
@@ -213,7 +206,7 @@ export function Card({
     );
   }
 
-  /* 2. EDITORIAL / BLOG VARIANT — Pure HD 16:10 photo on top + clean text panel below */
+  /* 2. EDITORIAL / BLOG VARIANT */
   if (variant === "editorial") {
     return (
       <article
@@ -221,9 +214,12 @@ export function Card({
         id={id}
         data-stagger-item
         data-tone={tone}
-        className={`luxury-card group flex h-full flex-col overflow-hidden border will-change-transform ${panelBg} ${className}`.trim()}
+        className={`luxury-card group relative flex h-full flex-col overflow-hidden rounded-none border will-change-transform ${surfaceClass} ${className}`.trim()}
       >
-        <span data-card-border className="luxury-card-border" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-full bg-[#C9A15B]/35 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+        />
         <LinkWrapper linkClass="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220]">
             <div data-card-img className="relative h-full w-full will-change-transform">
@@ -239,54 +235,51 @@ export function Card({
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col p-6">
+          <div className="flex flex-1 flex-col p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               {category && (
                 <span
-                  className={`text-[0.6875rem] font-semibold uppercase tracking-[0.18em] ${accentText}`}
+                  className={`inline-flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
                 >
+                  <span className="h-[1px] w-4 bg-[#C9A15B]" aria-hidden="true" />
                   {category}
                 </span>
               )}
               {(date || readTime) && (
-                <span className={`text-[0.72rem] font-medium ${mutedText}`}>
+                <span className={`text-[0.7rem] font-normal ${mutedText}`}>
                   {[date, readTime].filter(Boolean).join(" · ")}
                 </span>
               )}
             </div>
-            <span
-              data-card-line
-              aria-hidden="true"
-              className="mt-2.5 block h-[1px] w-10 origin-left scale-x-0 bg-[#C9A15B] opacity-0"
-            />
+
             <h3
               data-card-title
-              className="mt-2 font-display text-[1.35rem] font-medium leading-[1.2] tracking-[-0.015em]"
+              className="mt-3 font-display text-[1.25rem] font-normal leading-[1.25] tracking-[-0.01em] sm:text-[1.35rem]"
             >
               {title}
             </h3>
+
             {description && (
               <p
                 data-card-desc
-                className={`mt-2.5 flex-1 text-[0.9375rem] font-light leading-relaxed line-clamp-3 ${mutedText}`}
+                className={`mt-2.5 flex-1 text-[0.875rem] font-light leading-relaxed line-clamp-3 ${mutedText}`}
               >
                 {description}
               </p>
             )}
-            <div className="mt-6 flex items-center justify-between border-t border-current/12 pt-4">
+
+            <div className={`mt-5 flex items-center justify-between border-t pt-4 ${dividerClass}`}>
               <span
-                className={`text-[0.75rem] font-semibold uppercase tracking-[0.18em] ${accentText}`}
+                className={`text-[0.6875rem] font-medium uppercase tracking-[0.18em] ${accentText}`}
               >
-                {ctaLabel || "Read Guide"}
+                {ctaLabel || "Read Article"}
               </span>
               <span
-                data-card-arrow-btn
+                data-card-arrow
                 aria-hidden="true"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#C9A15B]/75 text-[#C9A15B] transition-colors duration-300 group-hover:bg-[#C9A15B] group-hover:text-[#0B1220]"
+                className={`inline-flex items-center ${accentText}`}
               >
-                <span data-card-arrow className="inline-flex">
-                  <IconArrowRight size={15} />
-                </span>
+                <IconArrowRight size={15} />
               </span>
             </div>
           </div>
@@ -295,7 +288,7 @@ export function Card({
     );
   }
 
-  /* 3. HORIZONTAL VARIANT — Pure HD photo left + refined details & pricing right */
+  /* 3. HORIZONTAL VARIANT */
   if (variant === "horizontal") {
     return (
       <article
@@ -303,11 +296,14 @@ export function Card({
         id={id}
         data-stagger-item
         data-tone={tone}
-        className={`luxury-card group scroll-mt-28 overflow-hidden border will-change-transform ${panelBg} ${className}`.trim()}
+        className={`luxury-card group relative scroll-mt-28 overflow-hidden rounded-none border will-change-transform ${surfaceClass} ${className}`.trim()}
       >
-        <span data-card-border className="luxury-card-border" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="block h-[2px] w-full bg-[#C9A15B]/35 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+        />
         <LinkWrapper linkClass="grid md:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#0B1220] md:col-span-5 md:aspect-auto md:min-h-[280px]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-[#0B1220] md:col-span-5 md:aspect-auto md:min-h-[260px]">
             <div data-card-img className="relative h-full w-full will-change-transform">
               <Image
                 src={image.src}
@@ -321,40 +317,36 @@ export function Card({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between p-6 md:col-span-7 md:p-8">
+          <div className="flex flex-col justify-between p-5 sm:p-6 md:col-span-7 md:p-8">
             <div>
               {category && (
                 <p
-                  className={`mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.2em] ${accentText}`}
+                  className={`inline-flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
                 >
+                  <span className="h-[1px] w-4 bg-[#C9A15B]" aria-hidden="true" />
                   {category}
                 </p>
               )}
-              <span
-                data-card-line
-                aria-hidden="true"
-                className="mb-2.5 block h-[1px] w-10 origin-left scale-x-0 bg-[#C9A15B] opacity-0"
-              />
               <h3
                 data-card-title
-                className="font-display text-[1.45rem] font-medium leading-[1.15] sm:text-[1.65rem]"
+                className="mt-2.5 font-display text-[1.35rem] font-normal leading-[1.2] sm:text-[1.6rem]"
               >
                 {title}
               </h3>
               {description && (
                 <p
                   data-card-desc
-                  className={`mt-2.5 text-[0.9375rem] font-light leading-relaxed line-clamp-3 ${mutedText}`}
+                  className={`mt-2.5 text-[0.875rem] font-light leading-relaxed line-clamp-3 sm:text-[0.9375rem] ${mutedText}`}
                 >
                   {description}
                 </p>
               )}
               {highlights && highlights.length > 0 && (
-                <ul className="mt-4 space-y-1.5 border-t border-current/12 pt-4 text-sm">
+                <ul className={`mt-4 space-y-1.5 border-t pt-4 text-[0.8125rem] ${dividerClass}`}>
                   {highlights.slice(0, 3).map((h) => (
                     <li key={h} className="flex items-start gap-2">
                       <IconCheck
-                        size={14}
+                        size={13}
                         className="mt-1 shrink-0 text-[#C9A15B]"
                       />
                       <span>{h}</span>
@@ -364,14 +356,12 @@ export function Card({
               )}
             </div>
 
-            <div className="mt-6 flex items-end justify-between gap-4 border-t border-current/12 pt-4">
-              {renderPriceBlock(isLight)}
-
+            <div className={`mt-5 flex items-end justify-between gap-4 border-t pt-4 ${dividerClass}`}>
+              {renderPrice()}
               <span
-                data-card-arrow-btn
-                className="inline-flex h-11 items-center gap-2 border border-[#C9A15B] bg-[#C9A15B] px-5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#0B1220] transition-colors duration-300 group-hover:bg-[#E6C98A] group-hover:border-[#E6C98A]"
+                className={`inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.18em] transition-colors group-hover:text-[#C9A15B] ${accentText}`}
               >
-                <span>{ctaLabel || "Enquire"}</span>
+                <span>{ctaLabel || "View Details"}</span>
                 <span data-card-arrow className="inline-flex">
                   <IconArrowRight size={14} />
                 </span>
@@ -383,7 +373,7 @@ export function Card({
     );
   }
 
-  /* 4. FEATURED VARIANT — Pure HD 16:10 photo + spacious luxury dark/light editorial panel */
+  /* 4. FEATURED VARIANT — Home signature carousel & spotlight */
   if (variant === "featured") {
     return (
       <article
@@ -391,76 +381,84 @@ export function Card({
         id={id}
         data-stagger-item
         data-tone={tone}
-        className={`luxury-card group h-full overflow-hidden border will-change-transform ${panelBg} ${className}`.trim()}
+        className={`luxury-card group relative flex h-full flex-col overflow-hidden rounded-none border will-change-transform ${surfaceClass} ${className}`.trim()}
       >
-        <span data-card-border className="luxury-card-border" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-full bg-[#C9A15B]/45 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+        />
         <LinkWrapper linkClass="grid h-full lg:grid-cols-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220] lg:col-span-7 lg:aspect-auto lg:min-h-[340px]">
             <div data-card-img className="relative h-full w-full will-change-transform">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 priority={priority}
-                sizes="(max-width: 1024px) 86vw, 56vw"
+                sizes="(max-width: 768px) 86vw, (max-width: 1200px) 60vw, 55vw"
                 style={{ objectPosition }}
                 className="object-cover"
               />
             </div>
           </div>
 
-          <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-5 lg:p-8">
+          <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:p-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                {category && (
+                {(eyebrow || category) && (
                   <span
-                    className={`text-[0.6875rem] font-semibold uppercase tracking-[0.2em] ${accentText}`}
+                    className={`inline-flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
                   >
-                    {category}
+                    <span className="h-[1px] w-4 bg-[#C9A15B]" aria-hidden="true" />
+                    {eyebrow || category}
                   </span>
                 )}
                 {badge && (
-                  <span className="border border-[#C9A15B]/45 px-2.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#E6C98A]">
+                  <span
+                    className={`border px-2 py-0.5 text-[0.58rem] font-medium uppercase tracking-[0.18em] ${
+                      isLight
+                        ? "border-[#946B25]/35 text-[#946B25]"
+                        : "border-[#C9A15B]/35 text-[#DFC180]"
+                    }`}
+                  >
                     {badge}
                   </span>
                 )}
               </div>
-              {eyebrow && (
-                <p className={`mt-1.5 text-xs font-medium ${mutedText}`}>
-                  {eyebrow}
-                </p>
-              )}
-              <span
-                data-card-line
-                aria-hidden="true"
-                className="mt-3 block h-[1px] w-12 origin-left scale-x-0 bg-[#C9A15B] opacity-0"
-              />
+
               <h3
                 data-card-title
-                className="mt-2.5 font-display text-[1.6rem] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[1.875rem]"
+                className="mt-3 font-display text-[1.4rem] font-normal leading-[1.18] tracking-[-0.015em] sm:text-[1.65rem]"
               >
                 {title}
               </h3>
+
               {description && (
                 <p
                   data-card-desc
-                  className={`mt-3 text-[0.9375rem] font-light leading-relaxed line-clamp-3 ${mutedText}`}
+                  className={`mt-2.5 text-[0.875rem] font-light leading-relaxed line-clamp-3 sm:text-[0.9375rem] ${mutedText}`}
                 >
                   {description}
                 </p>
               )}
+
+              {meta && (
+                <p
+                  className={`mt-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] opacity-75 ${mutedText}`}
+                >
+                  {meta}
+                </p>
+              )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-current/12 pt-4">
-              {renderPriceBlock(isLight)}
-
+            <div className={`mt-6 flex items-end justify-between gap-4 border-t pt-4 ${dividerClass}`}>
+              {renderPrice()}
               <span
-                data-card-arrow-btn
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#C9A15B] bg-[#C9A15B] px-5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#0B1220] transition-colors duration-300 group-hover:bg-[#E6C98A] group-hover:border-[#E6C98A]"
+                className={`inline-flex items-center gap-2 border-b border-[#C9A15B]/60 pb-1 text-[0.6875rem] font-medium uppercase tracking-[0.18em] transition-colors group-hover:border-[#C9A15B] ${accentText}`}
               >
-                <span>{ctaLabel || "Enquire"}</span>
+                <span>{ctaLabel || "Explore"}</span>
                 <span data-card-arrow className="inline-flex">
-                  <IconArrowRight size={15} />
+                  <IconArrowRight size={13} />
                 </span>
               </span>
             </div>
@@ -470,18 +468,20 @@ export function Card({
     );
   }
 
-  /* 5. DEFAULT VARIANT — Pure unobstructed HD 16:10 photo on top + luxury panel below */
+  /* 5. DEFAULT VARIANT — Architectural luxury card used sitewide */
   return (
     <article
       ref={cardRef}
       id={id}
       data-stagger-item
       data-tone={tone}
-      className={`luxury-card group flex h-full scroll-mt-28 flex-col overflow-hidden border will-change-transform ${panelBg} ${className}`.trim()}
+      className={`luxury-card group relative flex h-full flex-col overflow-hidden rounded-none border will-change-transform ${surfaceClass} ${className}`.trim()}
     >
-      <span data-card-border className="luxury-card-border" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="h-[2px] w-full bg-[#C9A15B]/35 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+      />
       <LinkWrapper linkClass="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
-        {/* Pure, bright, centered HD landscape image — ZERO dark gradient overlay */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220]">
           <div data-card-img className="relative h-full w-full will-change-transform">
             <Image
@@ -489,46 +489,44 @@ export function Card({
               alt={image.alt}
               fill
               priority={priority}
-              sizes="(max-width: 768px) 84vw, (max-width: 1200px) 48vw, 33vw"
+              sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 32vw"
               style={{ objectPosition }}
               className="object-cover"
             />
           </div>
         </div>
 
-        {/* Crisp architectural editorial panel below */}
-        <div className="flex flex-1 flex-col justify-between p-5 md:p-6">
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
           <div>
-            <div className="flex items-center justify-between gap-2">
-              {category && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {(eyebrow || category) && (
                 <span
-                  className={`text-[0.6875rem] font-semibold uppercase tracking-[0.2em] ${accentText}`}
+                  className={`inline-flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-[0.22em] ${accentText}`}
                 >
-                  {category}
+                  <span className="h-[1px] w-3.5 bg-[#C9A15B]" aria-hidden="true" />
+                  {eyebrow || category}
                 </span>
               )}
               {badge && (
-                <span className="border border-[#C9A15B]/45 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#E6C98A]">
+                <span
+                  className={`border px-2 py-0.5 text-[0.58rem] font-medium uppercase tracking-[0.16em] ${
+                    isLight
+                      ? "border-[#946B25]/35 text-[#946B25]"
+                      : "border-[#C9A15B]/35 text-[#DFC180]"
+                  }`}
+                >
                   {badge}
                 </span>
               )}
             </div>
-            {eyebrow && (
-              <p className={`mt-1 text-[0.72rem] font-medium ${mutedText}`}>
-                {eyebrow}
-              </p>
-            )}
-            <span
-              data-card-line
-              aria-hidden="true"
-              className="mt-2.5 block h-[1px] w-10 origin-left scale-x-0 bg-[#C9A15B] opacity-0"
-            />
+
             <h3
               data-card-title
-              className="mt-2 font-display text-[1.35rem] font-medium leading-[1.18] tracking-[-0.015em] md:text-[1.45rem]"
+              className="mt-2.5 font-display text-[1.22rem] font-normal leading-[1.22] tracking-[-0.01em] sm:text-[1.35rem]"
             >
               {title}
             </h3>
+
             {description && (
               <p
                 data-card-desc
@@ -537,18 +535,24 @@ export function Card({
                 {description}
               </p>
             )}
+
+            {meta && (
+              <p
+                className={`mt-2.5 text-[0.6875rem] font-medium uppercase tracking-[0.14em] opacity-75 ${mutedText}`}
+              >
+                {meta}
+              </p>
+            )}
           </div>
 
-          <div className="mt-5 flex items-end justify-between gap-3 border-t border-current/12 pt-4">
-            {renderPriceBlock(isLight)}
-
+          <div className={`mt-5 flex items-end justify-between gap-3 border-t pt-4 ${dividerClass}`}>
+            {renderPrice()}
             <span
-              data-card-arrow-btn
-              aria-hidden="true"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#C9A15B]/75 text-[#E6C98A] transition-colors duration-300 group-hover:border-[#C9A15B] group-hover:bg-[#C9A15B] group-hover:text-[#0B1220]"
+              className={`inline-flex items-center gap-1.5 border-b border-[#C9A15B]/55 pb-0.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-colors group-hover:border-[#C9A15B] ${accentText}`}
             >
+              <span>{ctaLabel || "Explore"}</span>
               <span data-card-arrow className="inline-flex">
-                <IconArrowRight size={16} />
+                <IconArrowRight size={13} />
               </span>
             </span>
           </div>

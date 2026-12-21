@@ -85,31 +85,31 @@ export function StickyCTA({ whatsappMessage }: { whatsappMessage?: string }) {
       }`}
       style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto grid max-w-lg grid-cols-12 gap-2">
+      <div className="mx-auto grid max-w-lg grid-cols-12 gap-1.5">
         <a
           href={buildWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={visible ? 0 : -1}
-          className="col-span-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-none border border-whatsapp bg-whatsapp px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-hover"
+          className="col-span-5 inline-flex h-9 items-center justify-center gap-1 rounded-none border border-whatsapp bg-whatsapp px-2.5 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-whatsapp-hover"
         >
           <span>WhatsApp</span>
         </a>
         <a
           href={`tel:${SITE_CONFIG.contact.phoneE164}`}
           tabIndex={visible ? 0 : -1}
-          className="col-span-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-none border border-ivory/25 bg-night-800 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-[#C9A15B] hover:text-[#E6C98A]"
+          className="col-span-3 inline-flex h-9 items-center justify-center gap-1 rounded-none border border-ivory/25 bg-night-800 px-2 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-ivory transition-colors hover:border-[#C9A15B] hover:text-[#E6C98A]"
         >
-          <IconPhone size={14} />
+          <IconPhone size={12} />
           <span>Call</span>
         </a>
         <Link
           href="/book-now/"
           tabIndex={visible ? 0 : -1}
-          className="col-span-4 inline-flex min-h-[44px] items-center justify-center gap-1 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#0B1220] transition-colors hover:bg-[#E6C98A]"
+          className="col-span-4 inline-flex h-9 items-center justify-center gap-1 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-2.5 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-[#0B1220] transition-colors hover:bg-[#E6C98A]"
         >
           <span>Book Now</span>
-          <IconArrowRight size={14} />
+          <IconArrowRight size={12} />
         </Link>
       </div>
     </div>

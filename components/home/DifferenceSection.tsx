@@ -74,7 +74,6 @@ export function DifferenceSection() {
             )}
             variant="whatsapp"
             size="md"
-            className="min-h-[44px]"
           >
             <span>Speak With a Dubai Planner</span>
           </Button>
@@ -82,7 +81,6 @@ export function DifferenceSection() {
             href="/about/"
             variant="secondary"
             size="md"
-            className="min-h-[44px]"
           >
             <span>About Our Team</span>
           </Button>

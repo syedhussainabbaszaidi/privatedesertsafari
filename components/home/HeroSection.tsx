@@ -237,24 +237,22 @@ export function HeroSection() {
 
           <div
             data-hero-copy
-            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3"
           >
             <Button
               href={buildWhatsAppUrl(slide.whatsappText)}
               variant="whatsapp"
-              size="lg"
-              className="min-h-[48px] w-full sm:w-auto"
+              size="md"
             >
               <span>Plan on WhatsApp</span>
             </Button>
             <Button
               href={slide.ctaHref}
               variant="gold"
-              size="lg"
-              className="min-h-[48px] w-full sm:w-auto"
+              size="md"
             >
               <span>{slide.ctaLabel}</span>
-              <IconArrowRight size={16} />
+              <IconArrowRight size={14} />
             </Button>
           </div>
         </div>

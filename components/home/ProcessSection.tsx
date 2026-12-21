@@ -132,7 +132,6 @@ export function ProcessSection() {
             href={HOME_PROCESS.ctaHref}
             variant="primary"
             size="lg"
-            className="min-h-[48px] w-full sm:w-auto"
           >
             <span>{HOME_PROCESS.ctaLabel}</span>
             <IconArrowRight size={16} />
@@ -143,7 +142,6 @@ export function ProcessSection() {
             )}
             variant="whatsapp"
             size="lg"
-            className="min-h-[48px] w-full sm:w-auto"
           >
             <span>Plan on WhatsApp</span>
           </Button>

@@ -118,7 +118,6 @@ export function SignatureExperiencesSection() {
               )}
               variant="whatsapp"
               size="md"
-              className="min-h-[44px]"
             >
               <span>Enquire on WhatsApp</span>
             </Button>
@@ -126,7 +125,6 @@ export function SignatureExperiencesSection() {
               href="/luxury-desert-dining-dubai/"
               variant="secondary"
               size="md"
-              className="min-h-[44px]"
             >
               <span>All Dining Options</span>
               <IconArrowRight size={15} />

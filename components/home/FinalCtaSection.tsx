@@ -43,7 +43,6 @@ export function FinalCtaSection() {
               href={buildWhatsAppUrl(HOME_FINAL_CTA.whatsappMessage)}
               variant="whatsapp"
               size="lg"
-              className="min-h-[48px]"
             >
               <span>Chat on WhatsApp</span>
             </Button>
@@ -51,7 +50,7 @@ export function FinalCtaSection() {
               href={`tel:${SITE_CONFIG.contact.phoneE164}`}
               variant="secondary"
               size="lg"
-              className="min-h-[48px] border-ivory/30 text-ivory hover:border-gold-300 hover:text-gold-300"
+              className="border-ivory/30 text-ivory hover:border-gold-300 hover:text-gold-300"
             >
               <IconPhone size={16} />
               <span>Call {SITE_CONFIG.contact.phoneDisplay}</span>
@@ -60,7 +59,6 @@ export function FinalCtaSection() {
               href="/book-now/"
               variant="gold"
               size="lg"
-              className="min-h-[48px]"
             >
               <span>Book Now</span>
               <IconArrowRight size={16} />

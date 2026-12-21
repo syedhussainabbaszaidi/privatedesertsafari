@@ -105,7 +105,6 @@ export function AdventuresSection() {
             href="/desert-adventures-dubai/"
             variant="gold"
             size="md"
-            className="min-h-[44px]"
           >
             <span>All Desert Adventures</span>
             <IconArrowRight size={15} />
@@ -114,7 +113,6 @@ export function AdventuresSection() {
             href="/uae-tours-cruises/"
             variant="secondary"
             size="md"
-            className="min-h-[44px]"
           >
             <span>City Tours &amp; Cruises</span>
           </Button>

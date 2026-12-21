@@ -346,11 +346,12 @@ export function Navbar() {
   const isTransparent = isHome && !scrolled && !openPillarId && !mobileOpen;
 
   return (
-    <div
-      ref={navWrapRef}
-      className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 will-change-transform`}
-      data-surface="night"
-    >
+    <>
+      <div
+        ref={navWrapRef}
+        className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 will-change-transform`}
+        data-surface="night"
+      >
       {/* Skip link */}
       <a
         href="#main-content"
@@ -471,35 +472,16 @@ export function Navbar() {
             >
               Journal
             </Link>
+            <Link
+              href="/contact/"
+              className="inline-flex h-11 items-center rounded-none px-4 text-[0.875rem] font-medium tracking-[0.03em] text-ivory/90 transition-colors hover:text-gold-300"
+            >
+              Contact
+            </Link>
           </nav>
 
-          {/* Desktop actions */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <Button
-              href={buildWhatsAppUrl()}
-              variant="whatsapp"
-              size="sm"
-              ariaLabel="Enquire on WhatsApp"
-            >
-              <span>WhatsApp</span>
-            </Button>
-            <Button href="/book-now/" variant="gold" size="sm">
-              <span>Plan Your Evening</span>
-              <IconArrowRight size={14} />
-            </Button>
-          </div>
-
-          {/* Mobile actions + animated hamburger-to-close trigger */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="inline-flex h-10 items-center justify-center rounded-none bg-whatsapp px-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white"
-            >
-              WhatsApp
-            </a>
+          {/* Mobile menu trigger only (all header buttons removed) */}
+          <div className="flex items-center lg:hidden">
             <button
               ref={menuTriggerRef}
               type="button"
@@ -514,20 +496,20 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-none border border-ivory/20 text-ivory cursor-pointer"
+              className="inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-none border border-ivory/25 text-ivory cursor-pointer"
             >
               <span
-                className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                className={`block h-[1.5px] w-4 bg-current transition-transform duration-300 ${
                   mobileOpen ? "translate-y-[7.5px] rotate-45" : ""
                 }`}
               />
               <span
-                className={`block h-[1.5px] w-5 bg-current transition-opacity duration-200 ${
+                className={`block h-[1.5px] w-4 bg-current transition-opacity duration-200 ${
                   mobileOpen ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                className={`block h-[1.5px] w-4 bg-current transition-transform duration-300 ${
                   mobileOpen ? "-translate-y-[7.5px] -rotate-45" : ""
                 }`}
               />
@@ -620,107 +602,142 @@ export function Navbar() {
           </div>
         )}
       </header>
+      </div>
 
-      {/* Mobile Level-1 Main Drawer */}
+      {/* Mobile Level-1 Main Drawer — rendered OUTSIDE navWrapRef so transforms never clip fixed positioning */}
       {mobileOpen && (
         <div
-          ref={mobileDrawerRef}
-          id="mobile-navigation-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          aria-hidden={Boolean(mobileSubPillarId)}
-          className="fixed inset-x-0 bottom-0 top-[64px] z-50 flex flex-col overflow-y-auto bg-night-900 px-5 pb-28 pt-6 text-ivory lg:hidden"
+          className="fixed inset-0 z-[70] flex justify-end bg-night-950/75 backdrop-blur-sm lg:hidden"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeAllMobile();
+          }}
         >
-          <p className="type-eyebrow mb-3 text-gold-300">Explore Experiences</p>
-          <div className="divide-y divide-ivory/10 border-y border-ivory/10">
-            {MEGA_MENU_PILLARS.map((pillar) => (
-              <div key={pillar.id} data-mobile-item>
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-expanded={mobileSubPillarId === pillar.id}
-                  aria-controls={`mobile-subdrawer-${pillar.id}`}
-                  onClick={() => setMobileSubPillarId(pillar.id)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left"
-                >
-                  <div>
-                    <span className="block font-display text-[1.4rem] font-normal leading-tight text-ivory">
-                      {pillar.label}
-                    </span>
-                    <span className="mt-1 block text-xs text-mist">
-                      {pillar.tagline}
-                    </span>
+          <div
+            ref={mobileDrawerRef}
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            aria-hidden={Boolean(mobileSubPillarId)}
+            className="flex h-[100dvh] w-full max-w-md flex-col overflow-y-auto bg-night-900 text-ivory shadow-2xl"
+          >
+            {/* Drawer Header Row */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ivory/12 bg-night-950 px-5 py-4">
+              <Link
+                href="/"
+                onClick={closeAllMobile}
+                className="flex flex-col leading-none text-ivory"
+              >
+                <span className="font-display text-base font-medium tracking-[0.18em] text-ivory">
+                  PRIVATE <span className="text-gold-300">DESERT</span>
+                </span>
+                <span className="mt-1 text-[0.58rem] font-medium uppercase tracking-[0.26em] text-mist">
+                  Safari · Dubai
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={closeAllMobile}
+                aria-label="Close navigation menu"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+              >
+                <IconClose size={17} />
+              </button>
+            </div>
+
+            <div className="flex flex-1 flex-col px-5 pb-16 pt-6">
+              <p className="type-eyebrow mb-3 text-gold-300">Explore Experiences</p>
+              <div className="divide-y divide-ivory/10 border-y border-ivory/10">
+                {MEGA_MENU_PILLARS.map((pillar) => (
+                  <div key={pillar.id} data-mobile-item>
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-expanded={mobileSubPillarId === pillar.id}
+                      aria-controls={`mobile-subdrawer-${pillar.id}`}
+                      onClick={() => setMobileSubPillarId(pillar.id)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left"
+                    >
+                      <div>
+                        <span className="block font-display text-[1.25rem] font-normal leading-tight text-ivory">
+                          {pillar.label}
+                        </span>
+                        <span className="mt-1 block text-xs text-mist">
+                          {pillar.tagline}
+                        </span>
+                      </div>
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-ivory/15 text-gold-300">
+                        <IconArrowRight size={14} />
+                      </span>
+                    </button>
                   </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-ivory/15 text-gold-300">
-                    <IconArrowRight size={15} />
-                  </span>
-                </button>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div
-            data-mobile-item
-            className="mt-6 grid grid-cols-2 gap-3 text-sm text-ivory/90"
-          >
-            <Link
-              href="/blog/"
-              onClick={closeAllMobile}
-              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
-            >
-              Travel Journal
-            </Link>
-            <Link
-              href="/tickets/"
-              onClick={closeAllMobile}
-              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
-            >
-              Tickets &amp; Parks
-            </Link>
-            <Link
-              href="/about/"
-              onClick={closeAllMobile}
-              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/contact/"
-              onClick={closeAllMobile}
-              className="rounded-none border border-ivory/12 bg-night-800 px-4 py-3 font-medium hover:border-gold-300/40"
-            >
-              Contact Office
-            </Link>
-          </div>
+              <div
+                data-mobile-item
+                className="mt-6 grid grid-cols-2 gap-2.5 text-xs text-ivory/90"
+              >
+                <Link
+                  href="/blog/"
+                  onClick={closeAllMobile}
+                  className="rounded-none border border-ivory/12 bg-night-800 px-3.5 py-3 font-medium hover:border-gold-300/40"
+                >
+                  Travel Journal
+                </Link>
+                <Link
+                  href="/tickets/"
+                  onClick={closeAllMobile}
+                  className="rounded-none border border-ivory/12 bg-night-800 px-3.5 py-3 font-medium hover:border-gold-300/40"
+                >
+                  Tickets &amp; Parks
+                </Link>
+                <Link
+                  href="/about/"
+                  onClick={closeAllMobile}
+                  className="rounded-none border border-ivory/12 bg-night-800 px-3.5 py-3 font-medium hover:border-gold-300/40"
+                >
+                  About Us
+                </Link>
+                <Link
+                  href="/contact/"
+                  onClick={closeAllMobile}
+                  className="rounded-none border border-ivory/12 bg-night-800 px-3.5 py-3 font-medium hover:border-gold-300/40"
+                >
+                  Contact Office
+                </Link>
+              </div>
 
-          <div
-            data-mobile-item
-            className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"
-          >
-            <Button
-              href={buildWhatsAppUrl()}
-              variant="whatsapp"
-              size="md"
-              className="w-full"
-            >
-              <span>WhatsApp Our Team</span>
-            </Button>
-            <Button
-              href="/book-now/"
-              variant="gold"
-              size="md"
-              className="w-full"
-            >
-              <span>Request a Proposal</span>
-              <IconArrowRight size={15} />
-            </Button>
-          </div>
+              <div
+                data-mobile-item
+                className="mt-6 grid grid-cols-2 gap-2.5"
+              >
+                <Button
+                  href={buildWhatsAppUrl()}
+                  variant="whatsapp"
+                  size="sm"
+                  className="w-full"
+                >
+                  <span>WhatsApp</span>
+                </Button>
+                <Button
+                  href="/book-now/"
+                  variant="gold"
+                  size="sm"
+                  className="w-full"
+                  onClick={closeAllMobile}
+                >
+                  <span>Book Now</span>
+                  <IconArrowRight size={13} />
+                </Button>
+              </div>
 
-          <div data-mobile-item className="mt-6 space-y-1 text-xs text-mist">
-            <p>{SITE_CONFIG.contact.phoneDisplay}</p>
-            <p>{SITE_CONFIG.contact.email}</p>
-            <p>{SITE_CONFIG.contact.address.full}</p>
+              <div data-mobile-item className="mt-6 space-y-1 text-xs text-mist">
+                <p>{SITE_CONFIG.contact.phoneDisplay}</p>
+                <p>{SITE_CONFIG.contact.email}</p>
+                <p>{SITE_CONFIG.contact.address.full}</p>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -735,21 +752,21 @@ export function Navbar() {
           aria-label={activeMobileSubPillar.label}
           onPointerDown={handleSubSwipeStart}
           onPointerUp={handleSubSwipeEnd}
-          className="fixed inset-x-0 bottom-0 top-[64px] z-[60] flex flex-col overflow-y-auto bg-night-950 pb-28 text-ivory lg:hidden"
+          className="fixed inset-0 z-[80] flex h-[100dvh] flex-col overflow-y-auto bg-night-950 pb-20 text-ivory lg:hidden"
         >
           {/* Sticky Sub-Drawer Header Row: Back + Category Title + Close */}
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ivory/12 bg-night-950/95 px-4 py-3.5 backdrop-blur-md">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ivory/12 bg-night-950/98 px-4 py-3.5 backdrop-blur-md">
             <button
               ref={subBackBtnRef}
               type="button"
               onClick={closeSubDrawer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-none border border-ivory/20 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-ivory/20 px-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-gold-300 cursor-pointer"
             >
-              <IconArrowRight size={13} className="rotate-180" />
+              <IconArrowRight size={12} className="rotate-180" />
               <span>Back</span>
             </button>
 
-            <span className="truncate font-display text-base font-medium text-ivory">
+            <span className="truncate font-display text-sm font-medium uppercase tracking-[0.12em] text-ivory">
               {activeMobileSubPillar.label}
             </span>
 
@@ -757,9 +774,9 @@ export function Navbar() {
               type="button"
               onClick={closeAllMobile}
               aria-label="Close navigation"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-ivory/20 text-ivory cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-ivory/20 text-ivory cursor-pointer"
             >
-              <IconClose size={17} />
+              <IconClose size={16} />
             </button>
           </div>
 
@@ -792,17 +809,17 @@ export function Navbar() {
               <Button
                 href={activeMobileSubPillar.hubHref}
                 variant="gold"
-                size="md"
+                size="sm"
                 className="w-full"
                 onClick={closeAllMobile}
               >
                 <span>{activeMobileSubPillar.hubLabel}</span>
-                <IconArrowRight size={15} />
+                <IconArrowRight size={13} />
               </Button>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

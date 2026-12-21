@@ -52,7 +52,6 @@ export function CategorySelectorSection() {
             )}
             variant="whatsapp"
             size="md"
-            className="min-h-[44px] w-full sm:w-auto"
           >
             <span>Ask on WhatsApp</span>
           </Button>
