@@ -18,8 +18,8 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to plan a Birthday or Anniversary Desert Dinner in Dubai.",
     hero: {
-      src: "/images/opt/hero-private-dinner.webp",
-      alt: "Private desert dinner table prepared for a birthday or anniversary in Dubai",
+      src: "/images/opt/birthday-anniversary-desert.webp",
+      alt: "Candlelit outdoor celebration dining table styled with flowers in Dubai",
     },
     facts: {
       duration: "Evening (approx. 3–5 hours)",
@@ -149,8 +149,8 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to enquire about planning a Desert Wedding or Reception in Dubai.",
     hero: {
-      src: "/images/opt/vip-desert-safari.webp",
-      alt: "Luxury private desert venue prepared for an outdoor wedding reception in Dubai",
+      src: "/images/opt/desert-wedding-dubai.webp",
+      alt: "Luxury outdoor desert wedding reception setup styled under evening lights in Dubai",
     },
     facts: {
       duration: "Sunset to late evening (custom schedule)",
@@ -280,8 +280,8 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to discuss a Corporate Desert Event in Dubai.",
     hero: {
-      src: "/images/opt/hero-vip-camp.webp",
-      alt: "Curated corporate desert event and hospitality lounge in Dubai",
+      src: "/images/opt/corporate-desert-events.webp",
+      alt: "Upscale outdoor corporate hospitality lounge and dining deck in the Dubai desert reserve",
     },
     facts: {
       duration: "Half-day, evening, or full programme",
@@ -411,8 +411,8 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to request a proposal for a Gala Dinner in Dubai.",
     hero: {
-      src: "/images/opt/hero-vip-camp.webp",
-      alt: "Luxury desert gala dinner venue illuminated beneath the Dubai night sky",
+      src: "/images/opt/gala-dinner-desert.webp",
+      alt: "Candlelit luxury gala dinner table setup for formal evening celebrations in Dubai",
     },
     facts: {
       duration: "Evening gala programme (custom)",

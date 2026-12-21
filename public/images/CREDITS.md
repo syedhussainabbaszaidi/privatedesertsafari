@@ -34,4 +34,13 @@ Responsive WebP variants (`360w` menu thumbnails, `640w`, `960w`, `1280w`, `1920
 | `yas-water-world.webp` | 1280×720 | Tickets & Parks | Private Desert Safari | Owned / Commercial |
 | `warner-bros-world.webp` | 800×512 | Tickets & Parks | Private Desert Safari | Owned / Commercial |
 | `about-event-setup.png` | 425×555 | Corporate Events card/gallery (portrait card only, not wide banner) | Private Desert Safari | Owned / Commercial |
-| `about-celebration.png` | 425×555 | Birthdays/Celebrations card/gallery (portrait card only, not wide banner) | Private Desert Safari | Owned / Commercial |
+| `about-celebration.png` | 425×555 | Legacy archive | Private Desert Safari | Owned / Commercial |
+| `desert-bbq-dinner.jpg` | 2000×1335 | Desert BBQ Dinner, Menu | Unsplash (`photo-1544025162-d76694265947`) | Unsplash License (Free Commercial) |
+| `stargazing-desert-dinner.jpg` | 2000×1333 | Stargazing Desert Dinner, Menu | Unsplash (`photo-1519608487953-e999c86e7455`) | Unsplash License (Free Commercial) |
+| `birthday-anniversary-desert.jpg` | 2000×1333 | Birthdays & Anniversaries, Home, Menu | Unsplash (`photo-1781184307914-00ea8c9b3f6f`) | Unsplash License (Free Commercial) |
+| `gala-dinner-desert.jpg` | 2000×2500 | Gala Dinners, Menu | Unsplash (`photo-1774509621816-8c097e4f2d88`) | Unsplash License (Free Commercial) |
+| `desert-proposal-setup.jpg` | 2000×3000 | Desert Proposal Dinner, Home, Menu | Unsplash (`photo-1767961054378-4092dbeb7c3b`) | Unsplash License (Free Commercial) |
+| `corporate-desert-events.jpg` | 2000×1495 | Corporate Desert Events, Home, Menu | Unsplash (`photo-1648647954806-4cd47df0a3e5`) | Unsplash License (Free Commercial) |
+| `desert-wedding-dubai.jpg` | 2000×1333 | Desert Weddings, Home, Menu | Unsplash (`photo-1519741497674-611481863552`) | Unsplash License (Free Commercial) |
+| `sunrise-desert-safari.jpg` | 2000×1336 | Morning & Sunrise Safari gallery | Unsplash (`photo-1783579192602-7d8082f042a0`) | Unsplash License (Free Commercial) |
+| `dubai-dunes-sunset-hd.jpg` | 2000×1336 | Desert gallery & banners | Unsplash (`photo-1763535375949-7055412bd678`) | Unsplash License (Free Commercial) |

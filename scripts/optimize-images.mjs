@@ -25,7 +25,7 @@ async function generateVariants(fileName) {
     const targetW = meta.width ? Math.min(w, meta.width) : w;
     await sharp(inputPath)
       .resize({ width: targetW, withoutEnlargement: true })
-      .webp({ quality: w >= 1280 ? 82 : 78, effort: 5 })
+      .webp({ quality: w >= 960 ? 86 : 82, effort: 5 })
       .toFile(outPath);
   }
 }

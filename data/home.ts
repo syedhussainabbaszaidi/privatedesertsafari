@@ -109,8 +109,8 @@ export const HOME_CATEGORIES: CategoryTile[] = [
     label: "Desert Proposal",
     tagline: "Discreet sunset reveal",
     href: "/desert-proposal-dinner-dubai/",
-    image: "/images/opt/private-desert-safari.webp",
-    imageAlt: "Secluded Dubai desert dunes for a private marriage proposal",
+    image: "/images/opt/desert-proposal-setup.webp",
+    imageAlt: "Lantern-lit desert proposal dinner setup in Dubai",
   },
   {
     id: "private-dinner",
@@ -125,16 +125,16 @@ export const HOME_CATEGORIES: CategoryTile[] = [
     label: "Birthday & Anniversary",
     tagline: "Milestone evenings",
     href: "/birthday-anniversary-desert-dinner-dubai/",
-    image: "/images/opt/vip-desert-safari.webp",
-    imageAlt: "Private desert camp prepared for a birthday or anniversary in Dubai",
+    image: "/images/opt/birthday-anniversary-desert.webp",
+    imageAlt: "Candlelit outdoor celebration table styled for a birthday or anniversary in Dubai",
   },
   {
     id: "corporate-gala",
     label: "Corporate & Gala",
     tagline: "Executive & group events",
     href: "/desert-events-dubai/",
-    image: "/images/opt/hero-vip-camp.webp",
-    imageAlt: "Corporate desert event and gala hospitality setup in Dubai",
+    image: "/images/opt/corporate-desert-events.webp",
+    imageAlt: "Corporate desert event and hospitality deck in the Dubai desert reserve",
   },
   {
     id: "desert-safari",
@@ -206,8 +206,8 @@ export const HOME_SIGNATURE_EXPERIENCES: HomeExperienceCard[] = [
     description:
       "Intimate sunset vows and open-air receptions under the Dubai desert sky, coordinated around your guest count and timeline.",
     href: "/desert-weddings-dubai/",
-    image: "/images/opt/vip-desert-safari.webp",
-    imageAlt: "Luxury private desert venue prepared for a Dubai wedding",
+    image: "/images/opt/desert-wedding-dubai.webp",
+    imageAlt: "Luxury outdoor desert wedding reception setup in Dubai",
     meta: "Bespoke Event Proposal",
   },
   {

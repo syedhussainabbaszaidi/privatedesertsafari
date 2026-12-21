@@ -279,8 +279,8 @@ export const DINING_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to plan a confidential Desert Proposal Dinner in Dubai.",
     hero: {
-      src: "/images/opt/private-desert-safari.webp",
-      alt: "Secluded Dubai desert dunes prepared for a private marriage proposal",
+      src: "/images/opt/desert-proposal-setup.webp",
+      alt: "Candlelit private desert proposal dinner table styled in Dubai dunes",
     },
     facts: {
       duration: "Evening (approx. 3–5 hours)",
@@ -410,8 +410,8 @@ export const DINING_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to enquire about a Desert BBQ Dinner in Dubai.",
     hero: {
-      src: "/images/opt/evening-desert-safari.webp",
-      alt: "Golden-hour Dubai desert landscape prepared for an open-air BBQ dinner",
+      src: "/images/opt/desert-bbq-dinner.webp",
+      alt: "Freshly grilled open-air desert BBQ dinner feast in Dubai",
     },
     facts: {
       duration: "Evening (approx. 3–5 hours)",
@@ -540,8 +540,8 @@ export const DINING_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to enquire about a Stargazing Desert Dinner in Dubai.",
     hero: {
-      src: "/images/opt/overnight-desert-safari.webp",
-      alt: "Quiet Dubai desert camp beneath a clear star-filled night sky",
+      src: "/images/opt/stargazing-desert-dinner.webp",
+      alt: "Clear star-filled night sky above the Dubai desert for stargazing dining",
     },
     facts: {
       duration: "Evening (approx. 3–5 hours)",
