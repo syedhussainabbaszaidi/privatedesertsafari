@@ -262,19 +262,13 @@
 }
 
 /* ==========================================================================
-   Cinematic Luxury Card Surfaces, Gold Gradient Mask Border & Subtle Grain
+   Architectural Luxury Card Surfaces, Sharp 0px Geometry & Subtle Grain
    ========================================================================== */
 .luxury-card {
   position: relative;
-  border-radius: 20px;
+  border-radius: 0;
   box-shadow: var(--shadow-card);
   transition: box-shadow 0.45s var(--ease-editorial);
-}
-
-@media (min-width: 768px) {
-  .luxury-card {
-    border-radius: 24px;
-  }
 }
 
 .luxury-card[data-tone="light"] {
@@ -291,19 +285,19 @@
   box-shadow: var(--shadow-card-light-hover);
 }
 
-/* Gold gradient 1px border via pseudo-element mask (fades in on hover/focus) */
+/* Gold gradient 1px architectural border via pseudo-element mask */
 .luxury-card-border {
   pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: 30;
-  border-radius: inherit;
+  border-radius: 0;
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(230, 201, 138, 0.72),
-    rgba(201, 161, 91, 0.22) 48%,
-    rgba(230, 201, 138, 0.65)
+    rgba(230, 201, 138, 0.85),
+    rgba(201, 161, 91, 0.25) 50%,
+    rgba(230, 201, 138, 0.8)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
