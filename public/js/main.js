@@ -400,7 +400,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const tkFilters = document.querySelectorAll('.tk-filter');
   const tkCols = document.querySelectorAll('.tk-col');
   const tkCountBadge = document.getElementById('tkCountBadge');
-  const hasGSAP = typeof gsap !== 'undefined';
+  const hasGSAP = typeof gsap !== 'undefined' && !document.querySelector('.pds-activity-redesign');
 
   if (tkFilters.length && tkCols.length) {
     tkFilters.forEach(function (btn) {
@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // 7. Homepage Tour Cards — GSAP Interactive Horizontal Slider (with Swipe/Drag + Progress Bar)
 document.addEventListener('DOMContentLoaded', function () {
   if (!document.getElementById('heroCine')) return; // Homepage only
-  const hasGSAP = typeof gsap !== 'undefined';
+  const hasGSAP = typeof gsap !== 'undefined' && !document.querySelector('.pds-activity-redesign');
 
   document.querySelectorAll('section.sec').forEach(function (sec) {
     const row = sec.querySelector(':scope > .container > .row');

@@ -5,6 +5,8 @@
              GSAP Height FAQ Accordion, Custom Cursor & Reduced Motion Support
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
+  // Activity landing pages use native CSS/JS motion; keep GSAP completely off these routes.
+  if (document.querySelector('.pds-activity-redesign')) return;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const preloader = document.getElementById('sitePreloader');
 
