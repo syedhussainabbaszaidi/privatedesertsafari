@@ -204,6 +204,8 @@ export function HeroSection() {
                     alt={item.imageAlt}
                     fill
                     priority={idx === 0}
+                    loading="eager"
+                    decoding="async"
                     sizes="100vw"
                     className="object-cover object-center"
                   />

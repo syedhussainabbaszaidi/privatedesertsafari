@@ -224,6 +224,8 @@ export function ExperienceTemplate({
                         src={pkgImage}
                         alt={pkgImageAlt}
                         fill
+                        loading="eager"
+                        decoding="async"
                         sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 32vw"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />

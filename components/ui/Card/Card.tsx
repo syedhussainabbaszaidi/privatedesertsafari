@@ -75,11 +75,11 @@ export function Card({
 
   const isLight = tone === "light";
   const surfaceClass = isLight
-    ? "bg-white text-[#15120F] border-[#15120F]/10 shadow-[0_14px_38px_-20px_rgba(11,18,32,0.18)]"
-    : "bg-[#0D1522] text-[#FAF6EE] border-[#C9A15B]/20 shadow-[0_18px_46px_-22px_rgba(0,0,0,0.65)]";
-  const mutedText = isLight ? "text-[#5D5348]" : "text-[#EAE2D3]/72";
-  const accentText = isLight ? "text-[#946B25]" : "text-[#DFC180]";
-  const dividerClass = isLight ? "border-[#15120F]/10" : "border-[#FAF6EE]/10";
+    ? "bg-white text-[#15120F] border-[#E4DBCC] shadow-[0_10px_30px_-18px_rgba(21,18,15,0.14)]"
+    : "bg-[#111927] text-[#FAF6EE] border-[#C9A15B]/25 shadow-[0_16px_42px_-20px_rgba(0,0,0,0.6)]";
+  const mutedText = isLight ? "text-[#6A6054]" : "text-[#EAE2D3]/75";
+  const accentText = isLight ? "text-[#9A6F26]" : "text-[#DFC180]";
+  const dividerClass = isLight ? "border-[#ECE4D7]" : "border-[#FAF6EE]/12";
 
   const LinkWrapper = ({
     children,
@@ -154,50 +154,56 @@ export function Card({
           className="h-[2px] w-full bg-[#C9A15B]/35 transition-colors duration-300 group-hover:bg-[#C9A15B]"
         />
         <LinkWrapper linkClass="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A15B]">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECE5D8]">
             <div data-card-img className="relative h-full w-full will-change-transform">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 priority={priority}
-                sizes="(max-width: 768px) 46vw, 280px"
+                loading="eager"
+                decoding="async"
+                sizes="(max-width: 768px) 76vw, (max-width: 1200px) 44vw, 25vw"
                 style={{ objectPosition }}
                 className="object-cover"
               />
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
+          <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
             <div>
+              <span
+                aria-hidden="true"
+                className="mb-2.5 block h-[1px] w-7 bg-[#C9A15B] transition-all duration-300 group-hover:w-12"
+              />
               <h3
                 data-card-title
-                className="font-display text-[0.9375rem] font-medium leading-snug line-clamp-1 sm:text-[1.05rem]"
+                className="font-display text-[1.125rem] font-normal leading-snug tracking-[-0.01em] line-clamp-1 sm:text-[1.2rem]"
               >
                 {title}
               </h3>
               {description && (
                 <p
                   data-card-desc
-                  className={`mt-1 text-[0.75rem] font-light leading-snug line-clamp-1 ${mutedText}`}
+                  className={`mt-1 text-[0.8125rem] font-light leading-relaxed line-clamp-1 ${mutedText}`}
                 >
                   {description}
                 </p>
               )}
             </div>
 
-            <div className={`mt-3 flex items-center justify-between gap-2 border-t pt-2.5 ${dividerClass}`}>
+            <div className={`mt-4 flex items-center justify-between gap-2 border-t pt-3 ${dividerClass}`}>
               <span
-                className={`text-[0.65rem] font-medium uppercase tracking-[0.16em] ${accentText}`}
+                className={`text-[0.6875rem] font-medium uppercase tracking-[0.16em] ${accentText}`}
               >
-                {priceAED !== undefined ? `AED ${priceAED.toLocaleString("en-US")}` : "Bespoke"}
+                {priceAED !== undefined ? `From AED ${priceAED.toLocaleString("en-US")}` : "Tailored Quote"}
               </span>
               <span
                 data-card-arrow
                 aria-hidden="true"
                 className={`inline-flex shrink-0 ${accentText}`}
               >
-                <IconArrowRight size={13} />
+                <IconArrowRight size={14} />
               </span>
             </div>
           </div>
@@ -228,6 +234,8 @@ export function Card({
                 alt={image.alt}
                 fill
                 priority={priority}
+                loading="eager"
+                decoding="async"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 style={{ objectPosition }}
                 className="object-cover"
@@ -310,6 +318,8 @@ export function Card({
                 alt={image.alt}
                 fill
                 priority={priority}
+                loading="eager"
+                decoding="async"
                 sizes="(max-width: 768px) 100vw, 42vw"
                 style={{ objectPosition }}
                 className="object-cover"
@@ -395,6 +405,8 @@ export function Card({
                 alt={image.alt}
                 fill
                 priority={priority}
+                loading="eager"
+                decoding="async"
                 sizes="(max-width: 768px) 86vw, (max-width: 1200px) 60vw, 55vw"
                 style={{ objectPosition }}
                 className="object-cover"
@@ -489,6 +501,8 @@ export function Card({
               alt={image.alt}
               fill
               priority={priority}
+              loading="eager"
+              decoding="async"
               sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 32vw"
               style={{ objectPosition }}
               className="object-cover"

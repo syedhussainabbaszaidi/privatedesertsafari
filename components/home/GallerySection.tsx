@@ -164,6 +164,8 @@ export function GallerySection() {
                     src={item.src}
                     alt={item.alt}
                     fill
+                    loading="eager"
+                    decoding="async"
                     sizes="(max-width: 768px) 78vw, 50vw"
                     className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />

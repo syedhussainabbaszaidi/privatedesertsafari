@@ -78,7 +78,7 @@ export function SignatureExperiencesSection() {
             >
               <Card
                 variant="featured"
-                tone="dark"
+                tone="light"
                 href={item.href}
                 image={{ src: item.image, alt: item.imageAlt }}
                 category={item.category}

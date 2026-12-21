@@ -39,6 +39,8 @@ export function ImageFrame({
           fill
           sizes={sizes}
           priority={priority}
+          loading="eager"
+          decoding="async"
           className={`object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${imgClassName}`.trim()}
         />
       </div>
