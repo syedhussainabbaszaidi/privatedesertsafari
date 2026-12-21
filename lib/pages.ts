@@ -13,7 +13,16 @@ function getFile(slug: string) {
   const file = slug ? slug + ".html" : "index.html";
   return path.join(contentDir, file);
 }
-export const MIGRATED_SLUGS = new Set<string>([""]);
+export const MIGRATED_SLUGS = new Set<string>([
+  "",
+  "luxury-desert-dining-dubai",
+  "private-desert-dinner-dubai",
+  "romantic-desert-dinner-dubai",
+  "desert-proposal-dinner-dubai",
+  "desert-bbq-dinner-dubai",
+  "stargazing-desert-dinner-dubai",
+  "vip-desert-camp-dining-dubai",
+]);
 
 export function getAllSlugs() {
   return fs
