@@ -138,8 +138,9 @@ export function StaggerGroup({
       mm.add(GSAP_MEDIA.motion, () => {
         gsap.from(targets, {
           opacity: 0,
-          y: 24,
-          duration: GSAP_DURATION.base,
+          y: 40,
+          scale: 0.98,
+          duration: 0.9,
           stagger,
           ease: GSAP_EASE.editorial,
           clearProps: "transform,opacity",

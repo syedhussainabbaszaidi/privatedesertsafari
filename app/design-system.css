@@ -39,6 +39,18 @@
   --shadow-lift: 0 24px 60px rgb(28 25 21 / 0.14);
   --shadow-dark: 0 24px 60px rgb(0 0 0 / 0.35);
 
+  /* Cinematic Luxury Card Tokens */
+  --card-night: #0B1220;
+  --card-charcoal: #121826;
+  --card-sand: #E9D8B8;
+  --card-ivory: #FAF6EE;
+  --card-gold: #C9A15B;
+  --card-gold-hi: #E6C98A;
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 20px 50px -18px rgba(201, 161, 91, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-light: 0 10px 30px -14px rgba(11, 18, 32, 0.16), 0 2px 6px rgba(11, 18, 32, 0.06);
+  --shadow-card-light-hover: 0 22px 50px -18px rgba(201, 161, 91, 0.28), 0 12px 30px -14px rgba(11, 18, 32, 0.18);
+
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -248,3 +260,65 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Cinematic Luxury Card Surfaces, Gold Gradient Mask Border & Subtle Grain
+   ========================================================================== */
+.luxury-card {
+  position: relative;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.45s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .luxury-card {
+    border-radius: 24px;
+  }
+}
+
+.luxury-card[data-tone="light"] {
+  box-shadow: var(--shadow-card-light);
+}
+
+.luxury-card:hover,
+.luxury-card:focus-within {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.luxury-card[data-tone="light"]:hover,
+.luxury-card[data-tone="light"]:focus-within {
+  box-shadow: var(--shadow-card-light-hover);
+}
+
+/* Gold gradient 1px border via pseudo-element mask (fades in on hover/focus) */
+.luxury-card-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(230, 201, 138, 0.72),
+    rgba(201, 161, 91, 0.22) 48%,
+    rgba(230, 201, 138, 0.65)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+}
+
+/* Ultra-subtle film grain overlay (~4.5% opacity, tiny inline SVG data URI) */
+.luxury-card-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
