@@ -136,8 +136,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
   {
     id: "adventures",
     label: "Adventures & Tours",
-    hubHref: "/evening-desert-safari/",
-    hubLabel: "Explore desert safaris",
+    hubHref: "/desert-adventures-dubai/",
+    hubLabel: "Explore all desert adventures",
     featured: {
       eyebrow: "Open Dunes",
       title: "Evening & Red Dunes Safari",

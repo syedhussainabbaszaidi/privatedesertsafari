@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { TOUR_PRICING, MENU_PRICE_OVERRIDES } from "./tour-pricing";
 import { enhanceTourPage } from "./experience-enhancer";
+import { ACTIVE_REDIRECT_SLUGS } from "@/data/redirects";
 
 const contentDir = path.join(process.cwd(), "content");
 export type PageData = { slug: string; title: string; description: string; html: string; scripts: { src?: string; code?: string }[] };
@@ -27,6 +28,15 @@ export const MIGRATED_SLUGS = new Set<string>([
   "desert-weddings-dubai",
   "corporate-desert-events-dubai",
   "gala-dinner-dubai",
+  "desert-adventures-dubai",
+  "evening-desert-safari",
+  "morning-desert-safari",
+  "overnight-desert-safari",
+  "hummer-desert-safari",
+  "quad-bike-ride",
+  "buggy-ride",
+  "hot-air-balloon-dubai",
+  "dubai-helicopter-skyline-tour",
 ]);
 
 export function getAllSlugs() {
@@ -38,12 +48,16 @@ export function getAllSlugs() {
         file !== "christmas-offers.html" &&
         file !== "offers.html"
     )
-    .map((file) => (file === "index.html" ? [] : [file.replace(/\.html$/, "")]));
+    .map((file) => (file === "index.html" ? [] : [file.replace(/\.html$/, "")]))
+    .filter((slug) => slug.length === 0 || !ACTIVE_REDIRECT_SLUGS.has(slug.join("/")));
 }
 
 export function getLegacySlugs() {
   return getAllSlugs().filter(
-    (slug) => slug.length > 0 && !MIGRATED_SLUGS.has(slug.join("/"))
+    (slug) =>
+      slug.length > 0 &&
+      !MIGRATED_SLUGS.has(slug.join("/")) &&
+      !ACTIVE_REDIRECT_SLUGS.has(slug.join("/"))
   );
 }
 export function getPage(slug: string): PageData | null {

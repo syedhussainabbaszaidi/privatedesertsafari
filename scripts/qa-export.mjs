@@ -1,20 +1,34 @@
 import fs from "node:fs";
 
-const routes = [""];
+const allDirs = [""];
 for (const entry of fs.readdirSync("out", { withFileTypes: true })) {
   if (
     entry.isDirectory() &&
     entry.name !== "404" &&
     fs.existsSync(`out/${entry.name}/index.html`)
   ) {
-    routes.push(entry.name);
+    allDirs.push(entry.name);
   }
 }
 
-for (const route of routes) {
+const routes = [];
+let redirectCount = 0;
+
+for (const route of allDirs) {
   const file = route ? `out/${route}/index.html` : "out/index.html";
   if (!fs.existsSync(file)) throw new Error(`Missing exported route: ${file}`);
   const html = fs.readFileSync(file, "utf8");
+  if (html.includes('<meta name="pds-redirect" content="true"')) {
+    redirectCount++;
+    const canonical =
+      (html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) ||
+        [])[1] || "";
+    if (!canonical || canonical.includes("/privatedesertsafari/privatedesertsafari/")) {
+      throw new Error(`Invalid redirect canonical on ${route}: ${canonical}`);
+    }
+    continue;
+  }
+  routes.push(route);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) {
     throw new Error(`${route || "home"} has ${h1Count} H1 tags; expected 1`);
@@ -73,7 +87,7 @@ const homeHasHotlink = homeHtml.includes("desertdinnerdubai.com");
 const homeHasBootstrap = homeHtml.includes("bootstrap.min.css");
 const homeHasThree = homeHtml.includes("three.min.js");
 
-console.log(`QA PASSED for ${routes.length} exported routes.`);
+console.log(`QA PASSED for ${routes.length} canonical routes + ${redirectCount} redirect stubs.`);
 console.log(`Home canonical: ${homeCanonical}`);
 console.log(`Home HTML size: ${Math.round(homeHtml.length / 1024)} KB`);
 console.log(
