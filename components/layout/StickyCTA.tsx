@@ -1,63 +1,117 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { buildWhatsAppUrl } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import {
-  GSAP_DURATION,
-  GSAP_EASE,
-  GSAP_MEDIA,
-  gsap,
-  useGSAP,
-} from "@/lib/gsap";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+  IconArrowRight,
+  IconPhone,
+  IconWhatsApp,
+} from "@/components/ui/Icon";
 
+/**
+ * Persistent mobile-only 3-action conversion bar: WhatsApp | Call | Book Now.
+ * - Appears after scrolling past the hero on Home (or after 220px on inner pages)
+ * - Hides cleanly when:
+ *   1. Mobile navigation drawer or Gallery lightbox is open
+ *   2. User is typing inside an input/select/textarea
+ *   3. Footer is visible in the viewport (never covers footer links)
+ * - Respects iOS safe-area insets and >= 44px tap targets.
+ */
 export function StickyCTA({ whatsappMessage }: { whatsappMessage?: string }) {
-  const barRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const [pastHero, setPastHero] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
 
-  useGSAP(
-    () => {
-      const el = barRef.current;
-      if (!el) return;
+  useEffect(() => {
+    const threshold = pathname === "/" ? Math.round(window.innerHeight * 0.72) : 220;
+    const onScroll = () => setPastHero(window.scrollY > threshold);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
-      const mm = gsap.matchMedia();
-      mm.add(GSAP_MEDIA.motion, () => {
-        gsap.from(el, {
-          yPercent: 100,
-          opacity: 0,
-          duration: GSAP_DURATION.fast,
-          delay: 0.4,
-          ease: GSAP_EASE.editorial,
-          clearProps: "transform,opacity",
-        });
-      });
-    },
-    { scope: barRef }
-  );
+  useEffect(() => {
+    const syncOverlay = () => {
+      setOverlayOpen(
+        Boolean(
+          document.body.dataset.pdsDrawerOpen ||
+            document.body.dataset.pdsLightboxOpen
+        )
+      );
+    };
+    syncOverlay();
+    window.addEventListener("pds:overlay-change", syncOverlay);
+    return () => window.removeEventListener("pds:overlay-change", syncOverlay);
+  }, []);
+
+  useEffect(() => {
+    const onFocusIn = (e: FocusEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+        setInputFocused(true);
+      }
+    };
+    const onFocusOut = () => setInputFocused(false);
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => setFooterVisible(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.05 }
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const visible = pastHero && !overlayOpen && !inputFocused && !footerVisible;
 
   return (
     <div
-      ref={barRef}
       aria-label="Quick booking actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-ivory/12 bg-night-950/95 px-3 py-2.5 backdrop-blur-md lg:hidden"
+      aria-hidden={!visible}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-ivory/15 bg-night-950/95 px-3 pt-2.5 shadow-[0_-8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform duration-300 ease-out lg:hidden ${
+        visible ? "translate-y-0" : "pointer-events-none translate-y-full"
+      }`}
       style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
+      <div className="mx-auto grid max-w-lg grid-cols-12 gap-2">
         <a
           href={buildWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-whatsapp px-4 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+          tabIndex={visible ? 0 : -1}
+          className="col-span-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-whatsapp px-3 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-whatsapp-hover"
         >
-          <IconWhatsApp size={17} />
+          <IconWhatsApp size={16} />
           <span>WhatsApp</span>
+        </a>
+        <a
+          href={`tel:${SITE_CONFIG.contact.phoneE164}`}
+          tabIndex={visible ? 0 : -1}
+          className="col-span-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-ivory/20 bg-night-800 px-2.5 text-[0.8125rem] font-medium text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+        >
+          <IconPhone size={15} />
+          <span>Call</span>
         </a>
         <Link
           href="/book-now/"
-          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-gold-300 px-4 text-sm font-semibold text-night-900 transition-colors hover:bg-gold-400"
+          tabIndex={visible ? 0 : -1}
+          className="col-span-4 inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-gold-300 px-3 text-[0.8125rem] font-semibold text-night-900 transition-colors hover:bg-gold-400"
         >
           <span>Book Now</span>
-          <IconArrowRight size={15} />
+          <IconArrowRight size={14} />
         </Link>
       </div>
     </div>

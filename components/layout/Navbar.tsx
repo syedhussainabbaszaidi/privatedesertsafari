@@ -180,11 +180,19 @@ export function Navbar() {
     };
   }, [mobileOpen, mobileSubPillarId, closeAllMobile, closeSubDrawer]);
 
-  // Lock body scroll when mobile drawer is open
+  // Lock body scroll & signal overlay state (hides mobile StickyCTA while drawer is open)
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen) {
+      document.body.dataset.pdsDrawerOpen = "true";
+    } else {
+      delete document.body.dataset.pdsDrawerOpen;
+    }
+    window.dispatchEvent(new Event("pds:overlay-change"));
     return () => {
       document.body.style.overflow = "";
+      delete document.body.dataset.pdsDrawerOpen;
+      window.dispatchEvent(new Event("pds:overlay-change"));
     };
   }, [mobileOpen]);
 
@@ -335,10 +343,13 @@ export function Navbar() {
     }
   }
 
+  const isHome = pathname === "/";
+  const isTransparent = isHome && !scrolled && !openPillarId && !mobileOpen;
+
   return (
     <div
       ref={navWrapRef}
-      className="sticky top-0 z-50 will-change-transform"
+      className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 will-change-transform`}
       data-surface="night"
     >
       {/* Skip link */}
@@ -387,12 +398,12 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main sticky header */}
+      {/* Main sticky header — transparent over Home hero, solid blurred on scroll */}
       <header
         className={`border-b transition-all duration-300 ${
-          scrolled || openPillarId
-            ? "border-ivory/12 bg-night-900/95 backdrop-blur-md"
-            : "border-ivory/8 bg-night-900/88 backdrop-blur-sm"
+          isTransparent
+            ? "border-transparent bg-gradient-to-b from-night-950/75 via-night-950/35 to-transparent"
+            : "border-ivory/12 bg-night-900/95 backdrop-blur-md"
         }`}
       >
         <div
