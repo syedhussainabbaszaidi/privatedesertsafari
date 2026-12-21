@@ -6,13 +6,18 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { MEGA_MENU_PILLARS, type MegaMenuPillar } from "@/data/nav";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
+import {
+  GSAP_DURATION,
+  GSAP_EASE,
+  GSAP_MEDIA,
+  gsap,
+  useGSAP,
+} from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
 import {
   IconArrowRight,
   IconChevronDown,
-  IconClose,
   IconMail,
-  IconMenu,
   IconPhone,
   IconWhatsApp,
 } from "@/components/ui/Icon";
@@ -23,25 +28,72 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>("dining");
   const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
+
+  const navWrapRef = useRef<HTMLDivElement>(null);
+  const megaPanelRef = useRef<HTMLDivElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const lastScrollY = useRef(0);
+  const isHiddenRef = useRef(false);
 
   const activePillar: MegaMenuPillar | undefined = MEGA_MENU_PILLARS.find(
     (p) => p.id === openPillarId
   );
 
+  // Close menus on route change
   useEffect(() => {
     setOpenPillarId(null);
     setMobileOpen(false);
   }, [pathname]);
 
+  // Sticky scroll behaviour: shrink/blur + hide on scroll down, show on scroll up
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      if (reduced || openPillarId || mobileOpen) {
+        if (isHiddenRef.current && navWrapRef.current) {
+          gsap.to(navWrapRef.current, {
+            yPercent: 0,
+            duration: 0.3,
+            ease: GSAP_EASE.editorial,
+            overwrite: "auto",
+          });
+          isHiddenRef.current = false;
+        }
+        lastScrollY.current = y;
+        return;
+      }
+
+      const delta = y - lastScrollY.current;
+      if (y > 140 && delta > 8 && !isHiddenRef.current && navWrapRef.current) {
+        isHiddenRef.current = true;
+        gsap.to(navWrapRef.current, {
+          yPercent: -100,
+          duration: 0.38,
+          ease: GSAP_EASE.editorial,
+          overwrite: "auto",
+        });
+      } else if ((delta < -6 || y <= 80) && isHiddenRef.current && navWrapRef.current) {
+        isHiddenRef.current = false;
+        gsap.to(navWrapRef.current, {
+          yPercent: 0,
+          duration: 0.38,
+          ease: GSAP_EASE.editorial,
+          overwrite: "auto",
+        });
+      }
+      lastScrollY.current = y;
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [openPillarId, mobileOpen]);
 
+  // Close on Escape and outside click
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -50,7 +102,7 @@ export function Navbar() {
       }
     };
     const onPointerDown = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+      if (navWrapRef.current && !navWrapRef.current.contains(e.target as Node)) {
         setOpenPillarId(null);
       }
     };
@@ -62,6 +114,7 @@ export function Navbar() {
     };
   }, []);
 
+  // Lock body scroll when mobile drawer is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -69,9 +122,86 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  // GSAP MegaMenu entrance animation (fade + translate + staggered items)
+  useGSAP(
+    () => {
+      if (!activePillar || !megaPanelRef.current) return;
+      const mm = gsap.matchMedia();
+      mm.add(GSAP_MEDIA.motion, () => {
+        const panel = megaPanelRef.current!;
+        const items = panel.querySelectorAll<HTMLElement>("[data-mega-item]");
+        gsap.fromTo(
+          panel,
+          { opacity: 0, y: -10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: GSAP_DURATION.fast,
+            ease: GSAP_EASE.editorial,
+            clearProps: "transform,opacity",
+          }
+        );
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 8 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.38,
+              stagger: 0.03,
+              ease: GSAP_EASE.editorial,
+              clearProps: "transform,opacity",
+            }
+          );
+        }
+      });
+    },
+    { scope: megaPanelRef, dependencies: [openPillarId] }
+  );
+
+  // GSAP MobileMenu slide-in + staggered links
+  useGSAP(
+    () => {
+      if (!mobileOpen || !mobileDrawerRef.current) return;
+      const mm = gsap.matchMedia();
+      mm.add(GSAP_MEDIA.motion, () => {
+        const drawer = mobileDrawerRef.current!;
+        const items = drawer.querySelectorAll<HTMLElement>("[data-mobile-item]");
+        gsap.fromTo(
+          drawer,
+          { xPercent: 100, opacity: 0.6 },
+          {
+            xPercent: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: GSAP_EASE.expo,
+            clearProps: "transform,opacity",
+          }
+        );
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, x: 16 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.4,
+              stagger: 0.045,
+              delay: 0.08,
+              ease: GSAP_EASE.editorial,
+              clearProps: "transform,opacity",
+            }
+          );
+        }
+      });
+    },
+    { scope: mobileDrawerRef, dependencies: [mobileOpen] }
+  );
+
   function scheduleClose() {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = window.setTimeout(() => setOpenPillarId(null), 140);
+    closeTimerRef.current = window.setTimeout(() => setOpenPillarId(null), 160);
   }
 
   function cancelClose() {
@@ -79,7 +209,11 @@ export function Navbar() {
   }
 
   return (
-    <div ref={navRef} className="sticky top-0 z-50" data-surface="night">
+    <div
+      ref={navWrapRef}
+      className="sticky top-0 z-50 will-change-transform"
+      data-surface="night"
+    >
       {/* Skip link for keyboard navigation */}
       <a
         href="#main-content"
@@ -89,7 +223,11 @@ export function Navbar() {
       </a>
 
       {/* Slim desktop utility top bar */}
-      <div className="hidden border-b border-ivory/10 bg-night-950 text-mist lg:block">
+      <div
+        className={`hidden border-b border-ivory/10 bg-night-950 text-mist transition-all duration-300 lg:block ${
+          scrolled ? "h-0 overflow-hidden border-b-0 opacity-0" : "h-9 opacity-100"
+        }`}
+      >
         <div className="container-editorial flex h-9 items-center justify-between text-xs tracking-wide">
           <div className="flex items-center gap-6">
             <a
@@ -124,23 +262,27 @@ export function Navbar() {
 
       {/* Main sticky header */}
       <header
-        className={`border-b transition-colors duration-300 ${
+        className={`border-b transition-all duration-300 ${
           scrolled || openPillarId
             ? "border-ivory/12 bg-night-900/95 backdrop-blur-md"
             : "border-ivory/8 bg-night-900/88 backdrop-blur-sm"
         }`}
       >
-        <div className="container-editorial flex h-[74px] items-center justify-between gap-6">
+        <div
+          className={`container-editorial flex items-center justify-between gap-6 transition-all duration-300 ${
+            scrolled ? "h-[64px]" : "h-[74px]"
+          }`}
+        >
           {/* Editorial brand wordmark */}
           <Link
             href="/"
             className="group flex flex-col leading-none text-ivory"
             aria-label="Private Desert Safari — Home"
           >
-            <span className="font-display text-[1.35rem] font-medium tracking-[0.14em] text-ivory transition-colors group-hover:text-gold-300 sm:text-[1.45rem]">
+            <span className="font-display text-[1.2rem] font-medium tracking-[0.18em] text-ivory transition-colors group-hover:text-gold-300 sm:text-[1.3rem]">
               PRIVATE <span className="text-gold-300">DESERT</span>
             </span>
-            <span className="mt-1 text-[0.625rem] font-medium uppercase tracking-[0.26em] text-mist">
+            <span className="mt-1 text-[0.625rem] font-medium uppercase tracking-[0.28em] text-mist">
               Safari · Dubai
             </span>
           </Link>
@@ -163,12 +305,13 @@ export function Navbar() {
                 >
                   <button
                     type="button"
+                    aria-haspopup="true"
                     aria-expanded={isOpen}
                     aria-controls={`mega-panel-${pillar.id}`}
                     onClick={() =>
                       setOpenPillarId(isOpen ? null : pillar.id)
                     }
-                    className={`inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.02em] transition-colors cursor-pointer ${
+                    className={`inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.03em] transition-colors cursor-pointer ${
                       isOpen
                         ? "text-gold-300"
                         : "text-ivory/90 hover:text-gold-300"
@@ -188,7 +331,7 @@ export function Navbar() {
 
             <Link
               href="/blog/"
-              className="inline-flex h-11 items-center rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.02em] text-ivory/90 transition-colors hover:text-gold-300"
+              className="inline-flex h-11 items-center rounded-[var(--radius-sm)] px-4 text-[0.875rem] font-medium tracking-[0.03em] text-ivory/90 transition-colors hover:text-gold-300"
             >
               Journal
             </Link>
@@ -211,7 +354,7 @@ export function Navbar() {
             </Button>
           </div>
 
-          {/* Mobile menu trigger */}
+          {/* Mobile actions + animated hamburger-to-close icon */}
           <div className="flex items-center gap-2 lg:hidden">
             <a
               href={buildWhatsAppUrl()}
@@ -228,9 +371,23 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-ivory/15 text-ivory"
+              className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-ivory/15 text-ivory cursor-pointer"
             >
-              {mobileOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
+              <span
+                className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                  mobileOpen ? "translate-y-[7.5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-[1.5px] w-5 bg-current transition-opacity duration-200 ${
+                  mobileOpen ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ${
+                  mobileOpen ? "-translate-y-[7.5px] -rotate-45" : ""
+                }`}
+              />
             </button>
           </div>
         </div>
@@ -238,22 +395,25 @@ export function Navbar() {
         {/* Desktop MegaMenu panel */}
         {activePillar && (
           <div
+            ref={megaPanelRef}
             id={`mega-panel-${activePillar.id}`}
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
             className="hidden border-t border-ivory/10 bg-night-900/98 shadow-[var(--shadow-dark)] backdrop-blur-lg lg:block"
           >
             <div className="container-editorial grid grid-cols-12 gap-8 py-9">
-              {/* Two structured link groups */}
               <div className="col-span-7 grid grid-cols-2 gap-8">
                 {activePillar.groups.map((group) => (
                   <div key={group.heading}>
-                    <p className="type-eyebrow mb-4 text-gold-300">
+                    <p
+                      data-mega-item
+                      className="type-eyebrow mb-4 text-gold-300"
+                    >
                       {group.heading}
                     </p>
                     <ul className="space-y-1.5">
                       {group.items.map((item) => (
-                        <li key={item.href + item.label}>
+                        <li key={item.href + item.label} data-mega-item>
                           <Link
                             href={item.href}
                             onClick={() => setOpenPillarId(null)}
@@ -281,7 +441,10 @@ export function Navbar() {
                   </div>
                 ))}
 
-                <div className="col-span-2 border-t border-ivory/10 pt-4">
+                <div
+                  data-mega-item
+                  className="col-span-2 border-t border-ivory/10 pt-4"
+                >
                   <Link
                     href={activePillar.hubHref}
                     onClick={() => setOpenPillarId(null)}
@@ -294,7 +457,7 @@ export function Navbar() {
               </div>
 
               {/* Editorial featured card */}
-              <div className="col-span-5">
+              <div data-mega-item className="col-span-5">
                 <Link
                   href={activePillar.featured.href}
                   onClick={() => setOpenPillarId(null)}
@@ -305,7 +468,7 @@ export function Navbar() {
                     alt={activePillar.featured.imageAlt}
                     fill
                     sizes="420px"
-                    className="object-cover transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-night-950/92 via-night-950/45 to-night-950/15" />
                   <div className="relative z-10">
@@ -333,27 +496,28 @@ export function Navbar() {
         )}
       </header>
 
-      {/* Mobile full-height sheet */}
+      {/* Mobile full-height GSAP slide-in drawer */}
       {mobileOpen && (
         <div
+          ref={mobileDrawerRef}
           id="mobile-navigation-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 bottom-0 top-[74px] z-50 flex flex-col overflow-y-auto bg-night-900 px-5 pb-28 pt-6 text-ivory lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[64px] z-50 flex flex-col overflow-y-auto bg-night-900 px-5 pb-28 pt-6 text-ivory lg:hidden"
         >
           <div className="divide-y divide-ivory/10">
             {MEGA_MENU_PILLARS.map((pillar) => {
               const expanded = mobileExpanded === pillar.id;
               return (
-                <div key={pillar.id} className="py-3">
+                <div key={pillar.id} data-mobile-item className="py-3">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     onClick={() =>
                       setMobileExpanded(expanded ? null : pillar.id)
                     }
-                    className="flex w-full items-center justify-between py-2 text-left font-display text-2xl text-ivory"
+                    className="flex w-full items-center justify-between py-2 text-left font-display text-2xl font-normal text-ivory cursor-pointer"
                   >
                     <span>{pillar.label}</span>
                     <IconChevronDown
@@ -397,19 +561,37 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-ivory/10 pt-6 text-sm text-mist">
-            <Link href="/blog/" onClick={() => setMobileOpen(false)} className="hover:text-ivory">
+          <div
+            data-mobile-item
+            className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-ivory/10 pt-6 text-sm text-mist"
+          >
+            <Link
+              href="/blog/"
+              onClick={() => setMobileOpen(false)}
+              className="hover:text-ivory"
+            >
               Journal
             </Link>
-            <Link href="/about/" onClick={() => setMobileOpen(false)} className="hover:text-ivory">
+            <Link
+              href="/about/"
+              onClick={() => setMobileOpen(false)}
+              className="hover:text-ivory"
+            >
               About
             </Link>
-            <Link href="/contact/" onClick={() => setMobileOpen(false)} className="hover:text-ivory">
+            <Link
+              href="/contact/"
+              onClick={() => setMobileOpen(false)}
+              className="hover:text-ivory"
+            >
               Contact
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div
+            data-mobile-item
+            className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"
+          >
             <Button
               href={buildWhatsAppUrl()}
               variant="whatsapp"
@@ -430,7 +612,7 @@ export function Navbar() {
             </Button>
           </div>
 
-          <div className="mt-6 space-y-1.5 text-xs text-mist">
+          <div data-mobile-item className="mt-6 space-y-1.5 text-xs text-mist">
             <p>{SITE_CONFIG.contact.phoneDisplay}</p>
             <p>{SITE_CONFIG.contact.email}</p>
             <p>{SITE_CONFIG.contact.address.full}</p>
