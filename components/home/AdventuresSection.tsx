@@ -1,12 +1,22 @@
-import { HOME_ADVENTURES } from "@/data/home";
+"use client";
+
+import { useRef } from "react";
+import { HOME_ADVENTURES_CAROUSEL } from "@/data/home";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Button } from "@/components/ui/Button";
 import { UnifiedCard } from "@/components/ui/UnifiedCard";
-import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
+import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { IconArrowRight } from "@/components/ui/Icon";
 
 export function AdventuresSection() {
-  const { heroCard } = HOME_ADVENTURES;
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  function scrollByCard(direction: -1 | 1) {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.78);
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  }
 
   return (
     <section
@@ -17,49 +27,77 @@ export function AdventuresSection() {
       <div className="container-editorial">
         <Reveal>
           <SectionHeader
-            eyebrow={HOME_ADVENTURES.eyebrow}
-            title={HOME_ADVENTURES.title}
-            lead={HOME_ADVENTURES.lead}
+            eyebrow="Safaris, Buggies, Cruises & Tours"
+            title="Explore More Across Dubai & the UAE"
+            lead="Transparent starting rates in AED. Your written quote confirms pickup options and exact inclusions before payment."
             headingId="adventures-heading"
             action={
-              <Button href="/desert-adventures-dubai/" variant="gold" size="md">
-                <span>{HOME_ADVENTURES.ctaLabel}</span>
-                <IconArrowRight size={15} />
-              </Button>
+              <div className="hidden items-center gap-2 sm:flex">
+                <button
+                  type="button"
+                  onClick={() => scrollByCard(-1)}
+                  aria-label="Scroll adventures left"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+                >
+                  <IconArrowRight size={15} className="rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollByCard(1)}
+                  aria-label="Scroll adventures right"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+                >
+                  <IconArrowRight size={15} />
+                </button>
+              </div>
             }
           />
         </Reveal>
 
-        <Reveal delay={0.07} className="mt-12">
-          <UnifiedCard
-            variant="featured"
-            href={heroCard.href}
-            image={heroCard.image}
-            imageAlt={heroCard.imageAlt}
-            category={heroCard.eyebrow}
-            title={heroCard.title}
-            description={heroCard.description}
-            priceFromAED={heroCard.priceFromAED}
-            ctaLabel="Discover Dune Buggies"
-          />
-        </Reveal>
-
-        <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {HOME_ADVENTURES.cards.map((card) => (
-            <UnifiedCard
-              key={card.href}
-              variant="default"
-              category={card.category}
-              title={card.title}
-              description={card.description}
-              href={card.href}
-              image={card.image}
-              imageAlt={card.imageAlt}
-              priceFromAED={card.priceFromAED}
-              ctaLabel="Discover"
-            />
+        {/* Compact swipeable horizontal carousel with peeking next card */}
+        <div
+          ref={trackRef}
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+        >
+          {HOME_ADVENTURES_CAROUSEL.map((card) => (
+            <div
+              key={card.id}
+              className="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[31.5%]"
+            >
+              <UnifiedCard
+                variant="default"
+                category={card.category}
+                title={card.title}
+                description={card.description}
+                href={card.href}
+                image={card.image}
+                imageAlt={card.imageAlt}
+                priceFromAED={card.priceFromAED}
+                ctaLabel="Explore"
+              />
+            </div>
           ))}
-        </StaggerGroup>
+        </div>
+
+        <Reveal delay={0.08} className="mt-6 flex flex-wrap items-center gap-3">
+          <Button
+            href="/desert-adventures-dubai/"
+            variant="gold"
+            size="md"
+            className="min-h-[44px]"
+          >
+            <span>All Desert Adventures</span>
+            <IconArrowRight size={15} />
+          </Button>
+          <Button
+            href="/uae-tours-cruises/"
+            variant="secondary"
+            size="md"
+            className="min-h-[44px]"
+          >
+            <span>City Tours &amp; Cruises</span>
+          </Button>
+        </Reveal>
       </div>
     </section>
   );
