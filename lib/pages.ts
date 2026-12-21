@@ -13,8 +13,24 @@ function getFile(slug: string) {
   const file = slug ? slug + ".html" : "index.html";
   return path.join(contentDir, file);
 }
+export const MIGRATED_SLUGS = new Set<string>([""]);
+
 export function getAllSlugs() {
-  return fs.readdirSync(contentDir).filter(file => file.endsWith(".html") && file !== "christmas-offers.html" && file !== "offers.html").map(file => file === "index.html" ? [] : [file.replace(/\.html$/, "")]);
+  return fs
+    .readdirSync(contentDir)
+    .filter(
+      (file) =>
+        file.endsWith(".html") &&
+        file !== "christmas-offers.html" &&
+        file !== "offers.html"
+    )
+    .map((file) => (file === "index.html" ? [] : [file.replace(/\.html$/, "")]));
+}
+
+export function getLegacySlugs() {
+  return getAllSlugs().filter(
+    (slug) => slug.length > 0 && !MIGRATED_SLUGS.has(slug.join("/"))
+  );
 }
 export function getPage(slug: string): PageData | null {
   const file = getFile(slug);

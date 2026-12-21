@@ -1,23 +1,27 @@
 import type { NextConfig } from "next";
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/privatedesertsafari").replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/privatedesertsafari",
-  assetPrefix: "/privatedesertsafari",
+  basePath: basePath || undefined,
+  assetPrefix: basePath || undefined,
   trailingSlash: true,
-  images: { unoptimized: true },
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+  },
 
-  // Production hardening: do not publish browser source maps or framework headers.
+  // Production hardening
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   compress: true,
 
-  // Keep production browser bundles clean of development logging.
   compiler: {
     removeConsole: {
-      exclude: ["error"]
-    }
-  }
+      exclude: ["error"],
+    },
+  },
 };
 
 export default nextConfig;

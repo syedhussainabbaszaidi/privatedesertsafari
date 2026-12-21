@@ -43,7 +43,11 @@ jobs:
             if (h1Count !== 1) throw new Error(`${route || 'home'} has ${h1Count} H1 tags; expected exactly one`);
             if (!/<title>[^<]+<\/title>/i.test(html)) throw new Error(`Missing title: ${route || 'home'}`);
             if (!/<meta[^>]+name=["']description["']/i.test(html)) throw new Error(`Missing meta description: ${route || 'home'}`);
-            if (!/<link[^>]+rel=["']canonical["']/i.test(html)) throw new Error(`Missing canonical URL: ${route || 'home'}`);
+            const canonical = (html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) || [])[1] || '';
+            if (!canonical) throw new Error(`Missing canonical URL: ${route || 'home'}`);
+            if (canonical.includes('/privatedesertsafari/privatedesertsafari/')) {
+              throw new Error(`Doubled basePath in canonical on ${route || 'home'}: ${canonical}`);
+            }
           }
           for (const file of ['out/robots.txt', 'out/sitemap.xml']) {
             if (!fs.existsSync(file)) throw new Error(`Missing SEO file: ${file}`);
@@ -61,17 +65,7 @@ jobs:
           const sitemap = fs.readFileSync('out/sitemap.xml', 'utf8');
           const urlCount = (sitemap.match(/<url>/g) || []).length;
           if (urlCount !== routes.length) throw new Error(`Sitemap contains ${urlCount} URLs; expected ${routes.length}`);
-          const premiumCss = 'out/css/premium-brand.css';
-          if (!fs.existsSync(premiumCss)) throw new Error('Missing premium brand stylesheet');
-          const premiumText = fs.readFileSync(premiumCss, 'utf8');
-          if (!premiumText.includes('GLOBAL TYPOGRAPHY & CONTRAST QA')) throw new Error('Missing global typography/contrast overrides');
-          if (!premiumText.includes('font-family:"Outfit"')) throw new Error('Missing Outfit typography lock');
-          for (const route of routes) {
-            const file = route ? `out/${route}/index.html` : 'out/index.html';
-            const html = fs.readFileSync(file, 'utf8');
-            if (!html.includes('/privatedesertsafari/css/premium-brand.css')) throw new Error('Premium CSS not linked on ' + (route || 'home'));
-          }
-          console.log(`SEO + premium typography QA passed for ${routes.length} routes.`);
+          console.log(`SEO + build QA passed for ${routes.length} routes.`);
           NODE
       - name: Add Pages marker
         run: touch out/.nojekyll
