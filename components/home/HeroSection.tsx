@@ -265,8 +265,8 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Slide Progress Indicators + Arrows (visible on mobile & desktop) */}
-          <div className="mt-6 flex items-center justify-between gap-4 border-t border-ivory/15 pt-4 sm:mt-8 lg:mt-10 lg:border-t-0 lg:pt-0">
+          {/* Slide Progress Indicators + Arrows (desktop/tablet only; hidden on mobile) */}
+          <div className="mt-8 hidden items-center justify-between gap-4 sm:flex lg:mt-10">
             <div
               role="tablist"
               aria-label="Choose a signature desert setting"
