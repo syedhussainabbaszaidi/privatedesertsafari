@@ -1,22 +1,36 @@
 import fs from "node:fs";
+import path from "node:path";
 
-const allDirs = [""];
-for (const entry of fs.readdirSync("out", { withFileTypes: true })) {
-  if (
-    entry.isDirectory() &&
-    entry.name !== "404" &&
-    fs.existsSync(`out/${entry.name}/index.html`)
-  ) {
-    allDirs.push(entry.name);
+/** Recursively discover all exported HTML route directories under `out/`. */
+function collectHtmlFiles(dir, rel = "") {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (
+      entry.name === "_next" ||
+      entry.name === "404" ||
+      entry.name === "assets" ||
+      entry.name === "images" ||
+      entry.name === "css" ||
+      entry.name === "js"
+    ) {
+      continue;
+    }
+    const full = path.join(dir, entry.name);
+    const nextRel = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...collectHtmlFiles(full, nextRel));
+    } else if (entry.name === "index.html") {
+      results.push({ route: rel, file: full });
+    }
   }
+  return results;
 }
 
-const routes = [];
+const discovered = collectHtmlFiles("out");
+const canonicalRoutes = [];
 let redirectCount = 0;
 
-for (const route of allDirs) {
-  const file = route ? `out/${route}/index.html` : "out/index.html";
-  if (!fs.existsSync(file)) throw new Error(`Missing exported route: ${file}`);
+for (const { route, file } of discovered) {
   const html = fs.readFileSync(file, "utf8");
   if (html.includes('<meta name="pds-redirect" content="true"')) {
     redirectCount++;
@@ -28,7 +42,9 @@ for (const route of allDirs) {
     }
     continue;
   }
-  routes.push(route);
+
+  canonicalRoutes.push({ route, file });
+
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) {
     throw new Error(`${route || "home"} has ${h1Count} H1 tags; expected 1`);
@@ -46,7 +62,12 @@ for (const route of allDirs) {
     throw new Error(`Missing canonical URL: ${route || "home"}`);
   }
   if (canonical.includes("/privatedesertsafari/privatedesertsafari/")) {
-    throw new Error(`Doubled basePath in canonical on ${route || "home"}: ${canonical}`);
+    throw new Error(
+      `Doubled basePath in canonical on ${route || "home"}: ${canonical}`
+    );
+  }
+  if (html.includes("bootstrap.min.css") || html.includes("three.min.js")) {
+    throw new Error(`Legacy asset leaked into ${route || "home"}`);
   }
 }
 
@@ -54,8 +75,7 @@ for (const file of ["out/robots.txt", "out/sitemap.xml"]) {
   if (!fs.existsSync(file)) throw new Error(`Missing SEO file: ${file}`);
 }
 
-const htmlFiles = routes.map((r) => (r ? `out/${r}/index.html` : "out/index.html"));
-for (const file of htmlFiles) {
+for (const { file } of canonicalRoutes) {
   const html = fs.readFileSync(file, "utf8");
   for (const match of html.matchAll(
     /(?:href|src)=["'](\/privatedesertsafari\/[^"'?#]+)(?:[?#][^"']*)?["']/gi
@@ -75,21 +95,12 @@ for (const file of htmlFiles) {
 
 const sitemap = fs.readFileSync("out/sitemap.xml", "utf8");
 const urlCount = (sitemap.match(/<url>/g) || []).length;
-if (urlCount !== routes.length) {
-  throw new Error(`Sitemap has ${urlCount} URLs; expected ${routes.length}`);
+if (urlCount !== canonicalRoutes.length) {
+  throw new Error(
+    `Sitemap has ${urlCount} URLs; expected ${canonicalRoutes.length}`
+  );
 }
 
-const homeHtml = fs.readFileSync("out/index.html", "utf8");
-const homeCanonical =
-  (homeHtml.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) ||
-    [])[1] || "";
-const homeHasHotlink = homeHtml.includes("desertdinnerdubai.com");
-const homeHasBootstrap = homeHtml.includes("bootstrap.min.css");
-const homeHasThree = homeHtml.includes("three.min.js");
-
-console.log(`QA PASSED for ${routes.length} canonical routes + ${redirectCount} redirect stubs.`);
-console.log(`Home canonical: ${homeCanonical}`);
-console.log(`Home HTML size: ${Math.round(homeHtml.length / 1024)} KB`);
 console.log(
-  `Home checks -> hotlink=${homeHasHotlink}, bootstrap=${homeHasBootstrap}, three=${homeHasThree}`
+  `QA PASSED for ALL ${canonicalRoutes.length} canonical routes + ${redirectCount} redirect stubs (0 legacy Bootstrap/Three.js routes remaining).`
 );
