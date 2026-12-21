@@ -92,23 +92,23 @@ export function StickyCTA({ whatsappMessage }: { whatsappMessage?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={visible ? 0 : -1}
-          className="col-span-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-whatsapp px-3 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+          className="col-span-5 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-none border border-whatsapp bg-whatsapp px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-hover"
         >
-          <IconWhatsApp size={16} />
+          <IconWhatsApp size={15} />
           <span>WhatsApp</span>
         </a>
         <a
           href={`tel:${SITE_CONFIG.contact.phoneE164}`}
           tabIndex={visible ? 0 : -1}
-          className="col-span-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-ivory/20 bg-night-800 px-2.5 text-[0.8125rem] font-medium text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+          className="col-span-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-none border border-ivory/25 bg-night-800 px-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-[#C9A15B] hover:text-[#E6C98A]"
         >
-          <IconPhone size={15} />
+          <IconPhone size={14} />
           <span>Call</span>
         </a>
         <Link
           href="/book-now/"
           tabIndex={visible ? 0 : -1}
-          className="col-span-4 inline-flex min-h-[44px] items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-gold-300 px-3 text-[0.8125rem] font-semibold text-night-900 transition-colors hover:bg-gold-400"
+          className="col-span-4 inline-flex min-h-[44px] items-center justify-center gap-1 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#0B1220] transition-colors hover:bg-[#E6C98A]"
         >
           <span>Book Now</span>
           <IconArrowRight size={14} />

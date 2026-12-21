@@ -72,7 +72,7 @@ export function BookingForm() {
   )}&body=${encodeURIComponent(composeSummary())}`;
 
   const inputClass =
-    "mt-1.5 block w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-white px-4 py-3 text-[0.9375rem] text-ink placeholder:text-stone/60 focus:border-gold-700 focus:outline-none";
+    "mt-1.5 block w-full rounded-none border border-[var(--border-strong)] bg-white px-4 py-3 text-[0.9375rem] text-ink placeholder:text-stone/60 focus:border-[#C9A15B] focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">

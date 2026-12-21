@@ -200,7 +200,7 @@ export function GallerySection() {
               type="button"
               onClick={closeLightbox}
               aria-label="Close gallery lightbox"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
             >
               <IconClose size={20} />
             </button>
@@ -219,12 +219,12 @@ export function GallerySection() {
             />
           </div>
 
-          <div className="mt-5 flex items-center gap-4">
+          <div className="mt-5 flex items-center gap-3">
             <button
               type="button"
               onClick={showPrev}
               aria-label="Previous photo"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
             >
               <IconArrowRight size={16} className="rotate-180" />
             </button>
@@ -232,7 +232,7 @@ export function GallerySection() {
               type="button"
               onClick={showNext}
               aria-label="Next photo"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
             >
               <IconArrowRight size={16} />
             </button>

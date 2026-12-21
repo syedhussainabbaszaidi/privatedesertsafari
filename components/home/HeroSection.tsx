@@ -301,7 +301,7 @@ export function HeroSection() {
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer"
             >
               <IconArrowRight size={15} className="rotate-180" />
             </button>
@@ -309,7 +309,7 @@ export function HeroSection() {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer"
             >
               <IconArrowRight size={15} />
             </button>
@@ -336,7 +336,7 @@ export function HeroSection() {
                 id="hero-experience"
                 value={experience}
                 onChange={(e) => setExperience(e.target.value)}
-                className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+                className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
               >
                 {QUICK_ENQUIRY_OPTIONS.map((opt) => (
                   <option key={opt} value={opt} className="bg-night-900 text-ivory">
@@ -359,7 +359,7 @@ export function HeroSection() {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+                  className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
                 />
               </div>
               <div>
@@ -377,7 +377,7 @@ export function HeroSection() {
                   required
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+                  className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
                 />
               </div>
             </div>
@@ -385,9 +385,9 @@ export function HeroSection() {
             <div className="sm:col-span-3">
               <button
                 type="submit"
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-gold-300 px-4 text-sm font-semibold text-night-900 transition-colors hover:bg-gold-400"
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B1220] transition-colors hover:bg-[#E6C98A] hover:border-[#E6C98A]"
               >
-                <IconWhatsApp size={16} />
+                <IconWhatsApp size={15} />
                 <span>Get My Proposal</span>
               </button>
             </div>

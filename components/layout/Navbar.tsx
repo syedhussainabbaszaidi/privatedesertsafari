@@ -499,7 +499,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] bg-whatsapp text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-whatsapp text-white"
             >
               <IconWhatsApp size={18} />
             </a>
@@ -517,7 +517,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-ivory/15 text-ivory cursor-pointer"
+              className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-none border border-ivory/20 text-ivory cursor-pointer"
             >
               <span
                 className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ${
@@ -747,7 +747,7 @@ export function Navbar() {
               ref={subBackBtnRef}
               type="button"
               onClick={closeSubDrawer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-ivory/15 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-none border border-ivory/20 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 cursor-pointer"
             >
               <IconArrowRight size={13} className="rotate-180" />
               <span>Back</span>
@@ -761,7 +761,7 @@ export function Navbar() {
               type="button"
               onClick={closeAllMobile}
               aria-label="Close navigation"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-ivory/15 text-ivory cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-ivory/20 text-ivory cursor-pointer"
             >
               <IconClose size={17} />
             </button>

@@ -46,7 +46,7 @@ export function AdventuresSection() {
                   type="button"
                   onClick={() => scrollByCard(-1)}
                   aria-label="Scroll adventures left"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
                 >
                   <IconArrowRight size={15} className="rotate-180" />
                 </button>
@@ -54,7 +54,7 @@ export function AdventuresSection() {
                   type="button"
                   onClick={() => scrollByCard(1)}
                   aria-label="Scroll adventures right"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
                 >
                   <IconArrowRight size={15} />
                 </button>

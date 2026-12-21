@@ -16,13 +16,17 @@ export interface ButtonProps {
   ariaLabel?: string;
 }
 
+/**
+ * Architectural luxury buttons — sharp 0px corners, crisp 1px hairline borders,
+ * uppercase tracked Jost typography, and refined hover states.
+ */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-ink text-ivory border border-ink hover:bg-espresso-900 hover:border-espresso-900",
+    "bg-[#1C1915] text-[#FAF6EE] border border-[#1C1915] hover:bg-[#C9A15B] hover:border-[#C9A15B] hover:text-[#0B1220]",
   gold:
-    "bg-gold-300 text-night-900 border border-gold-300 hover:bg-gold-400 hover:border-gold-400 font-semibold",
+    "bg-[#C9A15B] text-[#0B1220] border border-[#C9A15B] hover:bg-[#E6C98A] hover:border-[#E6C98A]",
   secondary:
-    "bg-transparent text-[var(--text)] border border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)]",
+    "bg-transparent text-[var(--text)] border border-[var(--border-strong)] hover:border-[#C9A15B] hover:bg-[#C9A15B]/10 hover:text-[var(--accent)]",
   ghost:
     "bg-transparent text-[var(--text)] border border-transparent hover:text-[var(--accent)] px-0",
   whatsapp:
@@ -30,9 +34,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-10 px-4 text-[0.8125rem] gap-2",
-  md: "h-12 px-6 text-[0.875rem] gap-2.5",
-  lg: "h-[54px] px-7 text-[0.9375rem] gap-2.5",
+  sm: "h-10 px-5 text-[0.75rem] gap-2",
+  md: "h-12 px-6 text-[0.78rem] gap-2.5",
+  lg: "h-[52px] px-7 text-[0.8125rem] gap-2.5",
 };
 
 export function Button({
@@ -47,12 +51,11 @@ export function Button({
   ariaLabel,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-[var(--radius-sm)] font-medium tracking-[0.02em] transition-colors duration-300 cursor-pointer whitespace-nowrap select-none";
+    "inline-flex items-center justify-center rounded-none font-semibold uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer whitespace-nowrap select-none";
   const classes = `${base} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`.trim();
 
   if (href) {
-    const isExternal =
-      external || /^(https?:|mailto:|tel:)/i.test(href);
+    const isExternal = external || /^(https?:|mailto:|tel:)/i.test(href);
     if (isExternal) {
       return (
         <a

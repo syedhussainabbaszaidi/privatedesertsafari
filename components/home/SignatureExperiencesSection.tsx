@@ -48,7 +48,7 @@ export function SignatureExperiencesSection() {
                   type="button"
                   onClick={() => scrollByCard(-1)}
                   aria-label="Scroll signature experiences left"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] text-ink transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-[var(--border-strong)] text-ink transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
                 >
                   <IconArrowRight size={15} className="rotate-180" />
                 </button>
@@ -56,7 +56,7 @@ export function SignatureExperiencesSection() {
                   type="button"
                   onClick={() => scrollByCard(1)}
                   aria-label="Scroll signature experiences right"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-strong)] text-ink transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-none border border-[var(--border-strong)] text-ink transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220]"
                 >
                   <IconArrowRight size={15} />
                 </button>
