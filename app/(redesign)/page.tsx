@@ -11,6 +11,7 @@ import { DifferenceSection } from "@/components/home/DifferenceSection";
 import { GallerySection } from "@/components/home/GallerySection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { AdventuresSection } from "@/components/home/AdventuresSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -42,6 +43,7 @@ export default function HomePage() {
       <GallerySection />
       <ProcessSection />
       <AdventuresSection />
+      <TestimonialsSection surface="sand" />
       <FaqSection />
       <FinalCtaSection />
     </>

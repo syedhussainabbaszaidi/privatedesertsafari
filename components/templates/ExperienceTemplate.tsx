@@ -13,6 +13,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
 import { ExperienceCard } from "@/components/ui/ExperienceCard";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   IconArrowRight,
@@ -419,7 +420,10 @@ export function ExperienceTemplate({
         </div>
       </section>
 
-      {/* 7. FAQ */}
+      {/* 7. Verified Testimonials (hides cleanly when empty) */}
+      <TestimonialsSection surface="sand" />
+
+      {/* 8. FAQ */}
       <section
         data-surface="sand"
         aria-labelledby="experience-faq-heading"
