@@ -155,7 +155,7 @@ export function getPage(slug: string): PageData | null {
     if (type.toLowerCase() !== "application/ld+json") {
       if (src) {
         // The five refreshed activity pages use native motion; do not load GSAP or ScrollTrigger there.
-        if (activitySlugs.has(slug) && /(?:^|\\/)\s*(?:gsap(?:\.min)?|ScrollTrigger(?:\.min)?)\.js(?:[?#].*)?$/i.test(src)) return "";
+        if (activitySlugs.has(slug) && /(?:gsap|ScrollTrigger)(?:\.min)?\.js(?:[?#].*)?$/i.test(src)) return "";
         scripts.push({ src });
       }
       else if (code.trim()) scripts.push({ code });
