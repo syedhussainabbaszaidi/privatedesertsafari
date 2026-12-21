@@ -5,6 +5,7 @@
              GSAP Height FAQ Accordion, Custom Cursor & Reduced Motion Support
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
+  if (document.querySelector('.pds-activity-redesign')) return;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const preloader = document.getElementById('sitePreloader');
 

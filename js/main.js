@@ -3,7 +3,7 @@
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasGSAP = typeof gsap !== 'undefined';
+  const hasGSAP = typeof gsap !== 'undefined' && !document.querySelector('.pds-activity-redesign');
 
   // 1. Sticky Header Shadow & Scroll Progress Bar
   const header = document.querySelector('.site-h');

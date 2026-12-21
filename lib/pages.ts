@@ -147,11 +147,17 @@ export function getPage(slug: string): PageData | null {
     html = visualStyle + cardStyles + html;
   }
   const scripts: { src?: string; code?: string }[] = [];
+  const activitySlugs = new Set(["evening-desert-safari", "buggy-ride", "quad-bike-ride", "marina-cruise-dinner", "tickets"]);
+
   html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (_all, attrs, code) => {
     const src = (attrs.match(/src=["']([^"']+)["']/i) || [])[1];
     const type = (attrs.match(/type=["']([^"']+)["']/i) || [])[1] || "";
     if (type.toLowerCase() !== "application/ld+json") {
-      if (src) scripts.push({ src });
+      if (src) {
+        // The five refreshed activity pages use native motion; do not load GSAP or ScrollTrigger there.
+        if (activitySlugs.has(slug) && /(?:^|\\/)\s*(?:gsap(?:\.min)?|ScrollTrigger(?:\.min)?)\.js(?:[?#].*)?$/i.test(src)) return "";
+        scripts.push({ src });
+      }
       else if (code.trim()) scripts.push({ code });
     }
     return "";

@@ -33,6 +33,11 @@ export default function ExperienceMotion() {
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".pds-page-root");
+    const activityPage = !!root?.classList.contains("pds-activity-redesign");
+    if (activityPage) {
+      document.documentElement.classList.remove("pds-motion-ready");
+      return;
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     let disposed = false;
