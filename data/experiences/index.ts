@@ -1,9 +1,11 @@
 import type { RelatedCardSummary } from "@/components/templates/ExperienceTemplate";
 import type { ExperienceData } from "./types";
 import { DINING_EXPERIENCES } from "./dining";
+import { EVENT_EXPERIENCES } from "./events";
 
 export const ALL_EXPERIENCES: Record<string, ExperienceData> = {
   ...DINING_EXPERIENCES,
+  ...EVENT_EXPERIENCES,
 };
 
 export const ALL_EXPERIENCE_SLUGS = Object.keys(ALL_EXPERIENCES);

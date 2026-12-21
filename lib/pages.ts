@@ -22,6 +22,11 @@ export const MIGRATED_SLUGS = new Set<string>([
   "desert-bbq-dinner-dubai",
   "stargazing-desert-dinner-dubai",
   "vip-desert-camp-dining-dubai",
+  "desert-events-dubai",
+  "birthday-anniversary-desert-dinner-dubai",
+  "desert-weddings-dubai",
+  "corporate-desert-events-dubai",
+  "gala-dinner-dubai",
 ]);
 
 export function getAllSlugs() {

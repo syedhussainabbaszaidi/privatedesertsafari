@@ -89,8 +89,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
   {
     id: "events",
     label: "Celebrations & Events",
-    hubHref: "/corporate-desert-events-dubai/",
-    hubLabel: "Plan a private event",
+    hubHref: "/desert-events-dubai/",
+    hubLabel: "Explore all events & celebrations",
     featured: {
       eyebrow: "Bespoke Production",
       title: "Private & Corporate Events",
