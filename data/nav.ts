@@ -3,11 +3,14 @@ export interface NavLinkItem {
   href: string;
   description?: string;
   priceFromAED?: number;
+  image: string;
+  imageAlt: string;
 }
 
 export interface MegaMenuPillar {
   id: string;
   label: string;
+  tagline: string;
   hubHref: string;
   hubLabel: string;
   featured: {
@@ -25,13 +28,14 @@ export interface MegaMenuPillar {
 }
 
 /**
- * Simplified 3-pillar navigation (eliminates overlap between main nav and
- * the old "Explore Experiences" mega menu).
+ * Single typed navigation source powering BOTH desktop MegaMenu and the
+ * mobile two-level drawer (2-column thumbnail card grid).
  */
 export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
   {
     id: "dining",
     label: "Desert Dining",
+    tagline: "Private dinners, romantic tables & VIP camps",
     hubHref: "/luxury-desert-dining-dubai/",
     hubLabel: "Explore all desert dining",
     featured: {
@@ -50,17 +54,23 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
           {
             label: "Private Desert Dinner",
             href: "/private-desert-dinner-dubai/",
-            description: "Exclusive table set apart in the open dunes",
+            description: "Secluded table in Dubai's dunes",
+            image: "/images/opt/hero-private-dinner.webp",
+            imageAlt: "Private desert dinner setup in Dubai",
           },
           {
             label: "Romantic Dinner for Two",
             href: "/romantic-desert-dinner-dubai/",
-            description: "Candlelit evenings for couples & anniversaries",
+            description: "Candlelit evening for couples",
+            image: "/images/opt/hero-romantic-dinner.webp",
+            imageAlt: "Romantic candlelit desert dinner for two in Dubai",
           },
           {
             label: "Desert Proposal Dinner",
             href: "/desert-proposal-dinner-dubai/",
-            description: "Bespoke settings for an unforgettable question",
+            description: "Discreet bespoke proposal setup",
+            image: "/images/opt/private-desert-safari.webp",
+            imageAlt: "Secluded Dubai desert dunes for a private proposal",
           },
         ],
       },
@@ -70,17 +80,23 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
           {
             label: "VIP Desert Camp Dining",
             href: "/vip-desert-camp-dining-dubai/",
-            description: "Dedicated camp hospitality for private groups",
+            description: "Private camp hospitality in UAE",
+            image: "/images/opt/hero-vip-camp.webp",
+            imageAlt: "VIP desert camp lounge and evening dining in Dubai",
           },
           {
             label: "Desert BBQ Dinner",
             href: "/desert-bbq-dinner-dubai/",
-            description: "Freshly grilled dining in the open desert air",
+            description: "Open-air grill for families & groups",
+            image: "/images/opt/evening-desert-safari.webp",
+            imageAlt: "Open-air desert BBQ evening setting in Dubai",
           },
           {
             label: "Stargazing Desert Dinner",
             href: "/stargazing-desert-dinner-dubai/",
-            description: "A slower evening beneath Dubai's night sky",
+            description: "Quiet dining beneath the night sky",
+            image: "/images/opt/overnight-desert-safari.webp",
+            imageAlt: "Desert camp prepared for stargazing dinner in Dubai",
           },
         ],
       },
@@ -89,6 +105,7 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
   {
     id: "events",
     label: "Celebrations & Events",
+    tagline: "Weddings, birthdays, corporate & gala dinners",
     hubHref: "/desert-events-dubai/",
     hubLabel: "Explore all events & celebrations",
     featured: {
@@ -96,9 +113,9 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
       title: "Private & Corporate Events",
       description:
         "From intimate milestone dinners to full desert gala productions, tailored to your brief.",
-      href: "/corporate-desert-events-dubai/",
-      image: "/images/opt/about-event-setup.webp",
-      imageAlt: "Curated luxury desert event and hospitality arrangement in Dubai",
+      href: "/desert-events-dubai/",
+      image: "/images/opt/hero-vip-camp.webp",
+      imageAlt: "Curated luxury desert event and hospitality lounge in Dubai",
     },
     groups: [
       {
@@ -107,12 +124,16 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
           {
             label: "Birthdays & Anniversaries",
             href: "/birthday-anniversary-desert-dinner-dubai/",
-            description: "Thoughtful milestone dinners in the dunes",
+            description: "Milestone dinners in the dunes",
+            image: "/images/opt/hero-private-dinner.webp",
+            imageAlt: "Private desert dinner styled for a birthday or anniversary in Dubai",
           },
           {
             label: "Desert Weddings",
             href: "/desert-weddings-dubai/",
-            description: "Intimate ceremonies & receptions under the stars",
+            description: "Ceremonies & receptions under the stars",
+            image: "/images/opt/vip-desert-safari.webp",
+            imageAlt: "Luxury private desert venue for a Dubai outdoor wedding",
           },
         ],
       },
@@ -122,12 +143,16 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
           {
             label: "Corporate Desert Events",
             href: "/corporate-desert-events-dubai/",
-            description: "Executive dinners, retreats & team gatherings",
+            description: "Executive dinners & team retreats",
+            image: "/images/opt/hero-vip-camp.webp",
+            imageAlt: "Corporate desert event lounge setup in Dubai",
           },
           {
             label: "Gala Dinners",
             href: "/gala-dinner-dubai/",
             description: "Large-scale desert hospitality & staging",
+            image: "/images/opt/overnight-desert-safari.webp",
+            imageAlt: "Illuminated desert gala dinner setting in Dubai",
           },
         ],
       },
@@ -136,16 +161,17 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
   {
     id: "adventures",
     label: "Adventures & Tours",
+    tagline: "Safaris, buggies, quads, city tours & cruises",
     hubHref: "/desert-adventures-dubai/",
     hubLabel: "Explore all desert adventures",
     featured: {
       eyebrow: "Open Dunes",
       title: "Evening & Red Dunes Safari",
       description:
-        "Golden-hour 4x4 dune drives, self-drive buggies, and curated UAE day escapes.",
+        "Golden-hour 4x4 dune drives across Lahbab, self-drive buggies, and curated UAE day escapes.",
       href: "/evening-desert-safari/",
       image: "/images/opt/evening-desert-safari.webp",
-      imageAlt: "Golden-hour desert safari across Dubai's red dunes",
+      imageAlt: "Golden-hour desert safari across Dubai's Lahbab red dunes",
     },
     groups: [
       {
@@ -155,31 +181,43 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
             label: "Evening Desert Safari",
             href: "/evening-desert-safari/",
             priceFromAED: 99,
+            image: "/images/opt/evening-desert-safari.webp",
+            imageAlt: "Evening desert safari in Lahbab red dunes Dubai",
           },
           {
             label: "Morning & Sunrise Safari",
             href: "/morning-desert-safari/",
             priceFromAED: 139,
+            image: "/images/opt/morning-desert-safari.webp",
+            imageAlt: "Morning desert safari across sunlit Dubai dunes",
           },
           {
             label: "Overnight Desert Safari",
             href: "/overnight-desert-safari/",
             priceFromAED: 299,
+            image: "/images/opt/overnight-desert-safari.webp",
+            imageAlt: "Overnight desert safari camp under Dubai stars",
           },
           {
             label: "Hummer H2 Desert Safari",
             href: "/hummer-desert-safari/",
             priceFromAED: 799,
+            image: "/images/opt/hummer-desert-safari.webp",
+            imageAlt: "Hummer H2 4x4 desert safari in Dubai",
           },
           {
             label: "Can-Am & Dune Buggy",
             href: "/buggy-ride/",
-            priceFromAED: 750,
+            priceFromAED: 490,
+            image: "/images/opt/dune-buggy-dubai.webp",
+            imageAlt: "Can-Am dune buggy driving across Dubai red dunes",
           },
           {
             label: "Quad Bike & Raptor 700CC",
             href: "/quad-bike-ride/",
             priceFromAED: 140,
+            image: "/images/opt/quad-bike-tour.webp",
+            imageAlt: "Quad bike tour across open Dubai desert dunes",
           },
         ],
       },
@@ -190,31 +228,43 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
             label: "Dubai City Tour",
             href: "/dubai-city-tour/",
             priceFromAED: 99,
+            image: "/images/opt/dubai-city-tour.webp",
+            imageAlt: "Dubai skyline and landmarks guided city tour",
           },
           {
             label: "Abu Dhabi City Tour",
             href: "/abu-dhabi-city-tour/",
             priceFromAED: 119,
+            image: "/images/opt/abu-dhabi-city-tour.webp",
+            imageAlt: "Sheikh Zayed Grand Mosque on Abu Dhabi city tour",
           },
           {
             label: "Hatta Mountain & Dam",
             href: "/hatta-dam-tour/",
             priceFromAED: 599,
+            image: "/images/opt/hatta-tour.webp",
+            imageAlt: "Hatta Dam turquoise waters and Hajar Mountains UAE",
           },
           {
             label: "Fujairah East Coast",
             href: "/fujairah-east-coast-tour/",
             priceFromAED: 630,
+            image: "/images/opt/fujairah-city-tour.webp",
+            imageAlt: "Fujairah East Coast shoreline and mountains UAE",
           },
           {
             label: "Dubai Marina Dhow Cruise",
             href: "/marina-cruise-dinner/",
             priceFromAED: 119,
+            image: "/images/opt/dhow-cruise-marina.webp",
+            imageAlt: "Dubai Marina dhow cruise dinner at night",
           },
           {
             label: "UAE Attractions & Tickets",
             href: "/tickets/",
             priceFromAED: 65,
+            image: "/images/opt/louvre-museum.webp",
+            imageAlt: "Louvre Museum Abu Dhabi and Yas Island attractions",
           },
         ],
       },
@@ -243,12 +293,14 @@ export const FOOTER_COLUMNS = [
   {
     heading: "Adventures & UAE Tours",
     links: [
+      { label: "Desert Adventures Hub", href: "/desert-adventures-dubai/" },
       { label: "Evening Desert Safari", href: "/evening-desert-safari/" },
       { label: "Morning Desert Safari", href: "/morning-desert-safari/" },
       { label: "Overnight Desert Safari", href: "/overnight-desert-safari/" },
       { label: "Hummer H2 Desert Safari", href: "/hummer-desert-safari/" },
       { label: "Dune Buggy Experiences", href: "/buggy-ride/" },
       { label: "Quad Bike Tours", href: "/quad-bike-ride/" },
+      { label: "UAE Tours & Cruises Hub", href: "/uae-tours-cruises/" },
       { label: "Dubai City Tour", href: "/dubai-city-tour/" },
       { label: "Abu Dhabi City Tour", href: "/abu-dhabi-city-tour/" },
       { label: "Dubai Marina Cruise", href: "/marina-cruise-dinner/" },
