@@ -13,7 +13,7 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import {
   IconArrowRight,
   IconChevronDown,
@@ -602,13 +602,16 @@ export function Navbar() {
                 </div>
               </div>
 
-              {/* Unified Card (default variant) spotlight */}
+              {/* Cinematic Card spotlight */}
               <div data-mega-item className="col-span-4">
-                <UnifiedCard
+                <Card
                   variant="default"
+                  tone="dark"
                   href={activePillar.featured.href}
-                  image={activePillar.featured.image}
-                  imageAlt={activePillar.featured.imageAlt}
+                  image={{
+                    src: activePillar.featured.image,
+                    alt: activePillar.featured.imageAlt,
+                  }}
                   category={activePillar.featured.eyebrow}
                   title={activePillar.featured.title}
                   description={activePillar.featured.description}
@@ -773,15 +776,15 @@ export function Navbar() {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {group.items.map((item) => (
-                    <UnifiedCard
+                    <Card
                       key={item.href + item.label}
                       variant="compact"
+                      tone="dark"
                       href={item.href}
-                      image={item.image}
-                      imageAlt={item.imageAlt}
+                      image={{ src: item.image, alt: item.imageAlt }}
                       title={item.label}
                       description={item.description}
-                      priceFromAED={item.priceFromAED}
+                      priceAED={item.priceFromAED}
                       onClick={closeAllMobile}
                     />
                   ))}

@@ -1,7 +1,7 @@
 import { HOME_CATEGORIES } from "@/data/home";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import { IconWhatsApp } from "@/components/ui/Icon";
@@ -24,23 +24,25 @@ export function CategorySelectorSection() {
           />
         </Reveal>
 
-        <StaggerGroup className="mt-9 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+        <StaggerGroup className="mt-9 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           {HOME_CATEGORIES.map((tile) => (
-            <UnifiedCard
+            <Card
               key={tile.id}
               variant="compact"
+              tone="dark"
               href={tile.href}
-              image={tile.image}
-              imageAlt={tile.imageAlt}
+              image={{ src: tile.image, alt: tile.imageAlt }}
               title={tile.label}
               description={tile.tagline}
-              priceFromAED={tile.priceFromAED}
-              className="active:scale-[0.985]"
+              priceAED={tile.priceFromAED}
             />
           ))}
         </StaggerGroup>
 
-        <Reveal delay={0.1} className="mt-9 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
+        <Reveal
+          delay={0.1}
+          className="mt-9 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center"
+        >
           <p className="type-body text-sm text-[var(--text-muted)]">
             Not sure which desert setting fits your date or group size? Ask our
             Dubai team for a quick recommendation.

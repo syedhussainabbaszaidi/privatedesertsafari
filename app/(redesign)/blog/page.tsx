@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BLOG_POSTS } from "@/data/blog";
 import { buildPageMetadata } from "@/lib/seo";
 import { InnerBanner } from "@/components/ui/InnerBanner";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -38,27 +38,30 @@ export default function BlogListingPage() {
       >
         <div className="container-editorial">
           <Reveal>
-            <UnifiedCard
+            <Card
               variant="featured"
+              tone="dark"
               href={`/blog/${featured.slug}/`}
-              image={featured.image}
-              imageAlt={featured.imageAlt}
-              category={`${featured.category} · ${featured.readTime}`}
+              image={{ src: featured.image, alt: featured.imageAlt }}
+              category={featured.category}
+              eyebrow={`${featured.publishedAt} · ${featured.readTime}`}
               title={featured.title}
               description={featured.excerpt}
               ctaLabel="Read Guide"
             />
           </Reveal>
 
-          <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {rest.map((post) => (
-              <UnifiedCard
+              <Card
                 key={post.slug}
-                variant="default"
+                variant="editorial"
+                tone="light"
                 href={`/blog/${post.slug}/`}
-                image={post.image}
-                imageAlt={post.imageAlt}
-                category={`${post.category} · ${post.readTime}`}
+                image={{ src: post.image, alt: post.imageAlt }}
+                category={post.category}
+                date={post.publishedAt}
+                readTime={post.readTime}
                 title={post.title}
                 description={post.excerpt}
                 ctaLabel="Read Article"

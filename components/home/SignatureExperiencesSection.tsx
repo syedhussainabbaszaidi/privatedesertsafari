@@ -1,21 +1,30 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { HOME_SIGNATURE_EXPERIENCES } from "@/data/home";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
 
 export function SignatureExperiencesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(20);
+
+  function handleScroll() {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 0) return;
+    setProgress(Math.max(15, Math.min(100, Math.round((el.scrollLeft / max) * 100))));
+  }
 
   function scrollByCard(direction: -1 | 1) {
     const el = trackRef.current;
     if (!el) return;
-    const step = Math.round(el.clientWidth * 0.8);
+    const step = Math.round(el.clientWidth * 0.82);
     el.scrollBy({ left: direction * step, behavior: "smooth" });
   }
 
@@ -56,33 +65,48 @@ export function SignatureExperiencesSection() {
           />
         </Reveal>
 
-        {/* Swipeable snap carousel with peeking next card on mobile */}
+        {/* Swipeable snap carousel with peeking next card */}
         <div
           ref={trackRef}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+          onScroll={handleScroll}
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
         >
           {HOME_SIGNATURE_EXPERIENCES.map((item) => (
             <div
               key={item.id}
-              className="w-[85vw] shrink-0 snap-start sm:w-[76vw] lg:w-[78%]"
+              className="w-[84vw] shrink-0 snap-start sm:w-[74vw] lg:w-[68%]"
             >
-              <UnifiedCard
+              <Card
                 variant="featured"
+                tone="dark"
                 href={item.href}
-                image={item.image}
-                imageAlt={item.imageAlt}
+                image={{ src: item.image, alt: item.imageAlt }}
                 category={item.category}
                 title={item.title}
                 description={item.description}
-                priceFromAED={item.priceFromAED}
+                priceAED={item.priceFromAED}
                 meta={item.meta}
-                ctaLabel="View & Enquire"
+                ctaLabel="Enquire"
               />
             </div>
           ))}
         </div>
 
-        <Reveal delay={0.08} className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        {/* Scroll progress bar */}
+        <div
+          aria-hidden="true"
+          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-ink/15"
+        >
+          <div
+            className="h-full bg-[#C9A15B] transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <Reveal
+          delay={0.08}
+          className="mt-6 flex flex-wrap items-center justify-between gap-4"
+        >
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone">
             Swipe to browse all {HOME_SIGNATURE_EXPERIENCES.length} signature
             experiences

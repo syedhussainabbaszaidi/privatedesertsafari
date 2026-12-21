@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import {
@@ -493,18 +493,18 @@ export function ExperienceTemplate({
               />
             </Reveal>
 
-            <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
-                <UnifiedCard
+                <Card
                   key={item.slug}
                   variant="default"
+                  tone="dark"
                   category={item.categoryLabel}
                   title={item.h1}
                   description={item.lead}
                   href={`/${item.slug}/`}
-                  image={item.hero.src}
-                  imageAlt={item.hero.alt}
-                  priceFromAED={item.priceFromAED}
+                  image={{ src: item.hero.src, alt: item.hero.alt }}
+                  priceAED={item.priceFromAED}
                   ctaLabel="Discover"
                 />
               ))}

@@ -5,7 +5,7 @@ import { buildFaqJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
 import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
@@ -78,20 +78,20 @@ export default function TicketsPage() {
 
           <StaggerGroup className="mt-12 grid grid-cols-1 gap-6">
             {TICKET_ATTRACTIONS.map((item) => (
-              <UnifiedCard
+              <Card
                 key={item.id}
                 id={item.id}
                 variant="horizontal"
+                tone="light"
                 href={buildWhatsAppUrl(item.whatsappText)}
-                image={item.image}
-                imageAlt={item.imageAlt}
+                image={{ src: item.image, alt: item.imageAlt }}
                 category={item.location}
                 title={item.name}
                 description={item.summary}
-                priceFromAED={item.priceFromAED}
+                priceAED={item.priceFromAED}
                 highlights={item.highlights}
                 meta="Written quote confirms ticket date & optional Dubai transfer"
-                ctaLabel="Enquire on WhatsApp"
+                ctaLabel="Enquire"
               />
             ))}
           </StaggerGroup>

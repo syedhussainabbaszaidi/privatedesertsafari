@@ -8,7 +8,7 @@ import { buildFaqJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
 import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Accordion } from "@/components/ui/Accordion";
 import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
@@ -79,18 +79,18 @@ export default function DesertAdventuresHubPage() {
             />
           </Reveal>
 
-          <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
             {list.map((exp) => (
-              <UnifiedCard
+              <Card
                 key={exp.slug}
                 variant="default"
+                tone="dark"
                 category={exp.eyebrow}
                 title={exp.h1}
                 description={exp.lead}
                 href={`/${exp.slug}/`}
-                image={exp.hero.src}
-                imageAlt={exp.hero.alt}
-                priceFromAED={exp.facts.priceFromAED}
+                image={{ src: exp.hero.src, alt: exp.hero.alt }}
+                priceAED={exp.facts.priceFromAED}
                 priceBasis={exp.facts.priceBasis}
                 meta={exp.facts.duration}
                 ctaLabel="Discover"

@@ -1,15 +1,24 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { HOME_ADVENTURES_CAROUSEL } from "@/data/home";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { UnifiedCard } from "@/components/ui/UnifiedCard";
+import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { IconArrowRight } from "@/components/ui/Icon";
 
 export function AdventuresSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(20);
+
+  function handleScroll() {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 0) return;
+    setProgress(Math.max(15, Math.min(100, Math.round((el.scrollLeft / max) * 100))));
+  }
 
   function scrollByCard(direction: -1 | 1) {
     const el = trackRef.current;
@@ -54,29 +63,41 @@ export function AdventuresSection() {
           />
         </Reveal>
 
-        {/* Compact swipeable horizontal carousel with peeking next card */}
+        {/* Swipeable horizontal carousel with peeking next card */}
         <div
           ref={trackRef}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
+          onScroll={handleScroll}
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pt-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6"
         >
           {HOME_ADVENTURES_CAROUSEL.map((card) => (
             <div
               key={card.id}
-              className="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[31.5%]"
+              className="w-[82vw] shrink-0 snap-start sm:w-[46vw] lg:w-[31.5%]"
             >
-              <UnifiedCard
+              <Card
                 variant="default"
+                tone="dark"
                 category={card.category}
                 title={card.title}
                 description={card.description}
                 href={card.href}
-                image={card.image}
-                imageAlt={card.imageAlt}
-                priceFromAED={card.priceFromAED}
+                image={{ src: card.image, alt: card.imageAlt }}
+                priceAED={card.priceFromAED}
                 ctaLabel="Explore"
               />
             </div>
           ))}
+        </div>
+
+        {/* Scroll progress bar */}
+        <div
+          aria-hidden="true"
+          className="mt-1 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-ivory/15"
+        >
+          <div
+            className="h-full bg-[#E6C98A] transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
         </div>
 
         <Reveal delay={0.08} className="mt-6 flex flex-wrap items-center gap-3">
