@@ -57,7 +57,7 @@ export function ExperienceCard({
 
       <div className="flex flex-1 flex-col p-6">
         <p className="type-eyebrow text-[var(--accent)] mb-2">{category}</p>
-        <h3 className="font-serif text-[1.5rem] font-medium leading-snug text-[var(--text)] transition-colors duration-300 group-hover:text-[var(--accent)]">
+        <h3 className="font-display text-[1.5rem] font-medium leading-snug text-[var(--text)] transition-colors duration-300 group-hover:text-[var(--accent)]">
           {title}
         </h3>
         <p className="type-body mt-2.5 flex-1 text-[0.9375rem] text-[var(--text-muted)]">

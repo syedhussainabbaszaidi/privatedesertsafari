@@ -137,7 +137,7 @@ export function Navbar() {
             className="group flex flex-col leading-none text-ivory"
             aria-label="Private Desert Safari — Home"
           >
-            <span className="font-serif text-[1.35rem] font-medium tracking-[0.14em] text-ivory transition-colors group-hover:text-gold-300 sm:text-[1.45rem]">
+            <span className="font-display text-[1.35rem] font-medium tracking-[0.14em] text-ivory transition-colors group-hover:text-gold-300 sm:text-[1.45rem]">
               PRIVATE <span className="text-gold-300">DESERT</span>
             </span>
             <span className="mt-1 text-[0.625rem] font-medium uppercase tracking-[0.26em] text-mist">
@@ -312,7 +312,7 @@ export function Navbar() {
                     <p className="type-eyebrow text-gold-300">
                       {activePillar.featured.eyebrow}
                     </p>
-                    <p className="mt-1.5 font-serif text-2xl font-medium text-ivory">
+                    <p className="mt-1.5 font-display text-2xl font-medium text-ivory">
                       {activePillar.featured.title}
                     </p>
                     <p className="mt-2 text-sm text-ivory/80">
@@ -353,7 +353,7 @@ export function Navbar() {
                     onClick={() =>
                       setMobileExpanded(expanded ? null : pillar.id)
                     }
-                    className="flex w-full items-center justify-between py-2 text-left font-serif text-2xl text-ivory"
+                    className="flex w-full items-center justify-between py-2 text-left font-display text-2xl text-ivory"
                   >
                     <span>{pillar.label}</span>
                     <IconChevronDown

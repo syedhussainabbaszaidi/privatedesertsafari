@@ -58,7 +58,7 @@ export default function BookNowPage() {
       >
         <div className="container-editorial grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-10 lg:col-span-7">
-            <h2 className="font-serif text-[1.875rem] font-medium text-ink">
+            <h2 className="font-display text-[1.875rem] font-medium text-ink">
               Enquiry Details
             </h2>
             <p className="type-body mt-2 text-sm text-stone">

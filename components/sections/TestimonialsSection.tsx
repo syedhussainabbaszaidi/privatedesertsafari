@@ -56,7 +56,7 @@ export function TestimonialsSection({
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 border-t border-[var(--border)] pt-4">
-                  <p className="font-serif text-lg font-medium text-[var(--text)]">
+                  <p className="font-display text-lg font-medium text-[var(--text)]">
                     {item.guestName}
                   </p>
                   <p className="mt-0.5 text-xs text-[var(--text-muted)]">

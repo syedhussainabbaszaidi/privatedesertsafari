@@ -53,7 +53,7 @@ export function AdventuresSection() {
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-12">
               <p className="type-eyebrow text-gold-300">{heroCard.eyebrow}</p>
-              <h3 className="mt-3 font-serif text-[2rem] font-medium leading-tight text-ivory transition-colors group-hover:text-gold-300 sm:text-[2.25rem]">
+              <h3 className="mt-3 font-display text-[2rem] font-medium leading-tight text-ivory transition-colors group-hover:text-gold-300 sm:text-[2.25rem]">
                 {heroCard.title}
               </h3>
               <p className="type-body mt-4 text-mist">{heroCard.description}</p>

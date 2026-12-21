@@ -188,7 +188,7 @@ export function ExperienceTemplate({
                       aria-hidden="true"
                       className="mb-4 block h-[1px] w-8 bg-gold-500"
                     />
-                    <h3 className="font-serif text-[1.45rem] font-medium leading-snug text-[var(--text)]">
+                    <h3 className="font-display text-[1.45rem] font-medium leading-snug text-[var(--text)]">
                       {pillar.title}
                     </h3>
                     <p className="type-body mt-2.5 text-[0.9375rem] text-[var(--text-muted)]">
@@ -228,7 +228,7 @@ export function ExperienceTemplate({
                     className="flex h-full scroll-mt-28 flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7"
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-serif text-[1.6rem] font-medium leading-snug text-[var(--text)]">
+                      <h3 className="font-display text-[1.6rem] font-medium leading-snug text-[var(--text)]">
                         {pkg.name}
                       </h3>
                       {pkg.badge && (
@@ -241,7 +241,7 @@ export function ExperienceTemplate({
                       <span className="text-xs uppercase tracking-wider text-stone">
                         From
                       </span>
-                      <strong className="font-serif text-3xl font-medium">
+                      <strong className="font-display text-3xl font-medium">
                         AED {pkg.priceAED}
                       </strong>
                     </p>
@@ -376,7 +376,7 @@ export function ExperienceTemplate({
                   <span className="type-eyebrow text-gold-300">
                     {step.stage}
                   </span>
-                  <h3 className="mt-3 font-serif text-[1.5rem] font-medium leading-snug text-ivory">
+                  <h3 className="mt-3 font-display text-[1.5rem] font-medium leading-snug text-ivory">
                     {step.title}
                   </h3>
                   <p className="type-body mt-3 text-[0.9375rem] text-mist">

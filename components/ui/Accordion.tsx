@@ -11,7 +11,7 @@ export function Accordion({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <details key={item.question} className="group py-6">
           <summary className="flex cursor-pointer items-center justify-between gap-6 text-left">
-            <span className="font-serif text-[1.375rem] font-medium leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)] md:text-[1.5rem]">
+            <span className="font-display text-[1.375rem] font-medium leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)] md:text-[1.5rem]">
               {item.question}
             </span>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--accent)] transition-transform duration-300 group-open:rotate-45">

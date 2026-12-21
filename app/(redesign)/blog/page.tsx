@@ -79,7 +79,7 @@ export default function BlogListingPage() {
                 <p className="type-eyebrow text-[var(--accent)]">
                   {featured.category} · {featured.readTime}
                 </p>
-                <h2 className="mt-3 font-serif text-[2rem] font-medium leading-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                <h2 className="mt-3 font-display text-[2rem] font-medium leading-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
                   {featured.title}
                 </h2>
                 <p className="type-body mt-4 text-[var(--text-muted)]">
@@ -117,7 +117,7 @@ export default function BlogListingPage() {
                     <p className="type-eyebrow text-[var(--accent)]">
                       {post.category} · {post.readTime}
                     </p>
-                    <h2 className="mt-2.5 font-serif text-[1.45rem] font-medium leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                    <h2 className="mt-2.5 font-display text-[1.45rem] font-medium leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
                       {post.title}
                     </h2>
                     <p className="type-body mt-2.5 flex-1 text-[0.9375rem] text-[var(--text-muted)]">

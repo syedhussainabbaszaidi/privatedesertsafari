@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Jost } from "next/font/google";
 import { SITE_CONFIG, SITE_ORIGIN, withBasePath } from "@/lib/site-config";
 import {
   buildOrganizationJsonLd,
@@ -7,19 +7,19 @@ import {
   safeJsonLd,
 } from "@/lib/seo";
 
-const cormorant = Cormorant_Garamond({
+const jost = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-cormorant",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-jost",
+  fallback: [
+    "system-ui",
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Segoe UI",
+    "Roboto",
+    "sans-serif",
+  ],
 });
 
 export const metadata: Metadata = {
@@ -49,10 +49,7 @@ export default function RootLayout({
   const siteJsonLd = buildWebSiteJsonLd();
 
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${manrope.variable}`}
-    >
+    <html lang="en" className={jost.variable}>
       <body>
         <script
           type="application/ld+json"

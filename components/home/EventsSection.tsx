@@ -46,7 +46,7 @@ export function EventsSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-night-950/92 via-night-950/40 to-transparent" />
                 <div className="relative z-10">
                   <p className="type-eyebrow text-gold-300">{card.category}</p>
-                  <h3 className="mt-2 font-serif text-[1.875rem] font-medium leading-tight text-ivory">
+                  <h3 className="mt-2 font-display text-[1.875rem] font-medium leading-tight text-ivory">
                     {card.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-ivory/80">

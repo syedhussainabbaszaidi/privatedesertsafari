@@ -23,9 +23,9 @@
   --color-whatsapp: #1F7A4D;
   --color-whatsapp-hover: #18623D;
 
-  /* Fonts (bound to next/font CSS variables) */
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Single Brand Font Family: Jost (via next/font/google) */
+  --font-sans: var(--font-jost), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-jost), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Radii — Restrained editorial geometry */
   --radius-xs: 2px;
@@ -116,7 +116,15 @@
     margin: 0;
     background-color: var(--color-ivory);
     color: var(--color-ink);
+    font-family: var(--font-sans);
     overflow-x: clip;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 
   :focus-visible {
@@ -131,51 +139,57 @@
 }
 
 /* ==========================================================================
-   Editorial Type Scale (Fluid clamp(), Cormorant Display/H1/H2 + Manrope UI)
+   Jost Editorial Type Scale
+   Hierarchy driven purely by weight (300–700), fluid size, tracking & case.
    ========================================================================== */
-.type-display {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.75rem, 6.2vw, 5.5rem);
-  line-height: 1.0;
-  letter-spacing: -0.02em;
-}
-
-.type-h1 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.375rem, 4.8vw, 4.25rem);
-  line-height: 1.05;
+.font-display {
+  font-family: var(--font-display);
   letter-spacing: -0.015em;
 }
 
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
 .type-h2 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
 }
 
 .type-h3 {
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
-  line-height: 1.3;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.28;
   letter-spacing: -0.01em;
 }
 
 .type-h4 {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.2vw, 1.2rem);
   line-height: 1.35;
 }
 
 .type-body-lg {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.15vw, 1.2rem);
   line-height: 1.65;
 }
 
@@ -198,7 +212,7 @@
   font-weight: 600;
   font-size: 0.75rem;
   line-height: 1.3;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
@@ -222,27 +236,10 @@
   padding-block: clamp(6rem, 11vw, 10.5rem);
 }
 
-/* Subtle Ken Burns for hero backdrop */
-@keyframes ken-burns-slow {
-  0% {
-    transform: scale(1.0);
-  }
-  100% {
-    transform: scale(1.06);
-  }
-}
-
-.animate-ken-burns {
-  animation: ken-burns-slow 12s var(--ease-editorial) forwards;
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-ken-burns {
-    animation: none;
   }
   *,
   *::before,
@@ -250,12 +247,4 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-
-/* Native <details> FAQ marker reset */
-details > summary {
-  list-style: none;
-}
-details > summary::-webkit-details-marker {
-  display: none;
 }

@@ -45,7 +45,7 @@ export function SignatureExperiencesSection() {
               <p className="type-eyebrow text-[var(--accent)]">
                 {featured.category}
               </p>
-              <h3 className="mt-3 font-serif text-[2rem] font-medium leading-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:text-[2.375rem]">
+              <h3 className="mt-3 font-display text-[2rem] font-medium leading-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:text-[2.375rem]">
                 {featured.title}
               </h3>
               <p className="type-body mt-4 text-[var(--text-muted)]">

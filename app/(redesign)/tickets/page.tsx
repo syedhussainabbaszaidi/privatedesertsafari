@@ -139,7 +139,7 @@ export default function TicketsPage() {
                     <p className="type-eyebrow text-[var(--accent)]">
                       {item.location}
                     </p>
-                    <h3 className="mt-2 font-serif text-[1.75rem] font-medium leading-tight text-[var(--text)]">
+                    <h3 className="mt-2 font-display text-[1.75rem] font-medium leading-tight text-[var(--text)]">
                       {item.name}
                     </h3>
                     <p className="type-body mt-3 text-[0.9375rem] text-[var(--text-muted)]">

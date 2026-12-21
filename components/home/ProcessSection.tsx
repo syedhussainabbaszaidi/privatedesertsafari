@@ -34,7 +34,7 @@ export function ProcessSection() {
                 <span className="type-eyebrow text-[var(--accent)]">
                   {item.step}
                 </span>
-                <h3 className="mt-3 font-serif text-[1.5rem] font-medium leading-snug text-[var(--text)]">
+                <h3 className="mt-3 font-display text-[1.5rem] font-medium leading-snug text-[var(--text)]">
                   {item.title}
                 </h3>
                 <p className="type-body mt-3 text-[0.9375rem] text-[var(--text-muted)]">

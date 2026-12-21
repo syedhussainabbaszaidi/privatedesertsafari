@@ -209,7 +209,7 @@ export default function LuxuryDesertDiningPage() {
                   <span className="type-eyebrow text-gold-300">
                     {step.stage}
                   </span>
-                  <h3 className="mt-3 font-serif text-[1.5rem] font-medium text-ivory">
+                  <h3 className="mt-3 font-display text-[1.5rem] font-medium text-ivory">
                     {step.title}
                   </h3>
                   <p className="type-body mt-3 text-[0.9375rem] text-mist">

@@ -27,7 +27,7 @@ export function DifferenceSection() {
                   aria-hidden="true"
                   className="mb-5 block h-[1px] w-10 bg-gold-300/70"
                 />
-                <h3 className="font-serif text-[1.55rem] font-medium leading-snug text-ivory">
+                <h3 className="font-display text-[1.55rem] font-medium leading-snug text-ivory">
                   {pillar.title}
                 </h3>
                 <p className="type-body mt-3 text-[0.9375rem] text-mist">

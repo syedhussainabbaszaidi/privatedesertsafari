@@ -44,7 +44,7 @@ export function ImageFrame({
       />
       {caption && (
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950/85 via-night-950/35 to-transparent px-5 pb-4 pt-12 text-ivory">
-          <span className="font-serif text-lg tracking-wide">{caption}</span>
+          <span className="font-display text-lg tracking-wide">{caption}</span>
         </figcaption>
       )}
     </figure>

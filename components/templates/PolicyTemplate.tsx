@@ -51,7 +51,7 @@ export function PolicyTemplate({
           <div className="max-w-[68ch] space-y-9">
             {sections.map((section) => (
               <div key={section.heading}>
-                <h2 className="font-serif text-[1.75rem] font-medium text-ink">
+                <h2 className="font-display text-[1.75rem] font-medium text-ink">
                   {section.heading}
                 </h2>
                 <p className="type-body mt-2.5 text-stone">{section.body}</p>

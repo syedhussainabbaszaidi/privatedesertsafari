@@ -19,7 +19,7 @@ export function Footer() {
           {/* Brand & Dubai office column */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex flex-col leading-none">
-              <span className="font-serif text-[1.5rem] font-medium tracking-[0.14em] text-ivory">
+              <span className="font-display text-[1.5rem] font-medium tracking-[0.14em] text-ivory">
                 PRIVATE <span className="text-gold-300">DESERT</span>
               </span>
               <span className="mt-1 text-[0.65rem] font-medium uppercase tracking-[0.26em] text-mist">

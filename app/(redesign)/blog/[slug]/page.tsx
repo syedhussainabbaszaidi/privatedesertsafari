@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mx-auto mt-10 max-w-[68ch] space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="font-serif text-[1.875rem] font-medium leading-snug text-ink">
+                <h2 className="font-display text-[1.875rem] font-medium leading-snug text-ink">
                   {section.heading}
                 </h2>
                 <div className="mt-3 space-y-4">
@@ -114,7 +114,7 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="type-eyebrow text-[var(--accent)]">
                 Ready to Plan?
               </p>
-              <p className="mt-2 font-serif text-2xl font-medium text-ink">
+              <p className="mt-2 font-display text-2xl font-medium text-ink">
                 {post.relatedLabel}
               </p>
               <p className="type-body mt-2 text-stone">
