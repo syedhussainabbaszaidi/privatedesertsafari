@@ -11,6 +11,16 @@ export interface HeroSlide {
   imageAlt: string;
 }
 
+export interface CategoryTile {
+  id: string;
+  label: string;
+  tagline: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  priceFromAED?: number;
+}
+
 export interface HomeExperienceCard {
   id: string;
   category: string;
@@ -21,391 +31,411 @@ export interface HomeExperienceCard {
   imageAlt: string;
   priceFromAED?: number;
   priceBasis?: string;
-  featured?: boolean;
+  meta?: string;
 }
 
 export const HOME_HERO_SLIDES: HeroSlide[] = [
   {
     id: "private-dinner",
-    label: "Private Desert Dinner",
-    eyebrow: "Signature Desert Dining · Dubai",
-    title: "Private Desert Dinner",
+    label: "Private Dinner",
+    eyebrow: "Private Desert Dining · Dubai",
+    title: "Luxury Private Desert Dinner in Dubai",
     description:
-      "An intimate table set apart in the stillness of the Dubai dunes — styled around your occasion, menu preferences, and evening pace.",
-    ctaLabel: "Explore Private Dining",
-    ctaHref: "/private-desert-dinner-dubai/",
+      "A secluded lantern-lit table in the quiet of Dubai's dunes — tailored around your menu, pacing, and written proposal before you pay.",
+    ctaLabel: "Explore Experiences",
+    ctaHref: "#celebrating",
     whatsappText:
-      "Hello Private Desert Safari, I would like to enquire about a Private Desert Dinner in Dubai.",
+      "Hello Private Desert Safari, I would like to plan a Luxury Private Desert Dinner in Dubai.",
     image: "/images/opt/hero-private-dinner.webp",
     imageAlt:
-      "Private Desert Dinner in Dubai, styled with lanterns and rugs for an exclusive evening in the dunes",
+      "Private Desert Dinner in Dubai styled with warm lanterns and carpets among sand dunes",
   },
   {
-    id: "romantic-dinner",
-    label: "Romantic Dinner",
-    eyebrow: "An Evening for Two · Dubai",
-    title: "Romantic Desert Dinner",
+    id: "romantic-proposal",
+    label: "Romance & Proposals",
+    eyebrow: "For Two · Dubai Dunes",
+    title: "Candlelit Romance & Desert Proposals",
     description:
-      "Soft candlelight, a secluded table for two, and an uninterrupted desert horizon — crafted for anniversaries, proposals, and quiet celebrations.",
-    ctaLabel: "Explore Romantic Dinner",
+      "Discreet sunset coordination, intimate candlelit dining for two, and serene desert horizons for proposals and anniversaries.",
+    ctaLabel: "Explore Romance",
     ctaHref: "/romantic-desert-dinner-dubai/",
     whatsappText:
-      "Hello Private Desert Safari, I would like to plan a Romantic Desert Dinner for two in Dubai.",
+      "Hello Private Desert Safari, I would like to plan a Romantic Dinner or Desert Proposal in Dubai.",
     image: "/images/opt/hero-romantic-dinner.webp",
     imageAlt:
-      "Romantic Desert Dinner for two beneath the Dubai desert night sky",
+      "Romantic candlelit desert dinner table for two beneath the Dubai night sky",
   },
   {
-    id: "vip-camp",
-    label: "VIP Desert Camp",
-    eyebrow: "Exclusive Camp Hospitality · UAE",
-    title: "VIP Desert Camp",
+    id: "adventure-safari",
+    label: "Desert Safari",
+    eyebrow: "Lahbab Red Dunes · Dubai",
+    title: "Golden-Hour Red Dunes Desert Safari",
     description:
-      "Dedicated camp surroundings, elevated dining, and considered private service for families, executive groups, and milestone gatherings.",
-    ctaLabel: "Explore VIP Camp",
-    ctaHref: "/vip-desert-camp-dining-dubai/",
+      "4x4 red-dune drives, Can-Am buggies, quad bikes, and evening desert camp dining with transparent starting rates in AED.",
+    ctaLabel: "Explore Adventures",
+    ctaHref: "/desert-adventures-dubai/",
     whatsappText:
-      "Hello Private Desert Safari, I would like to enquire about a VIP Desert Camp experience in Dubai.",
-    image: "/images/opt/hero-vip-camp.webp",
+      "Hello Private Desert Safari, I would like to book an Evening Desert Safari or Buggy experience in Dubai.",
+    image: "/images/opt/evening-desert-safari.webp",
     imageAlt:
-      "VIP Desert Camp with private seating and evening hospitality in Dubai",
+      "4x4 vehicle crossing golden-hour Lahbab red dunes on a Dubai desert safari",
   },
 ];
 
-export const HOME_TRUST_STRIP = [
-  { label: "Tailored Written Quotations", detail: "Clear inclusions before payment" },
-  { label: "Private & Group Settings", detail: "Couples, families & corporate" },
-  { label: "Direct Dubai Planning Team", detail: "24/7 Call & WhatsApp support" },
-  { label: "Transparent Pricing", detail: "Price basis confirmed upfront" },
+export const QUICK_ENQUIRY_OPTIONS = [
+  "Private Desert Dinner",
+  "Romantic Dinner for Two",
+  "Desert Proposal Dinner",
+  "VIP Desert Camp Dining",
+  "Birthday / Anniversary Dinner",
+  "Corporate / Gala Desert Event",
+  "Evening Desert Safari (From AED 99)",
+  "Can-Am / Dune Buggy (From AED 490)",
+  "Quad Bike / Raptor 700CC (From AED 140)",
+  "Dubai / Abu Dhabi City Tour",
 ] as const;
+
+export const HOME_CATEGORIES: CategoryTile[] = [
+  {
+    id: "romantic-dinner",
+    label: "Romantic Dinner",
+    tagline: "Candlelit table for two",
+    href: "/romantic-desert-dinner-dubai/",
+    image: "/images/opt/hero-romantic-dinner.webp",
+    imageAlt: "Romantic desert dinner for two in Dubai",
+  },
+  {
+    id: "proposal",
+    label: "Desert Proposal",
+    tagline: "Discreet sunset reveal",
+    href: "/desert-proposal-dinner-dubai/",
+    image: "/images/opt/private-desert-safari.webp",
+    imageAlt: "Secluded Dubai desert dunes for a private marriage proposal",
+  },
+  {
+    id: "private-dinner",
+    label: "Private Dinner",
+    tagline: "Secluded dune dining",
+    href: "/private-desert-dinner-dubai/",
+    image: "/images/opt/hero-private-dinner.webp",
+    imageAlt: "Private desert dinner table styled in Dubai",
+  },
+  {
+    id: "birthday-anniversary",
+    label: "Birthday & Anniversary",
+    tagline: "Milestone evenings",
+    href: "/birthday-anniversary-desert-dinner-dubai/",
+    image: "/images/opt/vip-desert-safari.webp",
+    imageAlt: "Private desert camp prepared for a birthday or anniversary in Dubai",
+  },
+  {
+    id: "corporate-gala",
+    label: "Corporate & Gala",
+    tagline: "Executive & group events",
+    href: "/desert-events-dubai/",
+    image: "/images/opt/hero-vip-camp.webp",
+    imageAlt: "Corporate desert event and gala hospitality setup in Dubai",
+  },
+  {
+    id: "desert-safari",
+    label: "Desert Safari",
+    tagline: "Lahbab red dunes",
+    href: "/evening-desert-safari/",
+    image: "/images/opt/evening-desert-safari.webp",
+    imageAlt: "Evening desert safari in Dubai Lahbab red dunes",
+    priceFromAED: 99,
+  },
+  {
+    id: "dune-buggy",
+    label: "Dune Buggy",
+    tagline: "Can-Am self-drive",
+    href: "/buggy-ride/",
+    image: "/images/opt/dune-buggy-dubai.webp",
+    imageAlt: "Can-Am dune buggy driving over red dunes in Dubai",
+    priceFromAED: 490,
+  },
+  {
+    id: "quad-bike",
+    label: "Quad Bike",
+    tagline: "350CC & Raptor 700CC",
+    href: "/quad-bike-ride/",
+    image: "/images/opt/quad-bike-tour.webp",
+    imageAlt: "Quad bike tour across open Dubai desert dunes",
+    priceFromAED: 140,
+  },
+];
 
 export const HOME_SIGNATURE_EXPERIENCES: HomeExperienceCard[] = [
   {
     id: "private-dining",
     category: "Signature Dining",
-    title: "Private Desert Dining",
+    title: "Private Desert Dinner in Dubai",
     description:
-      "A secluded desert setting, tailored menu, and unhurried evening hospitality.",
+      "Your own secluded desert table with tailored menu direction, warm lantern lighting, and clear written inclusions before you confirm.",
     href: "/private-desert-dinner-dubai/",
-    image: "/images/opt/vip-desert-safari.webp",
-    imageAlt: "Private desert camp and luxury evening dining setting in Dubai",
-    featured: true,
+    image: "/images/opt/hero-private-dinner.webp",
+    imageAlt: "Private desert dinner table styled with lanterns in Dubai",
+    meta: "Evening · Tailored Written Proposal",
   },
   {
     id: "romantic-dinner",
     category: "For Two",
     title: "Romantic Desert Dinner",
     description:
-      "An intimate lantern-lit atmosphere for anniversaries and meaningful evenings together.",
+      "Soft candlelight, quiet dunes, and unhurried service shaped around anniversaries, honeymoons, and meaningful nights together.",
     href: "/romantic-desert-dinner-dubai/",
-    image: "/images/opt/overnight-desert-safari.webp",
-    imageAlt: "Quiet desert evening styled beneath a star-filled Dubai sky",
+    image: "/images/opt/hero-romantic-dinner.webp",
+    imageAlt: "Romantic candlelit desert dinner for two beneath Dubai stars",
+    meta: "Designed for 2 Guests · Dubai",
   },
   {
-    id: "proposals",
-    category: "Proposals",
-    title: "Desert Proposal Experiences",
+    id: "vip-camp",
+    category: "Exclusive Camp",
+    title: "VIP Desert Camp Dining",
     description:
-      "A serene backdrop and discreet coordination for a moment you will always remember.",
-    href: "/desert-proposal-dinner-dubai/",
-    image: "/images/opt/private-desert-safari.webp",
-    imageAlt: "Secluded Dubai desert dunes prepared for a private proposal",
+      "Elevated lounge seating, dedicated camp hospitality, and curated dining for families, VIP groups, and private celebrations.",
+    href: "/vip-desert-camp-dining-dubai/",
+    image: "/images/opt/hero-vip-camp.webp",
+    imageAlt: "VIP desert camp lounge and private hospitality in Dubai",
+    meta: "Families & Private Groups",
   },
   {
-    id: "corporate-events",
-    category: "Corporate & Teams",
-    title: "Private & Corporate Events",
-    description:
-      "Executive dinners, team gatherings, and bespoke desert hospitality built to your brief.",
-    href: "/corporate-desert-events-dubai/",
-    image: "/images/opt/about-event-setup.webp",
-    imageAlt: "Curated desert event and private hospitality setup in Dubai",
-  },
-  {
-    id: "weddings-celebrations",
+    id: "desert-weddings",
     category: "Celebrations",
-    title: "Desert Weddings & Milestones",
+    title: "Desert Weddings & Receptions",
     description:
-      "Intimate desert ceremonies, birthdays, and family occasions brought together with care.",
+      "Intimate sunset vows and open-air receptions under the Dubai desert sky, coordinated around your guest count and timeline.",
     href: "/desert-weddings-dubai/",
-    image: "/images/opt/about-celebration.webp",
-    imageAlt: "Desert hospitality and evening celebration arrangement in Dubai",
+    image: "/images/opt/vip-desert-safari.webp",
+    imageAlt: "Luxury private desert venue prepared for a Dubai wedding",
+    meta: "Bespoke Event Proposal",
   },
   {
-    id: "desert-adventures",
-    category: "Desert Adventures",
-    title: "Curated Desert Safaris",
+    id: "evening-safari",
+    category: "Lahbab Red Dunes",
+    title: "Evening & VIP Desert Safari",
     description:
-      "Explore Lahbab's red dunes by 4x4, buggy, or quad bike at golden hour.",
+      "Golden-hour 4x4 dune driving, sandboarding, camel riding, and evening BBQ camp dining — shared, VIP, or private 4x4.",
     href: "/evening-desert-safari/",
     image: "/images/opt/evening-desert-safari.webp",
-    imageAlt: "Dubai desert safari crossing golden dunes at sunset",
+    imageAlt: "Evening desert safari crossing Lahbab red dunes at sunset",
     priceFromAED: 99,
-    priceBasis: "Quote confirms per person or per vehicle",
+    meta: "Approx. 6 Hours · Dubai",
   },
 ];
 
-export const HOME_DINING_INTRO = {
-  eyebrow: "Private Dining · Dubai",
-  title: "A Table in the Heart of the Desert",
-  lead: "Step away from the city skyline into the quiet of the dunes. Every element — from the table setting and lighting to menu pacing and transfers — is arranged around your evening.",
-  caption: "The desert, set aside for your evening",
-  image: "/images/opt/vip-desert-safari.webp",
-  imageAlt: "Private desert dining lounge surrounded by open Dubai dunes",
-  highlights: [
-    "Secluded private dining settings away from crowded tourist camps",
-    "Curated desert locations selected for golden-hour light and privacy",
-    "Personalised table styling, menus, and optional live hospitality touches",
-    "Clear written proposal detailing every inclusion before confirmation",
-  ],
-  ctaLabel: "Discover Private Dining",
-  ctaHref: "/luxury-desert-dining-dubai/",
-};
-
-export const HOME_ROMANTIC_MOMENTS = {
-  eyebrow: "For the Moments That Matter",
-  title: "Made for Quiet, Unforgettable Evenings",
-  lead: "Some occasions ask for more than a restaurant reservation. Create an unhurried desert setting for a proposal, anniversary, or an evening reserved just for two.",
-  occasions: [
-    { label: "Romantic dinners for two", href: "/romantic-desert-dinner-dubai/" },
-    { label: "Marriage proposals", href: "/desert-proposal-dinner-dubai/" },
-    {
-      label: "Anniversaries & milestones",
-      href: "/birthday-anniversary-desert-dinner-dubai/",
-    },
-    { label: "Private couple experiences", href: "/private-desert-dinner-dubai/" },
-  ],
-  primaryImage: {
-    src: "/images/opt/overnight-desert-safari.webp",
-    alt: "Quiet Dubai desert evening beneath the night sky",
-  },
-  secondaryImage: {
-    src: "/images/opt/private-desert-safari.webp",
-    alt: "Secluded desert dunes at dusk for a private couple experience",
-  },
-  ctaLabel: "Create a Romantic Experience",
-  ctaHref: "/romantic-desert-dinner-dubai/",
-};
-
-export const HOME_EVENTS = {
-  eyebrow: "Events & Celebrations",
-  title: "Gatherings Beyond Ordinary Venues",
-  lead: "Host clients, colleagues, or loved ones in a setting that feels genuinely different — from intimate milestone dinners to full desert gala productions.",
-  cards: [
-    {
-      category: "Business",
-      title: "Corporate Gatherings",
-      description:
-        "Executive dinners, incentive evenings, and leadership retreats tailored to your schedule and brand standards.",
-      href: "/corporate-desert-events-dubai/",
-      image: "/images/opt/about-event-setup.webp",
-      imageAlt: "Corporate desert event setup and private hospitality lounge",
-    },
-    {
-      category: "Evenings",
-      title: "Gala Dinners",
-      description:
-        "Large-scale open-air dining with considered lighting, staging, and seamless guest logistics.",
-      href: "/gala-dinner-dubai/",
-      image: "/images/opt/about-celebration.webp",
-      imageAlt: "Evening desert gala dinner atmosphere in Dubai",
-    },
-    {
-      category: "Milestones",
-      title: "Weddings & Private Celebrations",
-      description:
-        "Intimate ceremonies, milestone birthdays, and family celebrations shaped around your vision.",
-      href: "/desert-weddings-dubai/",
-      image: "/images/opt/vip-desert-safari.webp",
-      imageAlt: "Private desert venue prepared for a wedding or celebration",
-    },
-  ],
-  ctaLabel: "Plan Your Event",
-  ctaHref: "/corporate-desert-events-dubai/",
-};
-
 export const HOME_DIFFERENCE = {
   eyebrow: "The Private Desert Difference",
-  title: "Thoughtfully Planned, Effortlessly Experienced",
-  lead: "We bring venue selection, dining, styling, and transfers into one clear plan — so you can focus entirely on the occasion and the people sharing it with you.",
+  title: "Planned With Clarity, Hosted With Care",
+  lead: "No vague promises or hidden add-ons — just direct Dubai planning and a written quotation you can review calmly.",
   pillars: [
     {
-      title: "Private & Personalised",
+      icon: "shield" as const,
+      title: "Clear Written Proposals",
       description:
-        "Every setup is shaped around your occasion, preferred level of privacy, and guest count.",
+        "Every inclusion, transfer option, and price basis (per person or per vehicle) is confirmed in writing before payment.",
     },
     {
-      title: "Curated Desert Settings",
+      icon: "sparkles" as const,
+      title: "Tailored to Your Occasion",
       description:
-        "Carefully chosen dune locations and private camp environments suited to your evening.",
+        "From secluded tables for two to private family camps and corporate groups, setups are matched to your brief.",
     },
     {
-      title: "Considered Details",
+      icon: "whatsapp" as const,
+      title: "Direct 24/7 Dubai Team",
       description:
-        "Dining, lighting, floral or table styling, and practical logistics coordinated together.",
+        "Speak directly with our local coordinators on WhatsApp or phone — never a generic call centre.",
     },
     {
-      title: "Dedicated Planning",
+      icon: "map" as const,
+      title: "Curated UAE Settings",
       description:
-        "A direct conversation with our Dubai team and a clear written proposal before you confirm.",
+        "Handpicked Lahbab red dunes, private desert settings, and UAE day itineraries across Dubai, Abu Dhabi, Hatta, and Fujairah.",
     },
   ],
 };
 
 export const HOME_GALLERY = {
-  eyebrow: "A Glimpse of the Setting",
-  title: "Desert Light, From Golden Hour to Nightfall",
-  lead: "Explore the textures and atmosphere of an evening in the Dubai dunes.",
+  eyebrow: "Visual Gallery",
+  title: "From Golden Hour to Starlit Dunes",
+  lead: "Tap any photograph to explore the atmosphere of our Dubai desert dining, camps, and dune adventures.",
   items: [
     {
-      src: "/images/opt/vip-desert-safari.webp",
-      alt: "Luxury private desert camp prepared at sunset in Dubai",
-      caption: "Private hospitality",
-      span: "wide" as const,
+      src: "/images/opt/hero-private-dinner.webp",
+      alt: "Private desert dinner table illuminated by warm lanterns in Dubai",
+      caption: "Private Desert Dining",
+    },
+    {
+      src: "/images/opt/hero-romantic-dinner.webp",
+      alt: "Romantic candlelit dinner for two in the Dubai desert",
+      caption: "Romantic Evenings for Two",
+    },
+    {
+      src: "/images/opt/hero-vip-camp.webp",
+      alt: "VIP desert camp prepared for private evening hospitality in Dubai",
+      caption: "VIP Desert Camp",
     },
     {
       src: "/images/opt/evening-desert-safari.webp",
-      alt: "Golden Dubai desert dunes illuminated at sunset",
-      caption: "Golden hour",
-      span: "tall" as const,
+      alt: "4x4 desert safari crossing Lahbab red sand dunes at sunset",
+      caption: "Lahbab Golden Hour",
     },
     {
       src: "/images/opt/overnight-desert-safari.webp",
-      alt: "Desert camp glowing beneath the night sky",
-      caption: "Under the stars",
-      span: "standard" as const,
+      alt: "Quiet desert camp glowing beneath a clear Dubai night sky",
+      caption: "Under the Night Sky",
     },
     {
-      src: "/images/opt/about-event-setup.webp",
-      alt: "Curated private desert event setting in Dubai",
-      caption: "Special occasions",
-      span: "standard" as const,
-    },
-    {
-      src: "/images/opt/private-desert-safari.webp",
-      alt: "Secluded desert experience arranged for private guests",
-      caption: "Made personal",
-      span: "standard" as const,
+      src: "/images/opt/dune-buggy-dubai.webp",
+      alt: "Can-Am dune buggy carving across Dubai red desert dunes",
+      caption: "Open-Dune Adventures",
     },
   ],
 };
 
 export const HOME_PROCESS = {
-  eyebrow: "How It Works",
-  title: "From First Conversation to Desert Evening",
-  lead: "A calm, transparent planning process. Your written proposal confirms every inclusion, transfer arrangement, and price basis before you commit.",
+  eyebrow: "How Booking Works",
+  title: "Four Calm Steps to Your Desert Evening",
+  lead: "No complex checkout or guesswork — tell us what you have in mind and review your written proposal first.",
   steps: [
     {
-      step: "Step One",
-      title: "Choose your experience",
+      step: "Step 01",
+      title: "Pick Your Experience",
       description:
-        "Tell us what you are celebrating and the atmosphere you have in mind — intimate dinner, proposal, camp, or adventure.",
+        "Choose private dining, a proposal, a celebration, or a desert safari — or ask us to recommend the right fit.",
     },
     {
-      step: "Step Two",
-      title: "Share your preferences",
+      step: "Step 02",
+      title: "Share Date & Guests",
       description:
-        "Let us know your preferred date, guest count, Dubai location, and any menu or styling requests.",
+        "Send your preferred date, guest count, Dubai hotel area, and any menu or styling preferences on WhatsApp.",
     },
     {
-      step: "Step Three",
-      title: "Receive your written proposal",
+      step: "Step 03",
+      title: "Review Written Proposal",
       description:
-        "Review clear inclusions, price basis, transfer options, and any bespoke add-ons before payment.",
+        "Receive confirmed availability, exact inclusions, transfer options, and transparent pricing before paying.",
     },
     {
-      step: "Step Four",
-      title: "Enjoy your occasion",
+      step: "Step 04",
+      title: "Enjoy Your Occasion",
       description:
-        "Once confirmed, our local team handles the setup and timing so your evening unfolds smoothly.",
+        "Our local Dubai team handles setup and timing so you arrive at golden hour and enjoy every moment.",
     },
   ],
-  ctaLabel: "Start Planning",
+  ctaLabel: "Start Your Proposal",
   ctaHref: "/book-now/",
 };
 
-export const HOME_ADVENTURES = {
-  eyebrow: "Open Dunes · Adventure",
-  title: "Trade the Ordinary for the Open Dunes",
-  lead: "Beyond private dining, explore the exhilaration of Dubai's red dunes — from guided 4x4 safaris to self-drive Can-Am buggies and quad bike rides.",
-  heroCard: {
-    eyebrow: "Self-Drive Flagship",
-    title: "Can-Am & Dune Buggy Experiences",
+export const HOME_ADVENTURES_CAROUSEL: HomeExperienceCard[] = [
+  {
+    id: "evening-safari",
+    category: "Desert Safari",
+    title: "Evening Desert Safari",
     description:
-      "Take the wheel across Lahbab's towering red dunes with marshal guidance and safety gear supplied.",
+      "Lahbab red-dune 4x4 drive, sunset stop, camel ride, and BBQ camp dinner. Standard, VIP, and Private 4x4 options.",
+    href: "/evening-desert-safari/",
+    image: "/images/opt/evening-desert-safari.webp",
+    imageAlt: "Evening desert safari in Dubai Lahbab red dunes",
+    priceFromAED: 99,
+  },
+  {
+    id: "buggy-ride",
+    category: "Self-Drive",
+    title: "Can-Am & Dune Buggy",
+    description:
+      "Take the wheel of a 2- or 4-seater desert buggy across high red dunes with marshal escort and safety gear.",
     href: "/buggy-ride/",
     image: "/images/opt/dune-buggy-dubai.webp",
-    imageAlt: "Dune buggy crossing Dubai's red desert dunes",
-    priceFromAED: 750,
+    imageAlt: "Can-Am Maverick dune buggy riding Dubai red sand dunes",
+    priceFromAED: 490,
   },
-  cards: [
-    {
-      category: "Self-Ride",
-      title: "Quad Bike Tours",
-      description: "Open-desert 350CC and Yamaha Raptor 700CC rides.",
-      href: "/quad-bike-ride/",
-      image: "/images/opt/quad-bike-tour.webp",
-      imageAlt: "Quad bike ride across open Dubai desert dunes",
-      priceFromAED: 140,
-    },
-    {
-      category: "Guided 4x4",
-      title: "Evening & Red Dunes Safari",
-      description: "Golden-hour dune drive, camel ride, and desert camp dinner.",
-      href: "/evening-desert-safari/",
-      image: "/images/opt/premium-red-dunes-safari.webp",
-      imageAlt: "4x4 desert safari climbing Dubai's red dunes at sunset",
-      priceFromAED: 99,
-    },
-    {
-      category: "Waterfront & City",
-      title: "Marina Cruise & UAE Tours",
-      description: "Dubai Marina dhow dinners, Abu Dhabi, Hatta, and theme parks.",
-      href: "/marina-cruise-dinner/",
-      image: "/images/opt/dhow-cruise-marina.webp",
-      imageAlt: "Dubai Marina dhow cruise dinner along the illuminated skyline",
-      priceFromAED: 119,
-    },
-  ],
-  ctaLabel: "Explore Desert Safaris",
-  ctaHref: "/evening-desert-safari/",
-};
+  {
+    id: "quad-bike",
+    category: "Self-Ride",
+    title: "Quad Bike & Raptor 700CC",
+    description:
+      "Guided open-desert 350CC automatic quads and manual Yamaha Raptor 700CC trails beyond fenced tracks.",
+    href: "/quad-bike-ride/",
+    image: "/images/opt/quad-bike-tour.webp",
+    imageAlt: "Quad bike rider crossing open Dubai desert dunes",
+    priceFromAED: 140,
+  },
+  {
+    id: "hummer-safari",
+    category: "Iconic 4x4",
+    title: "Hummer H2 Desert Safari",
+    description:
+      "Explore Dubai's red dunes in an iconic Hummer H2 with sunset photo stops and evening camp hospitality.",
+    href: "/hummer-desert-safari/",
+    image: "/images/opt/hummer-desert-safari.webp",
+    imageAlt: "Hummer H2 4x4 crossing Dubai desert sand dunes",
+    priceFromAED: 799,
+  },
+  {
+    id: "marina-cruise",
+    category: "Dhow Cruise",
+    title: "Dubai Marina Dhow Cruise",
+    description:
+      "Two-hour evening waterfront cruise past illuminated Marina towers, JBR, and Ain Dubai with buffet dining.",
+    href: "/marina-cruise-dinner/",
+    image: "/images/opt/dhow-cruise-marina.webp",
+    imageAlt: "Dubai Marina dhow cruise dinner along illuminated skyline",
+    priceFromAED: 119,
+  },
+  {
+    id: "dubai-city-tour",
+    category: "UAE Sightseeing",
+    title: "Dubai & Abu Dhabi City Tours",
+    description:
+      "Guided cultural and skyline sightseeing across Old Dubai, Downtown, Sheikh Zayed Grand Mosque, and Hatta.",
+    href: "/dubai-city-tour/",
+    image: "/images/opt/dubai-city-tour.webp",
+    imageAlt: "Dubai skyline and cultural landmarks city tour",
+    priceFromAED: 99,
+  },
+];
 
 export const HOME_FAQS = [
   {
-    question: "Can the dinner or desert event be customised?",
+    question: "How quickly do I receive a proposal after messaging on WhatsApp?",
     answer:
-      "Yes. Share your occasion, guest count, and preferences with our team. Available styling, menu options, entertainment, and add-ons are confirmed in your tailored written proposal.",
+      "Our Dubai team is available 24/7 on Call and WhatsApp. Share your preferred date, experience, and guest count and we will confirm availability and prepare a clear written quotation promptly.",
   },
   {
-    question: "Are the experiences fully private?",
+    question: "Are the desert dinners completely private?",
     answer:
-      "Privacy depends on the selected venue and setup. Let us know how private you would like the occasion to be — from a secluded table for two to an exclusive camp — and we will confirm the exact options before booking.",
+      "Privacy depends on the venue and setup you choose — ranging from a secluded table for two set away from other guests to an exclusive VIP desert camp. We confirm the exact privacy level in writing before booking.",
   },
   {
-    question: "How is the final price calculated?",
+    question: "Is hotel pickup in Dubai included?",
     answer:
-      "Quotes vary with guest count, location, menu, décor, entertainment, transfers, and event production. Your written quotation confirms the full price basis (per person or per vehicle) and every inclusion before payment.",
+      "Pickup options vary by tour and location across Dubai (Downtown, Marina, Palm Jumeirah, Deira, JBR) as well as Sharjah or Abu Dhabi on request. Your written quote clearly states whether pickup is included or optional.",
   },
   {
-    question: "Can you arrange corporate events and larger groups?",
+    question: "How is pricing calculated — per person or per vehicle?",
     answer:
-      "Yes. Send your event brief, preferred date, and estimated attendance. Our Dubai team will review your requirements and advise on suitable desert venues, dining formats, and production options.",
+      "Shared safaris, city tours, and cruises are typically quoted per person, while private 4x4 safaris, dune buggies, and bespoke desert dinners may be quoted per vehicle or per setup. The exact price basis is always stated upfront before payment.",
   },
   {
-    question: "Is hotel pickup included?",
+    question: "Can we customise menus, cakes, florals, or proposal surprises?",
     answer:
-      "Pickup arrangements depend on the selected experience and your Dubai or UAE location. Your written proposal will clearly state whether private or shared transfers are included or available as an optional addition.",
+      "Yes. Share dietary requirements, vegetarian/halal notes, or special celebration requests when enquiring. Available styling, cakes, florals, or photography are clearly itemised in your proposal.",
+  },
+  {
+    question: "What is the best time of year for a Dubai desert dinner or safari?",
+    answer:
+      "October through April offers the most pleasant outdoor evening temperatures in Dubai. Experiences also operate from May to September with sunset and evening timings confirmed in your proposal.",
   },
 ];
 
 export const HOME_FINAL_CTA = {
-  eyebrow: "Begin Planning",
-  title: "An Evening Worth Remembering Starts Here",
-  lead: "Tell us what you are celebrating, your preferred date, and approximate guest count. Our Dubai team will prepare a clear, tailored proposal.",
-  primaryLabel: "Request a Proposal",
-  primaryHref: "/book-now/",
-  whatsappLabel: "Chat on WhatsApp",
+  eyebrow: "Ready When You Are",
+  title: "Let Us Plan Your Evening in the Dubai Desert",
+  lead: "Message our Dubai planners on WhatsApp, call us directly, or send a quick online brief. No payment required until you approve your written proposal.",
+  image: "/images/opt/hero-vip-camp.webp",
+  imageAlt: "Lantern-lit luxury desert camp in Dubai ready for evening guests",
   whatsappMessage:
     "Hello Private Desert Safari, I would like to plan a private desert experience in Dubai.",
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type FormEvent,
   type KeyboardEvent,
   type PointerEvent,
   useCallback,
@@ -9,7 +10,7 @@ import {
   useState,
 } from "react";
 import Image from "next/image";
-import { HOME_HERO_SLIDES, HOME_TRUST_STRIP } from "@/data/home";
+import { HOME_HERO_SLIDES, QUICK_ENQUIRY_OPTIONS } from "@/data/home";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import {
   GSAP_DURATION,
@@ -19,13 +20,19 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
-import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
+import { IconArrowRight, IconChevronDown, IconWhatsApp } from "@/components/ui/Icon";
 
 const AUTOPLAY_SECONDS = 6.5;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+
+  // Quick-enquiry bar state
+  const [experience, setExperience] = useState<string>(QUICK_ENQUIRY_OPTIONS[0]);
+  const [date, setDate] = useState("");
+  const [guests, setGuests] = useState("2");
+
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const dragStartX = useRef<number | null>(null);
@@ -42,7 +49,7 @@ export function HeroSection() {
   const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  // GSAP slide transition (cross-fade + subtle scale on image, staggered text reveal)
+  // GSAP slide transition (cross-fade + slow scale, staggered text reveal)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -56,7 +63,7 @@ export function HeroSection() {
             { scale: 1.07 },
             {
               scale: 1,
-              duration: 1.4,
+              duration: 1.5,
               ease: GSAP_EASE.editorial,
               overwrite: "auto",
             }
@@ -69,12 +76,12 @@ export function HeroSection() {
         if (copyEls?.length) {
           gsap.fromTo(
             copyEls,
-            { opacity: 0, y: 20 },
+            { opacity: 0, y: 18 },
             {
               opacity: 1,
               y: 0,
               duration: GSAP_DURATION.base,
-              stagger: 0.09,
+              stagger: 0.08,
               ease: GSAP_EASE.editorial,
               clearProps: "transform,opacity",
               overwrite: "auto",
@@ -86,26 +93,7 @@ export function HeroSection() {
     { scope: sectionRef, dependencies: [activeIndex] }
   );
 
-  // Subtle entrance for trust strip on initial load
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(GSAP_MEDIA.motion, () => {
-        gsap.from("[data-hero-trust]", {
-          opacity: 0,
-          y: 12,
-          duration: GSAP_DURATION.base,
-          stagger: 0.06,
-          delay: 0.3,
-          ease: GSAP_EASE.editorial,
-          clearProps: "transform,opacity",
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
-
-  // Autoplay + GSAP progress bar (pauses on hover/focus, disabled for reduced-motion)
+  // Autoplay with GSAP progress bar (pauses on hover/focus, disabled for reduced-motion)
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -131,13 +119,14 @@ export function HeroSection() {
         }
       );
     }
-
     return () => {
       tween?.kill();
     };
   }, [activeIndex, isPaused, slideCount]);
 
   function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === "INPUT" || tag === "SELECT") return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       goNext();
@@ -157,10 +146,20 @@ export function HeroSection() {
     if (dragStartX.current === null) return;
     const delta = e.clientX - dragStartX.current;
     dragStartX.current = null;
-    if (Math.abs(delta) > 45) {
+    if (Math.abs(delta) > 50) {
       if (delta < 0) goNext();
       else goPrev();
     }
+  }
+
+  function handleQuickEnquiry(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const parts = [
+      `Hello Private Desert Safari, I would like a tailored proposal for: ${experience}.`,
+      date ? `Preferred Date: ${date}.` : null,
+      guests ? `Guests: ${guests}.` : null,
+    ].filter(Boolean);
+    window.open(buildWhatsAppUrl(parts.join(" ")), "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -168,7 +167,7 @@ export function HeroSection() {
       ref={sectionRef}
       data-surface="night"
       aria-roledescription="carousel"
-      aria-label="Signature desert experiences"
+      aria-label="Signature Dubai desert experiences"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -176,14 +175,13 @@ export function HeroSection() {
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative flex min-h-[82vh] flex-col justify-between overflow-hidden bg-night-950 text-ivory lg:min-h-[86vh]"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-night-950 pt-[74px] text-ivory lg:pt-[110px]"
     >
-      {/* Screen-reader live announcement for slide changes */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         Slide {activeIndex + 1} of {slideCount}: {slide.title}
       </p>
 
-      {/* Background visual layers — LCP slide 0 is priority preloaded */}
+      {/* Full-bleed background images — LCP slide 0 is priority preloaded */}
       <div className="absolute inset-0">
         {HOME_HERO_SLIDES.map((item, idx) => {
           const isActive = idx === activeIndex;
@@ -211,13 +209,13 @@ export function HeroSection() {
             </div>
           );
         })}
-        {/* Multi-stop editorial scrim for WCAG AA+ contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-night-950/92 via-night-950/62 to-night-950/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-transparent to-night-950/35" />
+        {/* Warm cinematic multi-stop gradient scrim */}
+        <div className="absolute inset-0 bg-gradient-to-b from-night-950/75 via-night-950/40 to-night-950/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-night-950/85 via-night-950/45 to-transparent" />
       </div>
 
-      {/* Foreground editorial content */}
-      <div className="container-editorial relative z-10 flex flex-1 flex-col justify-center pb-10 pt-16 sm:pt-20 lg:pb-14 lg:pt-24">
+      {/* Main Above-the-Fold Hero Copy & Primary CTAs */}
+      <div className="container-editorial relative z-10 flex flex-1 flex-col justify-center py-8 sm:py-12">
         <div className="max-w-2xl">
           <p data-hero-copy className="type-eyebrow text-gold-300">
             {slide.eyebrow}
@@ -225,43 +223,49 @@ export function HeroSection() {
 
           <h1
             data-hero-copy
-            className="type-display mt-4 text-ivory text-balance"
+            className="type-display mt-3.5 text-ivory text-balance"
           >
             {slide.title}
           </h1>
 
           <p
             data-hero-copy
-            className="type-body-lg mt-5 max-w-[54ch] text-ivory/85"
+            className="type-body-lg mt-4 max-w-[50ch] text-ivory/88"
           >
             {slide.description}
           </p>
 
           <div
             data-hero-copy
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Button href={slide.ctaHref} variant="gold" size="lg">
-              <span>{slide.ctaLabel}</span>
-              <IconArrowRight size={16} />
-            </Button>
             <Button
               href={buildWhatsAppUrl(slide.whatsappText)}
               variant="whatsapp"
               size="lg"
+              className="min-h-[48px] w-full sm:w-auto"
             >
-              <IconWhatsApp size={17} />
+              <IconWhatsApp size={18} />
               <span>Plan on WhatsApp</span>
+            </Button>
+            <Button
+              href={slide.ctaHref}
+              variant="gold"
+              size="lg"
+              className="min-h-[48px] w-full sm:w-auto"
+            >
+              <span>{slide.ctaLabel}</span>
+              <IconArrowRight size={16} />
             </Button>
           </div>
         </div>
 
-        {/* Slider controls: tabs with progress bar + prev/next arrows */}
-        <div className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-ivory/15 pt-6 lg:mt-16">
+        {/* Slide Progress Dots + Arrows */}
+        <div className="mt-8 flex items-center justify-between gap-4 sm:mt-10">
           <div
             role="tablist"
             aria-label="Choose a signature desert setting"
-            className="flex flex-wrap gap-4 sm:gap-7"
+            className="flex items-center gap-3 sm:gap-6"
           >
             {HOME_HERO_SLIDES.map((item, idx) => {
               const selected = idx === activeIndex;
@@ -272,16 +276,14 @@ export function HeroSection() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => goTo(idx)}
-                  className={`group relative pb-2 text-left transition-colors cursor-pointer ${
-                    selected
-                      ? "text-ivory"
-                      : "text-ivory/60 hover:text-ivory/90"
+                  className={`group flex min-h-[44px] flex-col justify-center text-left transition-colors cursor-pointer ${
+                    selected ? "text-ivory" : "text-ivory/60 hover:text-ivory/90"
                   }`}
                 >
-                  <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.18em]">
+                  <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] sm:text-xs">
                     {item.label}
                   </span>
-                  <span className="relative mt-2 block h-[2px] w-full overflow-hidden bg-ivory/15">
+                  <span className="relative mt-1.5 block h-[2px] w-14 overflow-hidden rounded-full bg-ivory/20 sm:w-20">
                     {selected && (
                       <span
                         ref={progressRef}
@@ -294,12 +296,12 @@ export function HeroSection() {
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 sm:flex">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
             >
               <IconArrowRight size={15} className="rotate-180" />
             </button>
@@ -307,7 +309,7 @@ export function HeroSection() {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-gold-300 hover:text-gold-300 cursor-pointer"
             >
               <IconArrowRight size={15} />
             </button>
@@ -315,17 +317,93 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Verifiable trust strip anchored at the hero base */}
-      <div className="relative z-10 border-t border-ivory/12 bg-night-950/75 backdrop-blur-md">
-        <div className="container-editorial grid grid-cols-2 gap-x-6 gap-y-4 py-5 lg:grid-cols-4">
-          {HOME_TRUST_STRIP.map((item) => (
-            <div key={item.label} data-hero-trust>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
-                {item.label}
-              </p>
-              <p className="mt-0.5 text-xs text-mist">{item.detail}</p>
+      {/* Compact Quick-Enquiry Bar anchored at bottom of Hero */}
+      <div className="relative z-10 border-t border-ivory/12 bg-night-950/82 backdrop-blur-md">
+        <div className="container-editorial py-4 sm:py-5">
+          <form
+            onSubmit={handleQuickEnquiry}
+            aria-label="Quick desert proposal enquiry"
+            className="grid grid-cols-1 gap-2.5 sm:grid-cols-12 sm:items-end"
+          >
+            <div className="sm:col-span-4">
+              <label
+                htmlFor="hero-experience"
+                className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+              >
+                Experience
+              </label>
+              <select
+                id="hero-experience"
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+                className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+              >
+                {QUICK_ENQUIRY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt} className="bg-night-900 text-ivory">
+                    {opt}
+                  </option>
+                ))}
+              </select>
             </div>
-          ))}
+
+            <div className="grid grid-cols-2 gap-2.5 sm:col-span-5">
+              <div>
+                <label
+                  htmlFor="hero-date"
+                  className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+                >
+                  Date
+                </label>
+                <input
+                  id="hero-date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="hero-guests"
+                  className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+                >
+                  Guests
+                </label>
+                <input
+                  id="hero-guests"
+                  type="number"
+                  min={1}
+                  max={500}
+                  required
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="h-11 w-full rounded-[var(--radius-sm)] border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-gold-300 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="sm:col-span-3">
+              <button
+                type="submit"
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-gold-300 px-4 text-sm font-semibold text-night-900 transition-colors hover:bg-gold-400"
+              >
+                <IconWhatsApp size={16} />
+                <span>Get My Proposal</span>
+              </button>
+            </div>
+          </form>
+
+          {/* Subtle scroll cue */}
+          <div className="mt-3 hidden justify-center lg:flex">
+            <a
+              href="#celebrating"
+              aria-label="Scroll to experience categories"
+              className="inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.2em] text-mist transition-colors hover:text-gold-300"
+            >
+              <span>Scroll to explore</span>
+              <IconChevronDown size={13} />
+            </a>
+          </div>
         </div>
       </div>
     </section>
