@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.defaultDescription,
   applicationName: SITE_CONFIG.name,
   icons: {
-    icon: withBasePath("/assets/images/logo/private-desert-safari-icon.svg"),
+    icon: withBasePath("/images/brand/icon.svg"),
   },
   robots: { index: true, follow: true },
   openGraph: {
