@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/desert-events-dubai/",
     "/desert-adventures-dubai/",
+    "/uae-tours-cruises/",
+    "/fujairah-east-coast-tour/",
   ]);
 
   for (const slug of legacySlugs) {

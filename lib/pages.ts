@@ -37,6 +37,14 @@ export const MIGRATED_SLUGS = new Set<string>([
   "buggy-ride",
   "hot-air-balloon-dubai",
   "dubai-helicopter-skyline-tour",
+  "uae-tours-cruises",
+  "dubai-city-tour",
+  "abu-dhabi-city-tour",
+  "hatta-dam-tour",
+  "fujairah-east-coast-tour",
+  "marina-cruise-dinner",
+  "deira-cruise-dinner",
+  "tickets",
 ]);
 
 export function getAllSlugs() {

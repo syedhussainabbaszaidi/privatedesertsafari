@@ -203,7 +203,7 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
           },
           {
             label: "Fujairah East Coast",
-            href: "/oman-musandam-tour/",
+            href: "/fujairah-east-coast-tour/",
             priceFromAED: 630,
           },
           {

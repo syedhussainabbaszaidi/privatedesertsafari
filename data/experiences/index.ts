@@ -3,39 +3,18 @@ import type { ExperienceData } from "./types";
 import { DINING_EXPERIENCES } from "./dining";
 import { EVENT_EXPERIENCES } from "./events";
 import { ADVENTURE_EXPERIENCES } from "./adventures";
+import { TOURS_CRUISES_EXPERIENCES } from "./tours-cruises";
 
 export const ALL_EXPERIENCES: Record<string, ExperienceData> = {
   ...DINING_EXPERIENCES,
   ...EVENT_EXPERIENCES,
   ...ADVENTURE_EXPERIENCES,
+  ...TOURS_CRUISES_EXPERIENCES,
 };
 
 export const ALL_EXPERIENCE_SLUGS = Object.keys(ALL_EXPERIENCES);
 
-const FALLBACK_SUMMARIES: Record<string, RelatedCardSummary> = {
-  "dubai-city-tour": {
-    slug: "dubai-city-tour",
-    categoryLabel: "City Tours",
-    h1: "Dubai City Tour",
-    lead: "Discover Old Dubai heritage, Jumeirah coastline, and modern skyline landmarks in one guided itinerary.",
-    hero: {
-      src: "/images/opt/dubai-city-tour.webp",
-      alt: "Dubai city landmarks and skyline tour",
-    },
-    priceFromAED: 99,
-  },
-  "marina-cruise-dinner": {
-    slug: "marina-cruise-dinner",
-    categoryLabel: "Dhow Cruises",
-    h1: "Dubai Marina Dhow Cruise Dinner",
-    lead: "Evening dinner cruise along illuminated Dubai Marina towers with buffet dining and gentle breezes.",
-    hero: {
-      src: "/images/opt/dhow-cruise-marina.webp",
-      alt: "Dubai Marina dhow cruise dinner along illuminated waterfront",
-    },
-    priceFromAED: 119,
-  },
-};
+const FALLBACK_SUMMARIES: Record<string, RelatedCardSummary> = {};
 
 export function getExperienceBySlug(slug: string): ExperienceData | undefined {
   return ALL_EXPERIENCES[slug];

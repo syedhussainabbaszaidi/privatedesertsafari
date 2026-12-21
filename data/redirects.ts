@@ -25,14 +25,14 @@ export const ROUTE_REDIRECTS: RouteRedirect[] = [
   { from: "/red-dunes-camel-safari/", to: "/evening-desert-safari/#red-dunes-camel", priceKeptAED: 175, status: "active" },
   { from: "/camel-desert-safari-dubai/", to: "/evening-desert-safari/#camel", priceKeptAED: 189, status: "active" },
   { from: "/sunrise-desert-safari-dubai/", to: "/morning-desert-safari/#sunrise", priceKeptAED: 165, status: "active" },
-  { from: "/dubai-full-day-city-tour/", to: "/dubai-city-tour/#full-day", priceKeptAED: 99, status: "planned" },
-  { from: "/abu-dhabi-grand-city-tour/", to: "/abu-dhabi-city-tour/#grand", priceKeptAED: 119, status: "planned" },
-  { from: "/fossil-dunes-salt-lake-tour/", to: "/abu-dhabi-city-tour/#fossil-dunes", priceKeptAED: 620, status: "planned" },
-  { from: "/oman-musandam-tour/", to: "/fujairah-east-coast-tour/", priceKeptAED: 630, status: "planned" },
-  { from: "/ferrari-world-abu-dhabi/", to: "/tickets/#ferrari-world", priceKeptAED: 325, status: "planned" },
-  { from: "/yas-waterworld-abu-dhabi/", to: "/tickets/#yas-waterworld", priceKeptAED: 275, status: "planned" },
-  { from: "/louvre-museum-abu-dhabi/", to: "/tickets/#louvre", priceKeptAED: 65, status: "planned" },
-  { from: "/warner-bros-world-abu-dhabi/", to: "/tickets/#warner-bros", priceKeptAED: 325, status: "planned" },
+  { from: "/dubai-full-day-city-tour/", to: "/dubai-city-tour/#full-day", priceKeptAED: 99, status: "active" },
+  { from: "/abu-dhabi-grand-city-tour/", to: "/abu-dhabi-city-tour/#grand", priceKeptAED: 119, status: "active" },
+  { from: "/fossil-dunes-salt-lake-tour/", to: "/abu-dhabi-city-tour/#fossil-dunes", priceKeptAED: 620, status: "active" },
+  { from: "/oman-musandam-tour/", to: "/fujairah-east-coast-tour/", priceKeptAED: 630, status: "active" },
+  { from: "/ferrari-world-abu-dhabi/", to: "/tickets/#ferrari-world", priceKeptAED: 325, status: "active" },
+  { from: "/yas-waterworld-abu-dhabi/", to: "/tickets/#yas-waterworld", priceKeptAED: 275, status: "active" },
+  { from: "/louvre-museum-abu-dhabi/", to: "/tickets/#louvre", priceKeptAED: 65, status: "active" },
+  { from: "/warner-bros-world-abu-dhabi/", to: "/tickets/#warner-bros", priceKeptAED: 325, status: "active" },
 ];
 
 export const ACTIVE_REDIRECT_SLUGS = new Set(
