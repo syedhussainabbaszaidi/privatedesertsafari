@@ -16,19 +16,19 @@ Responsive WebP variants (`360w` menu thumbnails, `640w`, `960w`, `1280w`, `1920
 | `morning-desert-safari.webp` | 1600×1057 | Morning & Sunrise Desert Safari, Menu | Private Desert Safari | Owned / Commercial |
 | `sunrise-desert-safari.webp` | 800×533 | Morning Safari gallery, Overnight gallery, Hot Air Balloon gallery | Private Desert Safari | Owned / Commercial |
 | `premium-red-dunes-safari.webp` | 1600×1066 | Home Adventures, Evening Safari gallery, Buggy gallery | Private Desert Safari | Owned / Commercial |
-| `camel-desert-safari.webp` | 800×550 | Evening Safari gallery, Morning Safari gallery | Private Desert Safari | Owned / Commercial |
-| `hummer-desert-safari.webp` | 1600×1066 | Hummer H2 Desert Safari, Menu | Private Desert Safari | Owned / Commercial |
-| `dune-buggy-dubai.webp` | 1200×800 | Home Adventures, Can-Am & Dune Buggy, Menu | Private Desert Safari | Owned / Commercial |
-| `can-am-maverick-x3.webp` | 1200×800 | Can-Am & Dune Buggy gallery, Blog | Private Desert Safari | Owned / Commercial |
-| `quad-bike-tour.webp` | 800×533 | Home Adventures, Quad Bike Tours, Menu | Private Desert Safari | Owned / Commercial |
-| `raptor-700cc.webp` | 800×800 | Quad Bike gallery | Private Desert Safari | Owned / Commercial |
+| `camel-desert-safari.webp` | 2000×1333 | Evening Safari packages & gallery, Morning Safari gallery | Unsplash (`photo-1761207215128-229b6f8c1174`) | Unsplash License (Free Commercial) |
+| `hummer-desert-safari.webp` | 2000×1333 | Hummer H2 Desert Safari, Evening Safari packages, Menu | Faisal Nabrawi / Unsplash (`photo-1734753120223-04aa8fadd5ff`) | Unsplash License (Free Commercial) |
+| `dune-buggy-dubai.webp` | 2000×3000 | Home Adventures, Can-Am & Dune Buggy, Menu | Unsplash (`photo-1695878868496-fcbd6ef47f57`) | Unsplash License (Free Commercial) |
+| `can-am-maverick-x3.webp` | 2000×1333 | Can-Am & Dune Buggy packages & gallery, Blog | Mulberry Digital / Unsplash (`photo-1742237281789-c37c5b38e0a9`) | Unsplash License (Free Commercial) |
+| `quad-bike-tour.webp` | 2000×1333 | Home Adventures, Quad Bike Tours, Evening Safari combo, Menu | Grant Durr / Unsplash (`photo-1553966012-dd33086ea262`) | Unsplash License (Free Commercial) |
+| `raptor-700cc.webp` | 2000×3000 | Quad Bike Raptor 700CC package & gallery | Spencer Davis / Unsplash (`photo-1583385183144-e134f61fa433`) | Unsplash License (Free Commercial) |
 | `hot-air-balloon.webp` | 800×533 | Hot Air Balloon Dubai, Blog | Private Desert Safari | Owned / Commercial |
 | `dubai-helicopter-tour.webp` | 800×522 | Dubai Helicopter Skyline Tour | Private Desert Safari | Owned / Commercial |
-| `dubai-city-tour.webp` | 1304×916 | UAE Tours Hub, Dubai City Tour, Menu | Private Desert Safari | Owned / Commercial |
-| `abu-dhabi-city-tour.webp` | 1600×1067 | Abu Dhabi City Tour, Blog, Menu | Private Desert Safari | Owned / Commercial |
+| `dubai-city-tour.webp` | 2000×1333 | UAE Tours Hub, Dubai City Tour, Menu | Unsplash (`photo-1512453979798-5ea266f8880c`) | Unsplash License (Free Commercial) |
+| `abu-dhabi-city-tour.webp` | 2000×1334 | Abu Dhabi City Tour, Blog, Menu | Unsplash (`photo-1512632578888-169bbbc64f33`) | Unsplash License (Free Commercial) |
 | `hatta-tour.webp` | 1536×1024 | Hatta Mountain & Dam Tour, Blog, Menu | Private Desert Safari | Owned / Commercial |
 | `fujairah-city-tour.webp` | 800×327 | Fujairah East Coast Tour, Menu | Private Desert Safari | Owned / Commercial |
-| `dhow-cruise-marina.webp` | 1600×1205 | Home Adventures, Dubai Marina Cruise, Deira Creek Cruise, Menu | Private Desert Safari | Owned / Commercial |
+| `dhow-cruise-marina.webp` | 2000×1333 | Home Adventures, Dubai Marina Cruise, Deira Creek Cruise, Menu | ZQ Lee / Unsplash (`flagged/photo-1559717201-fbb671ff56b7`) | Unsplash License (Free Commercial) |
 | `louvre-museum.webp` | 1600×888 | Tickets & Parks, Abu Dhabi gallery, Menu | Private Desert Safari | Owned / Commercial |
 | `ferrari-world.webp` | 975×600 | Tickets & Parks, Blog | Private Desert Safari | Owned / Commercial |
 | `yas-water-world.webp` | 1280×720 | Tickets & Parks | Private Desert Safari | Owned / Commercial |
