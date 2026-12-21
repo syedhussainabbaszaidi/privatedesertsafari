@@ -138,7 +138,7 @@ export function InnerBanner({
             {actions && (
               <div
                 data-banner-in
-                className="mt-7 flex flex-wrap items-center gap-3.5"
+                className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6"
               >
                 {actions}
               </div>

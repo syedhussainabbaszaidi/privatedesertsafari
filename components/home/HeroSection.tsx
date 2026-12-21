@@ -175,147 +175,154 @@ export function HeroSection() {
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-night-950 pt-[74px] text-ivory lg:pt-[110px]"
+      className="relative flex flex-col justify-between overflow-hidden bg-night-950 text-ivory lg:min-h-[100svh] lg:pt-[110px]"
     >
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         Slide {activeIndex + 1} of {slideCount}: {slide.title}
       </p>
 
-      {/* Full-bleed background images — LCP slide 0 is priority preloaded */}
-      <div className="absolute inset-0">
-        {HOME_HERO_SLIDES.map((item, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <div
-              key={item.id}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                isActive ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
+      {/* Visual Hero Stage — Clean unobstructed mobile showcase + full-bleed desktop */}
+      <div className="relative flex min-h-[70svh] flex-col justify-end pt-[74px] lg:static lg:min-h-0 lg:flex-1 lg:justify-center lg:pt-0">
+        {/* Background images — LCP slide 0 is priority preloaded */}
+        <div className="absolute inset-0">
+          {HOME_HERO_SLIDES.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            return (
               <div
-                data-hero-img={idx}
-                className="relative h-full w-full will-change-transform"
+                key={item.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                  isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
               >
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-          );
-        })}
-        {/* Lightened subtle scrim so full-bleed HD photography shines clearly */}
-        <div className="absolute inset-0 bg-night-950/32" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night-950/78 via-transparent to-night-950/35" />
-      </div>
-
-      {/* Main Above-the-Fold Hero Copy & Primary CTAs */}
-      <div className="container-editorial relative z-10 flex flex-1 flex-col justify-center py-8 sm:py-12">
-        <div className="max-w-2xl">
-          <p data-hero-copy className="type-eyebrow text-gold-300">
-            {slide.eyebrow}
-          </p>
-
-          <h1
-            data-hero-copy
-            className="type-display mt-3.5 text-ivory text-balance"
-          >
-            {slide.title}
-          </h1>
-
-          <p
-            data-hero-copy
-            className="type-body-lg mt-4 max-w-[50ch] text-ivory/88"
-          >
-            {slide.description}
-          </p>
-
-          <div
-            data-hero-copy
-            className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3"
-          >
-            <Button
-              href={buildWhatsAppUrl(slide.whatsappText)}
-              variant="whatsapp"
-              size="md"
-            >
-              <span>Plan on WhatsApp</span>
-            </Button>
-            <Button
-              href={slide.ctaHref}
-              variant="gold"
-              size="md"
-            >
-              <span>{slide.ctaLabel}</span>
-              <IconArrowRight size={14} />
-            </Button>
-          </div>
-        </div>
-
-        {/* Slide Progress Dots + Arrows */}
-        <div className="mt-8 flex items-center justify-between gap-4 sm:mt-10">
-          <div
-            role="tablist"
-            aria-label="Choose a signature desert setting"
-            className="flex items-center gap-3 sm:gap-6"
-          >
-            {HOME_HERO_SLIDES.map((item, idx) => {
-              const selected = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => goTo(idx)}
-                  className={`group flex min-h-[44px] flex-col justify-center text-left transition-colors cursor-pointer ${
-                    selected ? "text-ivory" : "text-ivory/60 hover:text-ivory/90"
-                  }`}
+                <div
+                  data-hero-img={idx}
+                  className="relative h-full w-full will-change-transform"
                 >
-                  <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] sm:text-xs">
-                    {item.label}
-                  </span>
-                  <span className="relative mt-1.5 block h-[2px] w-14 overflow-hidden rounded-none bg-ivory/20 sm:w-20">
-                    {selected && (
-                      <span
-                        ref={progressRef}
-                        className="absolute inset-0 bg-gold-300"
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+            );
+          })}
+          {/* Soft bottom-only scrim on mobile so top 65% of HD desert photo stays bright and crisp */}
+          <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-night-950/25 to-night-950/35 lg:bg-night-950/30" />
+          <div className="hidden absolute inset-0 bg-gradient-to-t from-night-950/75 via-transparent to-night-950/35 lg:block" />
+        </div>
+
+        {/* Main Above-the-Fold Hero Copy & Compact CTAs */}
+        <div className="container-editorial relative z-10 pb-6 pt-12 sm:pb-8 lg:py-12">
+          <div className="max-w-2xl">
+            <p
+              data-hero-copy
+              className="inline-flex items-center gap-2 text-[0.65rem] font-medium uppercase tracking-[0.22em] text-gold-300 sm:text-xs"
+            >
+              <span className="h-[1px] w-5 bg-gold-300" aria-hidden="true" />
+              <span>{slide.eyebrow}</span>
+            </p>
+
+            <h1
+              data-hero-copy
+              className="mt-2.5 font-display text-[1.9rem] font-normal leading-[1.12] tracking-[-0.02em] text-ivory text-balance sm:text-[2.6rem] lg:type-display lg:mt-3.5"
+            >
+              {slide.title}
+            </h1>
+
+            <p
+              data-hero-copy
+              className="mt-3 max-w-[48ch] text-[0.9rem] font-light leading-relaxed text-ivory/85 sm:text-base lg:type-body-lg lg:mt-4"
+            >
+              {slide.description}
+            </p>
+
+            <div
+              data-hero-copy
+              className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6"
+            >
+              <Button
+                href={buildWhatsAppUrl(slide.whatsappText)}
+                variant="whatsapp"
+                size="md"
+              >
+                <span>Plan on WhatsApp</span>
+              </Button>
+              <Button
+                href={slide.ctaHref}
+                variant="gold"
+                size="md"
+              >
+                <span>{slide.ctaLabel}</span>
+                <IconArrowRight size={14} />
+              </Button>
+            </div>
           </div>
 
-          <div className="hidden items-center gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer"
+          {/* Slide Progress Indicators + Arrows (visible on mobile & desktop) */}
+          <div className="mt-6 flex items-center justify-between gap-4 border-t border-ivory/15 pt-4 sm:mt-8 lg:mt-10 lg:border-t-0 lg:pt-0">
+            <div
+              role="tablist"
+              aria-label="Choose a signature desert setting"
+              className="flex items-center gap-4 sm:gap-6"
             >
-              <IconArrowRight size={15} className="rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next slide"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer"
-            >
-              <IconArrowRight size={15} />
-            </button>
+              {HOME_HERO_SLIDES.map((item, idx) => {
+                const selected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => goTo(idx)}
+                    className={`group flex flex-col justify-center py-1 text-left transition-colors cursor-pointer ${
+                      selected ? "text-ivory" : "text-ivory/55 hover:text-ivory/90"
+                    }`}
+                  >
+                    <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em] sm:text-xs">
+                      {item.label}
+                    </span>
+                    <span className="relative mt-1.5 block h-[2px] w-12 overflow-hidden rounded-none bg-ivory/20 sm:w-20">
+                      {selected && (
+                        <span
+                          ref={progressRef}
+                          className="absolute inset-0 bg-gold-300"
+                        />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer sm:h-10 sm:w-10"
+              >
+                <IconArrowRight size={13} className="rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-ivory/25 text-ivory transition-colors hover:border-[#C9A15B] hover:bg-[#C9A15B] hover:text-[#0B1220] cursor-pointer sm:h-10 sm:w-10"
+              >
+                <IconArrowRight size={13} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Compact Quick-Enquiry Bar anchored at bottom of Hero */}
-      <div className="relative z-10 border-t border-ivory/12 bg-night-950/82 backdrop-blur-md">
+      {/* Compact Quick-Enquiry Bar — Clean solid architectural strip below image on mobile, anchored bottom on desktop */}
+      <div className="relative z-10 border-t-2 border-[#C9A15B]/45 bg-[#0B1220] lg:border-t lg:border-ivory/12 lg:bg-night-950/85 lg:backdrop-blur-md">
         <div className="container-editorial py-4 sm:py-5">
           <form
             onSubmit={handleQuickEnquiry}
@@ -325,7 +332,7 @@ export function HeroSection() {
             <div className="sm:col-span-4">
               <label
                 htmlFor="hero-experience"
-                className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+                className="mb-1 block text-[0.625rem] font-medium uppercase tracking-[0.18em] text-gold-300"
               >
                 Experience
               </label>
@@ -333,7 +340,7 @@ export function HeroSection() {
                 id="hero-experience"
                 value={experience}
                 onChange={(e) => setExperience(e.target.value)}
-                className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
+                className="h-9 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-xs text-ivory focus:border-[#C9A15B] focus:outline-none sm:h-10 sm:text-sm"
               >
                 {QUICK_ENQUIRY_OPTIONS.map((opt) => (
                   <option key={opt} value={opt} className="bg-night-900 text-ivory">
@@ -347,7 +354,7 @@ export function HeroSection() {
               <div>
                 <label
                   htmlFor="hero-date"
-                  className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+                  className="mb-1 block text-[0.625rem] font-medium uppercase tracking-[0.18em] text-gold-300"
                 >
                   Date
                 </label>
@@ -356,13 +363,13 @@ export function HeroSection() {
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
+                  className="h-9 w-full rounded-none border border-ivory/20 bg-night-900 px-2.5 text-xs text-ivory focus:border-[#C9A15B] focus:outline-none sm:h-10 sm:px-3 sm:text-sm"
                 />
               </div>
               <div>
                 <label
                   htmlFor="hero-guests"
-                  className="mb-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300"
+                  className="mb-1 block text-[0.625rem] font-medium uppercase tracking-[0.18em] text-gold-300"
                 >
                   Guests
                 </label>
@@ -374,7 +381,7 @@ export function HeroSection() {
                   required
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="h-11 w-full rounded-none border border-ivory/20 bg-night-900 px-3 text-sm text-ivory focus:border-[#C9A15B] focus:outline-none"
+                  className="h-9 w-full rounded-none border border-ivory/20 bg-night-900 px-2.5 text-xs text-ivory focus:border-[#C9A15B] focus:outline-none sm:h-10 sm:px-3 sm:text-sm"
                 />
               </div>
             </div>
@@ -382,7 +389,7 @@ export function HeroSection() {
             <div className="sm:col-span-3">
               <button
                 type="submit"
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B1220] transition-colors hover:bg-[#E6C98A] hover:border-[#E6C98A]"
+                className="inline-flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-none border border-[#C9A15B] bg-[#C9A15B] px-4 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[#0B1220] transition-colors hover:bg-[#E6C98A] hover:border-[#E6C98A] sm:h-10 sm:text-xs"
               >
                 <span>Get My Proposal</span>
               </button>
