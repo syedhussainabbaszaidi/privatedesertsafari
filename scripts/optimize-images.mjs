@@ -12,7 +12,7 @@ import sharp from "sharp";
 const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, "public", "images", "source");
 const OPT_DIR = path.join(ROOT, "public", "images", "opt");
-const WIDTHS = [640, 960, 1280, 1920];
+const WIDTHS = [360, 640, 960, 1280, 1920];
 
 fs.mkdirSync(OPT_DIR, { recursive: true });
 

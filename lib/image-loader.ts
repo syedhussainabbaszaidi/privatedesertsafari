@@ -11,7 +11,7 @@ import { BASE_PATH } from "./site-config";
  * When moving to Vercel: remove `loader: "custom"` and `loaderFile` from
  * `next.config.ts` to use Vercel's built-in Image Optimization.
  */
-const AVAILABLE_WIDTHS = [640, 960, 1280, 1920] as const;
+const AVAILABLE_WIDTHS = [360, 640, 960, 1280, 1920] as const;
 
 function pickWidth(requested: number): number {
   for (const w of AVAILABLE_WIDTHS) {

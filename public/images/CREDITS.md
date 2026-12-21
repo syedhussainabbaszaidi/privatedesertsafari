@@ -1,0 +1,37 @@
+# Image Credits & Licensing Inventory
+
+All photography currently shipped in this repository is owned by **Private Desert Safari** (either existing repository assets or owned sister-site photography from `desertdinnerdubai.com`, localised into `public/images/source/`). Zero third-party hotlinks or unlicensed competitor images are used anywhere.
+
+Responsive WebP variants (`360w` menu thumbnails, `640w`, `960w`, `1280w`, `1920w`) are generated automatically from `public/images/source/` into `public/images/opt/` via `npm run optimize:images`.
+
+| Base Filename (`public/images/opt/`) | Source Resolution | Pages Used | Source / Owner | Licence |
+|---|---:|---|---|---|
+| `hero-private-dinner.webp` | 1376×768 | Home Hero, Luxury Dining Hub, Private Desert Dinner, Menu | Private Desert Safari (`desertdinnerdubai.com`) | Owned / Commercial |
+| `hero-romantic-dinner.webp` | 1376×768 | Home Hero, Romantic Desert Dinner, Proposal Dinner, Menu | Private Desert Safari (`desertdinnerdubai.com`) | Owned / Commercial |
+| `hero-vip-camp.webp` | 1376×768 | Home Hero, VIP Desert Camp, Gala Dinner, Desert Events Hub, Menu | Private Desert Safari (`desertdinnerdubai.com`) | Owned / Commercial |
+| `vip-desert-safari.webp` | 1536×1024 | Home, Desert Weddings, About, Contact, Book Now, Menu | Private Desert Safari | Owned / Commercial |
+| `overnight-desert-safari.webp` | 1536×1024 | Home, Overnight Desert Safari, Stargazing Dinner, Menu | Private Desert Safari | Owned / Commercial |
+| `private-desert-safari.webp` | 1920×1280 | Home, Desert Proposal Dinner, Policies, Menu | Private Desert Safari | Owned / Commercial |
+| `evening-desert-safari.webp` | 1920×1080 | Home, Desert Adventures Hub, Evening Desert Safari, Desert BBQ, Blog, Menu | Private Desert Safari | Owned / Commercial |
+| `morning-desert-safari.webp` | 1600×1057 | Morning & Sunrise Desert Safari, Menu | Private Desert Safari | Owned / Commercial |
+| `sunrise-desert-safari.webp` | 800×533 | Morning Safari gallery, Overnight gallery, Hot Air Balloon gallery | Private Desert Safari | Owned / Commercial |
+| `premium-red-dunes-safari.webp` | 1600×1066 | Home Adventures, Evening Safari gallery, Buggy gallery | Private Desert Safari | Owned / Commercial |
+| `camel-desert-safari.webp` | 800×550 | Evening Safari gallery, Morning Safari gallery | Private Desert Safari | Owned / Commercial |
+| `hummer-desert-safari.webp` | 1600×1066 | Hummer H2 Desert Safari, Menu | Private Desert Safari | Owned / Commercial |
+| `dune-buggy-dubai.webp` | 1200×800 | Home Adventures, Can-Am & Dune Buggy, Menu | Private Desert Safari | Owned / Commercial |
+| `can-am-maverick-x3.webp` | 1200×800 | Can-Am & Dune Buggy gallery, Blog | Private Desert Safari | Owned / Commercial |
+| `quad-bike-tour.webp` | 800×533 | Home Adventures, Quad Bike Tours, Menu | Private Desert Safari | Owned / Commercial |
+| `raptor-700cc.webp` | 800×800 | Quad Bike gallery | Private Desert Safari | Owned / Commercial |
+| `hot-air-balloon.webp` | 800×533 | Hot Air Balloon Dubai, Blog | Private Desert Safari | Owned / Commercial |
+| `dubai-helicopter-tour.webp` | 800×522 | Dubai Helicopter Skyline Tour | Private Desert Safari | Owned / Commercial |
+| `dubai-city-tour.webp` | 1304×916 | UAE Tours Hub, Dubai City Tour, Menu | Private Desert Safari | Owned / Commercial |
+| `abu-dhabi-city-tour.webp` | 1600×1067 | Abu Dhabi City Tour, Blog, Menu | Private Desert Safari | Owned / Commercial |
+| `hatta-tour.webp` | 1536×1024 | Hatta Mountain & Dam Tour, Blog, Menu | Private Desert Safari | Owned / Commercial |
+| `fujairah-city-tour.webp` | 800×327 | Fujairah East Coast Tour, Menu | Private Desert Safari | Owned / Commercial |
+| `dhow-cruise-marina.webp` | 1600×1205 | Home Adventures, Dubai Marina Cruise, Deira Creek Cruise, Menu | Private Desert Safari | Owned / Commercial |
+| `louvre-museum.webp` | 1600×888 | Tickets & Parks, Abu Dhabi gallery, Menu | Private Desert Safari | Owned / Commercial |
+| `ferrari-world.webp` | 975×600 | Tickets & Parks, Blog | Private Desert Safari | Owned / Commercial |
+| `yas-water-world.webp` | 1280×720 | Tickets & Parks | Private Desert Safari | Owned / Commercial |
+| `warner-bros-world.webp` | 800×512 | Tickets & Parks | Private Desert Safari | Owned / Commercial |
+| `about-event-setup.png` | 425×555 | Corporate Events card/gallery (portrait card only, not wide banner) | Private Desert Safari | Owned / Commercial |
+| `about-celebration.png` | 425×555 | Birthdays/Celebrations card/gallery (portrait card only, not wide banner) | Private Desert Safari | Owned / Commercial |
