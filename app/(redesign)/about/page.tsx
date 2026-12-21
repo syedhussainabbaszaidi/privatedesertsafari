@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
-import {
-  buildBreadcrumbJsonLd,
-  buildPageMetadata,
-  safeJsonLd,
-} from "@/lib/seo";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
+import { InnerBanner } from "@/components/ui/InnerBanner";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Button } from "@/components/ui/Button";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/about/",
-  title: "About Private Desert Safari | Dubai Desert Dining & UAE Experiences",
+  title: "About Private Desert Safari | Dubai Desert Dining & UAE Tours",
   description:
     "Meet Private Desert Safari in Dubai — bespoke private desert dining, romantic celebrations, corporate events, and curated UAE desert adventures.",
   image: "/images/opt/vip-desert-safari-1280.webp",
@@ -24,34 +20,17 @@ export default function AboutPage() {
     { name: "Home", path: "/" },
     { name: "About", path: "/about/" },
   ];
-  const breadcrumbLd = buildBreadcrumbJsonLd(crumbs);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
+      <InnerBanner
+        breadcrumbs={crumbs}
+        eyebrow="About Us · Dubai, UAE"
+        title="Hospitality Rooted in the Dubai Desert"
+        intro="Private Desert Safari plans secluded desert dining, romantic milestones, corporate gatherings, and curated UAE experiences from our Dubai office."
+        image="/images/opt/vip-desert-safari.webp"
+        imageAlt="Private desert camp prepared for guests in Dubai"
       />
-
-      <section
-        data-surface="night"
-        className="bg-night-950 pb-14 pt-16 text-ivory lg:pb-20 lg:pt-20"
-      >
-        <div className="container-editorial">
-          <Breadcrumbs items={crumbs} tone="dark" />
-          <div className="max-w-2xl">
-            <p className="type-eyebrow text-gold-300">About Us · Dubai, UAE</p>
-            <h1 className="type-display mt-3.5 text-ivory text-balance">
-              Hospitality Rooted in the Dubai Desert
-            </h1>
-            <p className="type-body-lg mt-5 text-mist">
-              Private Desert Safari plans secluded desert dining, romantic
-              milestones, corporate gatherings, and curated UAE experiences from
-              our Dubai office.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <section
         data-surface="ivory"
@@ -66,7 +45,8 @@ export default function AboutPage() {
             <p className="type-body text-stone">
               Whether you are arranging a surprise proposal table for two,
               hosting an executive leadership dinner, or booking a family desert
-              safari, we believe planning should feel calm and transparent.
+              safari across Lahbab&apos;s red dunes, we believe planning should
+              feel calm and transparent.
             </p>
             <p className="type-body text-stone">
               Every enquiry is handled directly by our Dubai team. Before you
@@ -87,8 +67,8 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-6">
             <ImageFrame
-              src="/images/opt/vip-desert-safari.webp"
-              alt="Private Desert Safari luxury camp hospitality in Dubai"
+              src="/images/opt/hero-private-dinner.webp"
+              alt="Private Desert Safari luxury dining setup in Dubai"
               caption="Based in Dubai · Open 24/7 for enquiries"
               aspect="4/3"
               sizes="(max-width: 1024px) 100vw, 50vw"

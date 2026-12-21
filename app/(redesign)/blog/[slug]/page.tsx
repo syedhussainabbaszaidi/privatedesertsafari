@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/data/blog";
 import { SITE_CONFIG, buildWhatsAppUrl, canonicalUrl } from "@/lib/site-config";
-import {
-  buildBreadcrumbJsonLd,
-  buildPageMetadata,
-  safeJsonLd,
-} from "@/lib/seo";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
 
@@ -28,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildPageMetadata({
     path: `/blog/${post.slug}/`,
-    title: `${post.title} | Private Desert Safari Journal`,
+    title: `${post.title} | Private Desert Safari`,
     description: post.excerpt,
     image: post.image.replace(/\.webp$/, "-1280.webp"),
     imageAlt: post.imageAlt,
@@ -45,7 +40,6 @@ export default async function BlogPostPage({ params }: Props) {
     { name: "Journal", path: "/blog/" },
     { name: post.title, path: `/blog/${post.slug}/` },
   ];
-  const breadcrumbLd = buildBreadcrumbJsonLd(crumbs);
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -61,43 +55,27 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(articleLd) }}
       />
 
-      <article data-surface="ivory" className="bg-[var(--surface)] text-[var(--text)]">
-        <header className="bg-night-950 pb-14 pt-16 text-ivory lg:pb-20 lg:pt-20">
-          <div className="container-editorial max-w-4xl">
-            <Breadcrumbs items={crumbs} tone="dark" />
-            <p className="type-eyebrow text-gold-300">
-              {post.category} · {post.readTime}
-            </p>
-            <h1 className="type-h1 mt-3.5 text-ivory text-balance">
-              {post.title}
-            </h1>
-            <p className="type-body-lg mt-5 text-mist">{post.excerpt}</p>
-          </div>
-        </header>
+      <article
+        data-surface="ivory"
+        className="bg-[var(--surface)] text-[var(--text)]"
+      >
+        <InnerBanner
+          breadcrumbs={crumbs}
+          eyebrow={`${post.category} · ${post.readTime}`}
+          title={post.title}
+          intro={post.excerpt}
+          image={post.image}
+          imageAlt={post.imageAlt}
+        />
 
         <div className="container-editorial max-w-4xl py-12 lg:py-16">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-sm)] bg-night-800">
-            <Image
-              src={post.image}
-              alt={post.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 896px"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="mx-auto mt-10 max-w-[68ch] space-y-10">
+          <div className="mx-auto max-w-[68ch] space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading}>
-                <h2 className="font-display text-[1.875rem] font-medium leading-snug text-ink">
+                <h2 className="font-display text-[1.75rem] font-medium leading-snug text-ink">
                   {section.heading}
                 </h2>
                 <div className="mt-3 space-y-4">

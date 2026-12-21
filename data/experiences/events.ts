@@ -18,8 +18,8 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to plan a Birthday or Anniversary Desert Dinner in Dubai.",
     hero: {
-      src: "/images/opt/about-celebration.webp",
-      alt: "Milestone birthday and anniversary desert dinner celebration in Dubai",
+      src: "/images/opt/hero-private-dinner.webp",
+      alt: "Private desert dinner table prepared for a birthday or anniversary in Dubai",
     },
     facts: {
       duration: "Evening (approx. 3–5 hours)",
@@ -280,7 +280,7 @@ export const EVENT_EXPERIENCES: Record<string, ExperienceData> = {
     whatsappMessage:
       "Hello Private Desert Safari, I would like to discuss a Corporate Desert Event in Dubai.",
     hero: {
-      src: "/images/opt/about-event-setup.webp",
+      src: "/images/opt/hero-vip-camp.webp",
       alt: "Curated corporate desert event and hospitality lounge in Dubai",
     },
     facts: {

@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { DESERT_EVENTS_HUB, EVENT_EXPERIENCES } from "@/data/experiences/events";
 import { buildWhatsAppUrl } from "@/lib/site-config";
-import {
-  buildBreadcrumbJsonLd,
-  buildFaqJsonLd,
-  buildPageMetadata,
-  safeJsonLd,
-} from "@/lib/seo";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { buildFaqJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ExperienceCard } from "@/components/ui/ExperienceCard";
+import { UnifiedCard } from "@/components/ui/UnifiedCard";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
-import { Reveal } from "@/components/ui/MotionPrimitives";
-import {
-  IconArrowRight,
-  IconCheck,
-  IconWhatsApp,
-} from "@/components/ui/Icon";
+import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
+import { IconArrowRight, IconCheck, IconWhatsApp } from "@/components/ui/Icon";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/desert-events-dubai/",
   title: DESERT_EVENTS_HUB.metaTitle,
   description: DESERT_EVENTS_HUB.metaDescription,
-  image: "/images/opt/about-event-setup-1280.webp",
+  image: "/images/opt/hero-vip-camp-1280.webp",
   imageAlt: DESERT_EVENTS_HUB.heroAlt,
 });
 
@@ -35,7 +25,6 @@ export default function DesertEventsHubPage() {
     { name: "Home", path: "/" },
     { name: "Events & Celebrations", path: "/desert-events-dubai/" },
   ];
-  const breadcrumbLd = buildBreadcrumbJsonLd(crumbs);
   const faqLd = buildFaqJsonLd(DESERT_EVENTS_HUB.faqs);
   const whatsappHref = buildWhatsAppUrl(
     "Hello Private Desert Safari, I would like to discuss planning a private or corporate desert event in Dubai."
@@ -43,10 +32,6 @@ export default function DesertEventsHubPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
-      />
       {faqLd && (
         <script
           type="application/ld+json"
@@ -54,49 +39,26 @@ export default function DesertEventsHubPage() {
         />
       )}
 
-      {/* Hero */}
-      <section
-        data-surface="night"
-        className="relative flex min-h-[68vh] flex-col justify-end overflow-hidden bg-night-950 pb-14 pt-16 text-ivory lg:min-h-[72vh] lg:pb-20"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={DESERT_EVENTS_HUB.heroImage}
-            alt={DESERT_EVENTS_HUB.heroAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-night-950/92 via-night-950/65 to-night-950/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-transparent to-night-950/40" />
-        </div>
-
-        <div className="container-editorial relative z-10">
-          <Breadcrumbs items={crumbs} tone="dark" />
-          <div className="max-w-2xl">
-            <p className="type-eyebrow text-gold-300">
-              {DESERT_EVENTS_HUB.eyebrow}
-            </p>
-            <h1 className="type-display mt-3.5 text-ivory text-balance">
-              {DESERT_EVENTS_HUB.h1}
-            </h1>
-            <p className="type-body-lg mt-5 max-w-[54ch] text-ivory/85">
-              {DESERT_EVENTS_HUB.lead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
-                <span>Discuss Your Brief</span>
-              </Button>
-              <Button href="#event-formats" variant="gold" size="lg">
-                <span>Explore Event Formats</span>
-                <IconArrowRight size={16} />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerBanner
+        breadcrumbs={crumbs}
+        eyebrow={DESERT_EVENTS_HUB.eyebrow}
+        title={DESERT_EVENTS_HUB.h1}
+        intro={DESERT_EVENTS_HUB.lead}
+        image="/images/opt/hero-vip-camp.webp"
+        imageAlt={DESERT_EVENTS_HUB.heroAlt}
+        actions={
+          <>
+            <Button href={whatsappHref} variant="whatsapp" size="lg">
+              <IconWhatsApp size={17} />
+              <span>Discuss Your Brief</span>
+            </Button>
+            <Button href="#event-formats" variant="gold" size="lg">
+              <span>Explore Event Formats</span>
+              <IconArrowRight size={16} />
+            </Button>
+          </>
+        }
+      />
 
       {/* 4 Event Formats */}
       <section
@@ -110,26 +72,27 @@ export default function DesertEventsHubPage() {
             <SectionHeader
               eyebrow="Event Formats"
               title="Gatherings Shaped Around Your Occasion"
-              lead="Select an event format to explore venue options, catering, production scope, and how our planning process works."
+              lead="Select an event format to explore venue options, catering, production scope, and how our Dubai planning process works."
               headingId="event-formats-heading"
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {eventsList.map((exp, idx) => (
-              <Reveal key={exp.slug} delay={idx * 0.06}>
-                <ExperienceCard
-                  category={exp.eyebrow}
-                  title={exp.h1}
-                  description={exp.lead}
-                  href={`/${exp.slug}/`}
-                  image={exp.hero.src}
-                  imageAlt={exp.hero.alt}
-                  aspect="16/10"
-                />
-              </Reveal>
+          <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {eventsList.map((exp) => (
+              <UnifiedCard
+                key={exp.slug}
+                variant="default"
+                category={exp.eyebrow}
+                title={exp.h1}
+                description={exp.lead}
+                href={`/${exp.slug}/`}
+                image={exp.hero.src}
+                imageAlt={exp.hero.alt}
+                meta={exp.facts.groupSize}
+                ctaLabel="Explore"
+              />
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -152,8 +115,8 @@ export default function DesertEventsHubPage() {
             </h2>
             <p className="type-body mt-4 text-[var(--text-muted)]">
               Whether you are hosting an intimate celebration or a corporate
-              delegation, we coordinate every desert-specific detail into one
-              clear written proposal.
+              delegation in Dubai, we coordinate every desert-specific detail
+              into one clear written proposal.
             </p>
             <ul className="mt-7 space-y-3 border-y border-[var(--border)] py-6">
               {DESERT_EVENTS_HUB.highlights.map((item) => (
@@ -177,9 +140,9 @@ export default function DesertEventsHubPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-6">
+          <Reveal variant="clip" delay={0.08} className="lg:col-span-6">
             <ImageFrame
-              src="/images/opt/about-celebration.webp"
+              src="/images/opt/vip-desert-safari.webp"
               alt="Private desert celebration and hospitality arrangement in Dubai"
               caption="Curated for private & corporate groups"
               aspect="4/3"

@@ -1,20 +1,18 @@
-import Image from "next/image";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import {
-  buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildTouristTripJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 import type { ExperienceData } from "@/data/experiences/types";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { InnerBanner } from "@/components/ui/InnerBanner";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Accordion } from "@/components/ui/Accordion";
-import { ExperienceCard } from "@/components/ui/ExperienceCard";
+import { UnifiedCard } from "@/components/ui/UnifiedCard";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, StaggerGroup } from "@/components/ui/MotionPrimitives";
 import {
   IconArrowRight,
   IconCheck,
@@ -30,6 +28,15 @@ export interface RelatedCardSummary {
   priceFromAED?: number;
 }
 
+const DEFAULT_UAE_TIPS = {
+  bestSeason:
+    "Dubai and the wider UAE are at their most comfortable outdoors from October through April, when late-afternoon sunshine softens into crisp desert evenings. Warmer months (May–September) are still available with sunset and night-time timings confirmed in your proposal.",
+  whatToBring:
+    "Breathable smart-casual clothing, sunglasses for golden-hour light, comfortable footwear suited to sand, and a light jacket or shawl between November and March when desert temperatures dip after sunset.",
+  pickupAreas:
+    "Pickup availability depends on your selected package and location across Dubai (Downtown, DIFC, Palm Jumeirah, Dubai Marina, JBR, Deira, Bur Dubai, Jumeirah) as well as Sharjah or Abu Dhabi on request. Exact pickup or meeting details are confirmed in writing before payment.",
+};
+
 export function ExperienceTemplate({
   experience,
   related,
@@ -44,7 +51,6 @@ export function ExperienceTemplate({
     { name: experience.h1, path },
   ];
 
-  const breadcrumbLd = buildBreadcrumbJsonLd(crumbs);
   const tripLd = buildTouristTripJsonLd({
     name: experience.h1,
     description: experience.metaDescription,
@@ -53,15 +59,49 @@ export function ExperienceTemplate({
     image: experience.hero.src,
   });
   const faqLd = buildFaqJsonLd(experience.faqs);
-
   const whatsappHref = buildWhatsAppUrl(experience.whatsappMessage);
+
+  const factsBar = (
+    <div className="border-t border-ivory/12 bg-night-950/80 backdrop-blur-md">
+      <dl className="container-editorial grid grid-cols-2 gap-x-6 gap-y-4 py-5 lg:grid-cols-4">
+        <div>
+          <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
+            Duration
+          </dt>
+          <dd className="mt-1 text-sm text-ivory/90">
+            {experience.facts.duration}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
+            Pickup &amp; Transfers
+          </dt>
+          <dd className="mt-1 text-sm text-ivory/90">
+            {experience.facts.pickup}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
+            Group Size
+          </dt>
+          <dd className="mt-1 text-sm text-ivory/90">
+            {experience.facts.groupSize}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
+            Pricing
+          </dt>
+          <dd className="mt-1 text-sm font-medium text-ivory">
+            {experience.facts.priceDisplay}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(tripLd) }}
@@ -73,87 +113,30 @@ export function ExperienceTemplate({
         />
       )}
 
-      {/* 1. Cinematic Hero */}
-      <section
-        data-surface="night"
-        className="relative flex min-h-[70vh] flex-col justify-between overflow-hidden bg-night-950 text-ivory lg:min-h-[76vh]"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src={experience.hero.src}
-            alt={experience.hero.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-night-950/92 via-night-950/65 to-night-950/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night-950/90 via-transparent to-night-950/40" />
-        </div>
+      {/* 1. Consistent InnerBanner + Breadcrumbs + Key Facts Bar */}
+      <InnerBanner
+        breadcrumbs={crumbs}
+        eyebrow={experience.eyebrow}
+        title={experience.h1}
+        intro={experience.lead}
+        image={experience.hero.src}
+        imageAlt={experience.hero.alt}
+        actions={
+          <>
+            <Button href={whatsappHref} variant="whatsapp" size="lg">
+              <IconWhatsApp size={17} />
+              <span>Enquire on WhatsApp</span>
+            </Button>
+            <Button href="/book-now/" variant="gold" size="lg">
+              <span>Request a Proposal</span>
+              <IconArrowRight size={16} />
+            </Button>
+          </>
+        }
+        bottomBar={factsBar}
+      />
 
-        <div className="container-editorial relative z-10 flex flex-1 flex-col justify-end pb-12 pt-14 lg:pb-16 lg:pt-20">
-          <Breadcrumbs items={crumbs} tone="dark" />
-          <div className="max-w-2xl">
-            <p className="type-eyebrow text-gold-300">{experience.eyebrow}</p>
-            <h1 className="type-h1 mt-3.5 text-ivory text-balance">
-              {experience.h1}
-            </h1>
-            <p className="type-body-lg mt-5 max-w-[56ch] text-ivory/85">
-              {experience.lead}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Button href={whatsappHref} variant="whatsapp" size="lg">
-                <IconWhatsApp size={17} />
-                <span>Enquire on WhatsApp</span>
-              </Button>
-              <Button href="/book-now/" variant="gold" size="lg">
-                <span>Request a Proposal</span>
-                <IconArrowRight size={16} />
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* 2. Key Facts Bar */}
-        <div className="relative z-10 border-t border-ivory/12 bg-night-950/80 backdrop-blur-md">
-          <dl className="container-editorial grid grid-cols-2 gap-x-6 gap-y-4 py-5 lg:grid-cols-4">
-            <div>
-              <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
-                Duration
-              </dt>
-              <dd className="mt-1 text-sm text-ivory/90">
-                {experience.facts.duration}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
-                Pickup & Transfers
-              </dt>
-              <dd className="mt-1 text-sm text-ivory/90">
-                {experience.facts.pickup}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
-                Group Size
-              </dt>
-              <dd className="mt-1 text-sm text-ivory/90">
-                {experience.facts.groupSize}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
-                Pricing
-              </dt>
-              <dd className="mt-1 text-sm font-medium text-ivory">
-                {experience.facts.priceDisplay}
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* 3. Editorial Overview & Pillars */}
+      {/* 2. Editorial Overview & Pillars */}
       <section
         data-surface="ivory"
         aria-labelledby="overview-heading"
@@ -180,24 +163,26 @@ export function ExperienceTemplate({
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-              {experience.overview.pillars.map((pillar, idx) => (
-                <Reveal key={pillar.title} delay={idx * 0.06}>
-                  <div className="flex h-full flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
-                    <span
-                      aria-hidden="true"
-                      className="mb-4 block h-[1px] w-8 bg-gold-500"
-                    />
-                    <h3 className="font-display text-[1.45rem] font-medium leading-snug text-[var(--text)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="type-body mt-2.5 text-[0.9375rem] text-[var(--text-muted)]">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </Reveal>
+            <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              {experience.overview.pillars.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  data-stagger-item
+                  className="flex h-full flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-soft)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mb-4 block h-[1px] w-8 bg-gold-500"
+                  />
+                  <h3 className="font-display text-[1.3rem] font-medium leading-snug text-[var(--text)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="type-body mt-2.5 text-[0.9375rem] text-[var(--text-muted)]">
+                    {pillar.description}
+                  </p>
+                </div>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </div>
       </section>
@@ -214,74 +199,74 @@ export function ExperienceTemplate({
             <Reveal>
               <SectionHeader
                 eyebrow="Package Options"
-                title="Choose the Option That Suits Your Group"
-                lead="All rates below are indicative starting prices. Your written quotation confirms the exact price basis and inclusions before payment."
+                title="Compare Options & Starting Rates in Dubai"
+                lead="All rates below are indicative starting prices in AED. Your written quotation confirms the exact price basis, pickup arrangement, and inclusions before payment."
                 headingId="packages-heading"
               />
             </Reveal>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {experience.packages.map((pkg, idx) => (
-                <Reveal key={pkg.id} delay={idx * 0.05}>
-                  <article
-                    id={pkg.id}
-                    className="flex h-full scroll-mt-28 flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7"
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display text-[1.6rem] font-medium leading-snug text-[var(--text)]">
-                        {pkg.name}
-                      </h3>
-                      {pkg.badge && (
-                        <span className="shrink-0 rounded-[var(--radius-xs)] bg-sand-200 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
-                          {pkg.badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-3 flex items-baseline gap-1.5 text-ink">
-                      <span className="text-xs uppercase tracking-wider text-stone">
-                        From
+            <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {experience.packages.map((pkg) => (
+                <article
+                  key={pkg.id}
+                  id={pkg.id}
+                  data-stagger-item
+                  className="flex h-full scroll-mt-28 flex-col rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-[1.45rem] font-medium leading-snug text-[var(--text)]">
+                      {pkg.name}
+                    </h3>
+                    {pkg.badge && (
+                      <span className="shrink-0 rounded-[var(--radius-xs)] bg-sand-200 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
+                        {pkg.badge}
                       </span>
-                      <strong className="font-display text-3xl font-medium">
-                        AED {pkg.priceAED}
-                      </strong>
-                    </p>
-                    <p className="mt-1 text-xs text-stone">{pkg.priceBasis}</p>
-                    <p className="type-body mt-4 text-[0.9375rem] text-[var(--text-muted)]">
-                      {pkg.summary}
-                    </p>
-                    <ul className="mt-5 flex-1 space-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--text)]">
-                      {pkg.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2.5">
-                          <IconCheck
-                            size={15}
-                            className="mt-0.5 shrink-0 text-[var(--accent)]"
-                          />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6">
-                      <Button
-                        href={buildWhatsAppUrl(
-                          `Hello Private Desert Safari, I would like to enquire about ${pkg.name} (from AED ${pkg.priceAED}).`
-                        )}
-                        variant="primary"
-                        size="sm"
-                        className="w-full"
-                      >
-                        <IconWhatsApp size={15} />
-                        <span>Enquire for This Option</span>
-                      </Button>
-                    </div>
-                  </article>
-                </Reveal>
+                    )}
+                  </div>
+                  <p className="mt-3 flex items-baseline gap-1.5 text-ink">
+                    <span className="text-xs uppercase tracking-wider text-stone">
+                      From
+                    </span>
+                    <strong className="font-display text-3xl font-medium">
+                      AED {pkg.priceAED}
+                    </strong>
+                  </p>
+                  <p className="mt-1 text-xs text-stone">{pkg.priceBasis}</p>
+                  <p className="type-body mt-4 text-[0.9375rem] text-[var(--text-muted)]">
+                    {pkg.summary}
+                  </p>
+                  <ul className="mt-5 flex-1 space-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--text)]">
+                    {pkg.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2.5">
+                        <IconCheck
+                          size={15}
+                          className="mt-0.5 shrink-0 text-[var(--accent)]"
+                        />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    <Button
+                      href={buildWhatsAppUrl(
+                        `Hello Private Desert Safari, I would like to enquire about ${pkg.name} (from AED ${pkg.priceAED}).`
+                      )}
+                      variant="primary"
+                      size="sm"
+                      className="w-full"
+                    >
+                      <IconWhatsApp size={15} />
+                      <span>Enquire for This Option</span>
+                    </Button>
+                  </div>
+                </article>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       )}
 
-      {/* 4. Inclusions & Exclusions */}
+      {/* 3. Inclusions, Exclusions & Practical Dubai Visitor Guide */}
       <section
         data-surface={experience.packages?.length ? "ivory" : "sand"}
         aria-labelledby="inclusions-heading"
@@ -291,17 +276,17 @@ export function ExperienceTemplate({
           <Reveal>
             <SectionHeader
               eyebrow="What to Expect"
-              title="Inclusions & Practical Notes"
+              title="Inclusions, Exclusions & Dubai Planning Guide"
               lead="Every confirmed detail appears in your written proposal before payment so there are no surprises on the day."
               headingId="inclusions-heading"
             />
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <Reveal className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 sm:p-8">
-              <p className="type-eyebrow text-[var(--accent)]">
+            <Reveal className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8">
+              <h3 className="type-eyebrow text-[var(--accent)]">
                 Typically Included / Available
-              </p>
+              </h3>
               <ul className="mt-5 space-y-3.5">
                 {experience.inclusions.map((item) => (
                   <li
@@ -320,11 +305,11 @@ export function ExperienceTemplate({
 
             <Reveal
               delay={0.08}
-              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 sm:p-8"
+              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)] sm:p-8"
             >
-              <p className="type-eyebrow text-stone">
+              <h3 className="type-eyebrow text-stone">
                 Optional / Excluded Unless Confirmed
-              </p>
+              </h3>
               <ul className="mt-5 space-y-3.5">
                 {experience.exclusions.map((item) => (
                   <li
@@ -343,17 +328,51 @@ export function ExperienceTemplate({
               {experience.safetyNotice && (
                 <div className="mt-6 border-t border-[var(--border)] pt-5 text-xs leading-relaxed text-[var(--text-muted)]">
                   <strong className="font-semibold text-[var(--text)]">
-                    Eligibility & safety:{" "}
+                    Eligibility &amp; safety:{" "}
                   </strong>
                   {experience.safetyNotice}
                 </div>
               )}
             </Reveal>
           </div>
+
+          {/* Practical UAE Visitor Guidance (Best season, What to bring, Pickup areas) */}
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <Reveal className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
+              <h3 className="font-display text-lg font-medium text-[var(--text)]">
+                Best Season in Dubai &amp; UAE
+              </h3>
+              <p className="type-body mt-2.5 text-sm text-[var(--text-muted)]">
+                {DEFAULT_UAE_TIPS.bestSeason}
+              </p>
+            </Reveal>
+            <Reveal
+              delay={0.06}
+              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+            >
+              <h3 className="font-display text-lg font-medium text-[var(--text)]">
+                What to Wear &amp; Bring
+              </h3>
+              <p className="type-body mt-2.5 text-sm text-[var(--text-muted)]">
+                {DEFAULT_UAE_TIPS.whatToBring}
+              </p>
+            </Reveal>
+            <Reveal
+              delay={0.12}
+              className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6"
+            >
+              <h3 className="font-display text-lg font-medium text-[var(--text)]">
+                Dubai &amp; UAE Pickup Areas
+              </h3>
+              <p className="type-body mt-2.5 text-sm text-[var(--text-muted)]">
+                {DEFAULT_UAE_TIPS.pickupAreas}
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 5. Itinerary / Planning Timeline (Stepper) */}
+      {/* 4. Itinerary / Planning Timeline */}
       <section
         data-surface="night"
         aria-labelledby="itinerary-heading"
@@ -363,33 +382,33 @@ export function ExperienceTemplate({
           <Reveal>
             <SectionHeader
               eyebrow="How It Unfolds"
-              title="From First Conversation to Confirmed Experience"
-              lead="A calm, step-by-step flow designed around clarity and timing."
+              title="From First Enquiry to Confirmed Experience"
+              lead="A calm, step-by-step planning flow designed around clarity and timing."
               headingId="itinerary-heading"
             />
           </Reveal>
 
-          <ol className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {experience.itinerary.map((step, idx) => (
-              <Reveal key={step.title} delay={idx * 0.07}>
-                <li className="flex h-full flex-col border-t border-ivory/20 pt-6">
-                  <span className="type-eyebrow text-gold-300">
-                    {step.stage}
-                  </span>
-                  <h3 className="mt-3 font-display text-[1.5rem] font-medium leading-snug text-ivory">
-                    {step.title}
-                  </h3>
-                  <p className="type-body mt-3 text-[0.9375rem] text-mist">
-                    {step.description}
-                  </p>
-                </li>
-              </Reveal>
+          <StaggerGroup className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {experience.itinerary.map((step) => (
+              <div
+                key={step.title}
+                data-stagger-item
+                className="flex h-full flex-col border-t border-ivory/20 pt-6"
+              >
+                <span className="type-eyebrow text-gold-300">{step.stage}</span>
+                <h3 className="mt-3 font-display text-[1.4rem] font-medium leading-snug text-ivory">
+                  {step.title}
+                </h3>
+                <p className="type-body mt-3 text-[0.9375rem] text-mist">
+                  {step.description}
+                </p>
+              </div>
             ))}
-          </ol>
+          </StaggerGroup>
         </div>
       </section>
 
-      {/* 6. Gallery */}
+      {/* 5. Gallery */}
       <section
         data-surface="ivory"
         aria-labelledby="experience-gallery-heading"
@@ -406,7 +425,7 @@ export function ExperienceTemplate({
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {experience.gallery.map((img, idx) => (
-              <Reveal key={img.caption} delay={idx * 0.07}>
+              <Reveal key={img.caption} variant="clip" delay={idx * 0.07}>
                 <ImageFrame
                   src={img.src}
                   alt={img.alt}
@@ -420,10 +439,10 @@ export function ExperienceTemplate({
         </div>
       </section>
 
-      {/* 7. Verified Testimonials (hides cleanly when empty) */}
+      {/* 6. Verified Testimonials (hides cleanly when empty) */}
       <TestimonialsSection surface="sand" />
 
-      {/* 8. FAQ */}
+      {/* 7. FAQ */}
       <section
         data-surface="sand"
         aria-labelledby="experience-faq-heading"
@@ -441,7 +460,8 @@ export function ExperienceTemplate({
               </h2>
               <p className="type-body mt-4 text-[var(--text-muted)]">
                 Need a tailored menu, specific timing, or private transfer
-                confirmation? Our Dubai team replies directly on WhatsApp.
+                confirmation in Dubai? Our local team replies directly on
+                WhatsApp.
               </p>
               <div className="mt-7">
                 <Button href={whatsappHref} variant="whatsapp" size="md">
@@ -457,7 +477,7 @@ export function ExperienceTemplate({
         </div>
       </section>
 
-      {/* 8. Related Experiences */}
+      {/* 8. Related Experiences (UnifiedCard) */}
       {related.length > 0 && (
         <section
           data-surface="ivory"
@@ -468,26 +488,27 @@ export function ExperienceTemplate({
             <Reveal>
               <SectionHeader
                 eyebrow="Continue Exploring"
-                title="Related Desert Experiences"
+                title="Related Dubai & UAE Experiences"
                 headingId="related-heading"
               />
             </Reveal>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {related.map((item, idx) => (
-                <Reveal key={item.slug} delay={idx * 0.07}>
-                  <ExperienceCard
-                    category={item.categoryLabel}
-                    title={item.h1}
-                    description={item.lead}
-                    href={`/${item.slug}/`}
-                    image={item.hero.src}
-                    imageAlt={item.hero.alt}
-                    priceFromAED={item.priceFromAED}
-                  />
-                </Reveal>
+            <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {related.map((item) => (
+                <UnifiedCard
+                  key={item.slug}
+                  variant="default"
+                  category={item.categoryLabel}
+                  title={item.h1}
+                  description={item.lead}
+                  href={`/${item.slug}/`}
+                  image={item.hero.src}
+                  imageAlt={item.hero.alt}
+                  priceFromAED={item.priceFromAED}
+                  ctaLabel="Discover"
+                />
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       )}

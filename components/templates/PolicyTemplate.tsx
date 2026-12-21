@@ -1,6 +1,5 @@
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
-import { buildBreadcrumbJsonLd, safeJsonLd } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { InnerBanner } from "@/components/ui/InnerBanner";
 
 export interface PolicySection {
   heading: string;
@@ -22,26 +21,17 @@ export function PolicyTemplate({
     { name: "Home", path: "/" },
     { name: title, path },
   ];
-  const breadcrumbLd = buildBreadcrumbJsonLd(crumbs);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
+      <InnerBanner
+        breadcrumbs={crumbs}
+        eyebrow={`Policies · ${SITE_CONFIG.name}`}
+        title={title}
+        intro={subtitle}
+        image="/images/opt/private-desert-safari.webp"
+        imageAlt="Serene Dubai desert dunes at twilight"
       />
-
-      <section
-        data-surface="night"
-        className="bg-night-950 pb-12 pt-16 text-ivory lg:pb-16 lg:pt-20"
-      >
-        <div className="container-editorial max-w-4xl">
-          <Breadcrumbs items={crumbs} tone="dark" />
-          <p className="type-eyebrow text-gold-300">Policies · {SITE_CONFIG.name}</p>
-          <h1 className="type-h1 mt-3 text-ivory">{title}</h1>
-          <p className="type-body-lg mt-4 text-mist">{subtitle}</p>
-        </div>
-      </section>
 
       <section
         data-surface="ivory"
@@ -51,7 +41,7 @@ export function PolicyTemplate({
           <div className="max-w-[68ch] space-y-9">
             {sections.map((section) => (
               <div key={section.heading}>
-                <h2 className="font-display text-[1.75rem] font-medium text-ink">
+                <h2 className="font-display text-[1.6rem] font-medium text-ink">
                   {section.heading}
                 </h2>
                 <p className="type-body mt-2.5 text-stone">{section.body}</p>
