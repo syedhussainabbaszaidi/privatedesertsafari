@@ -5,8 +5,8 @@ Luxury private desert dining, romantic celebrations, proposals, VIP desert camps
 ## Stack
 - **Framework:** Next.js 15 (App Router), React 19, TypeScript (`strict: true`)
 - **Styling:** Tailwind CSS v4 with semantic surface tokens (`app/design-system.css`)
-- **Typography:** `Cormorant Garamond` (display/H1/H2) + `Manrope` (body/UI) via `next/font/google`
-- **Motion:** `motion` (`LazyMotion` + `domAnimation`, respects `prefers-reduced-motion`)
+- **Typography:** `Jost` (weights 300–700) via `next/font/google` with system fallback
+- **Motion:** `gsap` + `@gsap/react` (`ScrollTrigger`, `useGSAP()`, `gsap.matchMedia()` respecting `prefers-reduced-motion`)
 - **Images:** Static responsive WebP sets (`640`, `960`, `1280`, `1920`) generated via `sharp` (`scripts/optimize-images.mjs`) and served through `lib/image-loader.ts`
 - **Hosting:** GitHub Pages static export (`output: "export"`, `basePath: "/privatedesertsafari"`, `trailingSlash: true`)
 

@@ -25,7 +25,7 @@ export function GallerySection() {
 
         {/* Editorial bento mosaic */}
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          <Reveal className="sm:col-span-2 lg:col-span-7">
+          <Reveal variant="clip" className="sm:col-span-2 lg:col-span-7">
             <ImageFrame
               src={first.src}
               alt={first.alt}

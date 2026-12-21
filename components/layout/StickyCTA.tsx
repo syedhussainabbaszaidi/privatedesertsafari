@@ -1,12 +1,43 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { buildWhatsAppUrl } from "@/lib/site-config";
+import {
+  GSAP_DURATION,
+  GSAP_EASE,
+  GSAP_MEDIA,
+  gsap,
+  useGSAP,
+} from "@/lib/gsap";
 import { IconArrowRight, IconWhatsApp } from "@/components/ui/Icon";
 
 export function StickyCTA({ whatsappMessage }: { whatsappMessage?: string }) {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const el = barRef.current;
+      if (!el) return;
+
+      const mm = gsap.matchMedia();
+      mm.add(GSAP_MEDIA.motion, () => {
+        gsap.from(el, {
+          yPercent: 100,
+          opacity: 0,
+          duration: GSAP_DURATION.fast,
+          delay: 0.4,
+          ease: GSAP_EASE.editorial,
+          clearProps: "transform,opacity",
+        });
+      });
+    },
+    { scope: barRef }
+  );
+
   return (
     <div
+      ref={barRef}
       aria-label="Quick booking actions"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ivory/12 bg-night-950/95 px-3 py-2.5 backdrop-blur-md lg:hidden"
       style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}

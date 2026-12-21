@@ -13,7 +13,7 @@ export function PrivateDiningIntroSection() {
       className="section-md bg-[var(--surface)] text-[var(--text)]"
     >
       <div className="container-editorial grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        <Reveal className="lg:col-span-7">
+        <Reveal variant="clip" className="lg:col-span-7">
           <ImageFrame
             src={HOME_DINING_INTRO.image}
             alt={HOME_DINING_INTRO.imageAlt}
