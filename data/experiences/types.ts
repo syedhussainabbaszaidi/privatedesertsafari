@@ -15,6 +15,8 @@ export interface ExperiencePackage {
   summary: string;
   highlights: string[];
   badge?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ExperienceData {

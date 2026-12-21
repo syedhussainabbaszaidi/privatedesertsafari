@@ -75,6 +75,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Open-air BBQ dinner & live camp entertainment",
         ],
         badge: "Popular",
+        image: "/images/opt/evening-desert-safari.webp",
+        imageAlt: "4x4 Evening Desert Safari crossing Lahbab red dunes in Dubai at golden hour",
       },
       {
         id: "family",
@@ -87,6 +89,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Camel ride, henna & desert camp hospitality",
           "BBQ dinner with family-friendly seating",
         ],
+        image: "/images/opt/dubai-dunes-sunset-hd.webp",
+        imageAlt: "Golden sunset over Dubai desert dunes for a family-friendly desert safari",
       },
       {
         id: "vip",
@@ -100,6 +104,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "BBQ dinner, refreshments & live shows",
         ],
         badge: "VIP Seating",
+        image: "/images/opt/vip-desert-safari.webp",
+        imageAlt: "VIP Desert Safari camp with reserved lounge seating and evening hospitality in Dubai",
       },
       {
         id: "red-dunes-camel",
@@ -112,6 +118,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Extended camel riding experience",
           "Sunset stop & traditional desert dinner",
         ],
+        image: "/images/opt/camel-desert-safari.webp",
+        imageAlt: "Traditional camel trek across Dubai's red sand dunes at dusk",
       },
       {
         id: "dune-bashing",
@@ -124,6 +132,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Sandboarding on steep red dunes",
           "Evening camp access & BBQ dinner",
         ],
+        image: "/images/opt/hummer-desert-safari.webp",
+        imageAlt: "High-dune 4x4 extreme dune bashing across steep Lahbab sand ridges in Dubai",
       },
       {
         id: "camel",
@@ -136,6 +146,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Ideal for guests skipping intense dune bashing",
           "Traditional refreshments & evening BBQ dinner",
         ],
+        image: "/images/opt/camel-desert-safari.webp",
+        imageAlt: "Heritage camel caravan riding across tranquil Dubai desert dunes at sunset",
       },
       {
         id: "red-dunes",
@@ -148,6 +160,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Upgraded camp hospitality & dining",
           "Sunset photo stop & evening entertainment",
         ],
+        image: "/images/opt/premium-red-dunes-safari.webp",
+        imageAlt: "Premium Red Dunes Safari on towering Lahbab sand dunes in Dubai",
       },
       {
         id: "quad-combo",
@@ -160,6 +174,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "4x4 dune bashing & sunset photo stop",
           "Full evening camp access & BBQ dinner",
         ],
+        image: "/images/opt/quad-bike-tour.webp",
+        imageAlt: "Self-ride quad bike combo with evening desert safari in Dubai",
       },
       {
         id: "private-family",
@@ -173,6 +189,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Reserved camp dining & flexible departure",
         ],
         badge: "Private 4x4",
+        image: "/images/opt/private-desert-safari.webp",
+        imageAlt: "Private 4x4 vehicle reserved exclusively for a family desert safari in Dubai",
       },
     ],
     inclusions: [
@@ -321,6 +339,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Short camel ride & bottled water",
         ],
         badge: "Popular",
+        image: "/images/opt/morning-desert-safari.webp",
+        imageAlt: "Morning Desert Safari 4x4 dune drive in crisp Dubai desert daylight",
       },
       {
         id: "sunrise",
@@ -334,6 +354,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Camel ride & tranquil morning photo stops",
         ],
         badge: "First Light",
+        image: "/images/opt/sunrise-desert-safari.webp",
+        imageAlt: "First-light sunrise over tranquil red sand dunes in the Dubai desert",
       },
     ],
     inclusions: [
@@ -729,6 +751,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Guided open-desert dune trail",
         ],
         badge: "Popular",
+        image: "/images/opt/quad-bike-tour.webp",
+        imageAlt: "350CC automatic quad bike riding across Dubai open desert dunes",
       },
       {
         id: "open-desert",
@@ -741,6 +765,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Scenic high-ridge photography stops",
           "Marshal escort & chilled refreshments",
         ],
+        image: "/images/opt/dubai-dunes-sunset-hd.webp",
+        imageAlt: "Open-desert red sand dune trail for extended quad biking in Dubai",
       },
       {
         id: "raptor-700cc",
@@ -754,6 +780,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Full protective gear & safety briefing",
         ],
         badge: "Pro Spec",
+        image: "/images/opt/raptor-700cc.webp",
+        imageAlt: "Yamaha Raptor 700CC high-performance ATV on Dubai red dunes",
       },
     ],
     inclusions: [
@@ -896,6 +924,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Helmet, goggles & marshal-led convoy",
           "High-dune photo stops & refreshments",
         ],
+        image: "/images/opt/dune-buggy-dubai.webp",
+        imageAlt: "Self-drive desert dune buggy climbing red sand dunes in Dubai",
       },
       {
         id: "can-am-x3",
@@ -909,6 +939,8 @@ export const ADVENTURE_EXPERIENCES: Record<string, ExperienceData> = {
           "Dedicated marshal escort & scenic ridge stops",
         ],
         badge: "Flagship",
+        image: "/images/opt/can-am-maverick-x3.webp",
+        imageAlt: "Turbocharged Can-Am Maverick X3 desert buggy on Lahbab red dunes in Dubai",
       },
     ],
     inclusions: [

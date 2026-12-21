@@ -72,6 +72,8 @@ export const TOURS_CRUISES_EXPERIENCES: Record<string, ExperienceData> = {
           "Old Dubai heritage quarter & Creek views",
         ],
         badge: "Popular",
+        image: "/images/opt/dubai-city-tour.webp",
+        imageAlt: "Half-day Dubai City Tour showcasing Dubai's iconic skyline and landmarks",
       },
       {
         id: "full-day",
@@ -84,6 +86,8 @@ export const TOURS_CRUISES_EXPERIENCES: Record<string, ExperienceData> = {
           "Flexible lunch & shopping stop options",
           "Optional Burj Khalifa / Dubai Frame add-ons",
         ],
+        image: "/images/opt/dhow-cruise-marina.webp",
+        imageAlt: "Dubai Marina waterfront towers and modern landmarks on a full-day city tour",
       },
     ],
     inclusions: [
@@ -225,6 +229,8 @@ export const TOURS_CRUISES_EXPERIENCES: Record<string, ExperienceData> = {
           "Saadiyat & Yas Island scenic pass",
         ],
         badge: "Popular",
+        image: "/images/opt/abu-dhabi-city-tour.webp",
+        imageAlt: "Sheikh Zayed Grand Mosque white marble domes on the Abu Dhabi Grand City Tour",
       },
       {
         id: "fossil-dunes",
@@ -238,6 +244,8 @@ export const TOURS_CRUISES_EXPERIENCES: Record<string, ExperienceData> = {
           "Comfortable 4x4 day excursion from Dubai",
         ],
         badge: "Natural Wonder",
+        image: "/images/opt/dubai-dunes-sunset-hd.webp",
+        imageAlt: "Sculpted desert landscape of Al Wathba Fossil Dunes in Abu Dhabi",
       },
     ],
     inclusions: [

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import {
   buildFaqJsonLd,
@@ -203,61 +204,92 @@ export function ExperienceTemplate({
               />
             </Reveal>
 
-            <StaggerGroup className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {experience.packages.map((pkg) => (
-                <article
-                  key={pkg.id}
-                  id={pkg.id}
-                  data-stagger-item
-                  className="flex h-full scroll-mt-28 flex-col rounded-none border border-[var(--border)] bg-[var(--surface-elevated)] p-7 shadow-[var(--shadow-soft)]"
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-[1.45rem] font-medium leading-snug text-[var(--text)]">
-                      {pkg.name}
-                    </h3>
-                    {pkg.badge && (
-                      <span className="shrink-0 rounded-none bg-sand-200 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink">
-                        {pkg.badge}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-3 flex items-baseline gap-1.5 text-ink">
-                    <span className="text-xs uppercase tracking-wider text-stone">
-                      From
-                    </span>
-                    <strong className="font-display text-3xl font-medium">
-                      AED {pkg.priceAED}
-                    </strong>
-                  </p>
-                  <p className="mt-1 text-xs text-stone">{pkg.priceBasis}</p>
-                  <p className="type-body mt-4 text-[0.9375rem] text-[var(--text-muted)]">
-                    {pkg.summary}
-                  </p>
-                  <ul className="mt-5 flex-1 space-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--text)]">
-                    {pkg.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5">
-                        <IconCheck
-                          size={15}
-                          className="mt-0.5 shrink-0 text-[var(--accent)]"
-                        />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6">
-                    <Button
-                      href={buildWhatsAppUrl(
-                        `Hello Private Desert Safari, I would like to enquire about ${pkg.name} (from AED ${pkg.priceAED}).`
-                      )}
-                      variant="primary"
-                      size="sm"
-                      className="w-full"
-                    >
-                      <span>Enquire for This Option</span>
-                    </Button>
-                  </div>
-                </article>
-              ))}
+            <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {experience.packages.map((pkg) => {
+                const pkgImage = pkg.image || experience.hero.src;
+                const pkgImageAlt = pkg.imageAlt || `${pkg.name} — Dubai`;
+                return (
+                  <article
+                    key={pkg.id}
+                    id={pkg.id}
+                    data-stagger-item
+                    className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-none border border-[#15120F]/10 bg-white shadow-[0_14px_38px_-20px_rgba(11,18,32,0.18)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-[2px] w-full bg-[#C9A15B]/40 transition-colors duration-300 group-hover:bg-[#C9A15B]"
+                    />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1220]">
+                      <Image
+                        src={pkgImage}
+                        alt={pkgImageAlt}
+                        fill
+                        sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 32vw"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-display text-[1.25rem] font-normal leading-snug text-[#15120F] sm:text-[1.35rem]">
+                          {pkg.name}
+                        </h3>
+                        {pkg.badge && (
+                          <span className="shrink-0 rounded-none border border-[#946B25]/35 px-2 py-0.5 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-[#946B25]">
+                            {pkg.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-3 border-b border-[#15120F]/10 pb-3.5">
+                        <span className="block text-[0.58rem] font-medium uppercase tracking-[0.22em] text-[#946B25]">
+                          From
+                        </span>
+                        <p className="mt-0.5 flex items-baseline gap-1 text-[#15120F]">
+                          <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] opacity-70">
+                            AED
+                          </span>
+                          <strong className="font-display text-[1.5rem] font-medium leading-none tracking-tight">
+                            {pkg.priceAED.toLocaleString("en-US")}
+                          </strong>
+                        </p>
+                        <p className="mt-1 text-[0.72rem] text-[#5D5348]">
+                          {pkg.priceBasis}
+                        </p>
+                      </div>
+
+                      <p className="mt-3.5 text-[0.875rem] font-light leading-relaxed text-[#5D5348]">
+                        {pkg.summary}
+                      </p>
+
+                      <ul className="mt-4 flex-1 space-y-1.5 border-t border-[#15120F]/10 pt-4 text-[0.8125rem] text-[#15120F]">
+                        {pkg.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2">
+                            <IconCheck
+                              size={13}
+                              className="mt-0.5 shrink-0 text-[#C9A15B]"
+                            />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-5">
+                        <Button
+                          href={buildWhatsAppUrl(
+                            `Hello Private Desert Safari, I would like to enquire about ${pkg.name} (from AED ${pkg.priceAED}).`
+                          )}
+                          variant="primary"
+                          size="sm"
+                          className="w-full"
+                        >
+                          <span>Enquire for This Option</span>
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </StaggerGroup>
           </div>
         </section>
